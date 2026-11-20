@@ -1,7 +1,6 @@
 package screens;
 
 import core.DrawingSurface;
-import processing.core.PApplet;
 import java.awt.*;
 
 
@@ -11,13 +10,16 @@ import java.awt.*;
  */
 public class GameScreen extends Screen {
 
+	Button b; //Will's test button
+
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
 	 * @param surface the DrawingSurface to draw on
 	 */
 	public GameScreen(DrawingSurface surface) {
 		super(800, 600, surface);
-
+		this.b = new Button(0, 0, 1, 1, "hello it's will");//confusing; this button is filling the entire screen with gray...
+		b.setColor(200);
 	}
 
 
@@ -34,8 +36,7 @@ public class GameScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		surface.stroke(0);
-
+		surface.stroke(0, 200, 255);
 	}
 
 	// The statements in draw() are executed until the 
@@ -49,7 +50,7 @@ public class GameScreen extends Screen {
 	public void draw() {
 		surface.background(255,255,255);
 		surface.circle(100,50,100);
-
+		b.draw(this);
 	}
 	
 }
