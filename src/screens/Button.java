@@ -45,8 +45,8 @@ public class Button extends Rectangle2D.Double {
 			surface.stroke(color);
 			surface.strokeWeight(3);
 			surface.noFill();
-			surface.rectMode(PApplet.CENTER);
-			surface.rect((float)(x+(width/2)), (float)(y+(height/2)), (float)width, (float)height, 10, 10, 10, 10);
+			surface.rectMode(PApplet.CORNER);
+			surface.rect((float)x, (float)y, (float)width, (float)height, 10, 10, 10, 10);
 			
 			surface.fill(color);
 			surface.textSize(textSize);
