@@ -10,5 +10,6 @@ void main() {
     // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
     IO.println("i = " + i);
     System.out.println("Hello Agnes and Will");
+    System.out.println("This is will :)");
   }
 }
