@@ -5,7 +5,7 @@ import processing.core.PVector;
 public abstract class Component {
 
     private PVector position;
-    //TODO: make an image
+    //TODO: make an image (I don't know how we are planning on making our image)
     private boolean movable;
     private boolean rotatable;
 
@@ -15,5 +15,41 @@ public abstract class Component {
         rotatable = false;
     }
 
+    public Component(float x, float y, boolean movable, boolean rotatable){
+        position = new PVector(x, y);
+        this.movable = movable;
+        this.rotatable = rotatable;
+    }
 
+    /**
+     *
+     * @return Whether the component should be allowed to be moved by the player
+     */
+    public boolean isMovable() {
+        return movable;
+    }
+
+    /**
+     *
+     * @return Whether the component should be allowed to be rotated by the player
+     */
+    public boolean isRotatable() {
+        return rotatable;
+    }
+
+    /**
+     *
+     * @return The x coordinate of the component
+     */
+    public float getX(){
+        return position.x;
+    }
+
+    /**
+     *
+     * @return The y coordinate of the component
+     */
+    public float getY(){
+        return position.y;
+    }
 }
