@@ -3,7 +3,7 @@ package light;
 import processing.core.PVector;
 
 public class Segment {
-    private static float step; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
+    private static float step = 1; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
     private PVector start, end;
     private final PVector DIRECTION;
     private boolean growing, dying;
@@ -18,7 +18,6 @@ public class Segment {
         end = pos.copy();
         growing = true;
         dying = false;
-        step = 1; //TODO set actual step
         DIRECTION = dir.copy().normalize();
     }
 
@@ -33,7 +32,6 @@ public class Segment {
         end = start.copy();
         growing = true;
         dying = false;
-        step = 1; //TODO set actual step
         DIRECTION = PVector.fromAngle(angle);
     }
 
