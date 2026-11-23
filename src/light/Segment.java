@@ -18,6 +18,7 @@ public class Segment {
         end = pos.copy();
         growing = true;
         dying = false;
+        step = 1; //TODO set actual step
         DIRECTION = dir.copy().normalize();
     }
 
@@ -32,6 +33,7 @@ public class Segment {
         end = start.copy();
         growing = true;
         dying = false;
+        step = 1; //TODO set actual step
         DIRECTION = PVector.fromAngle(angle);
     }
 
@@ -47,8 +49,6 @@ public class Segment {
             backStep();
         }
 
-        // is this necessary? I suppose it makes sure that the segment won't get out of hand if
-        // we leave it alive for a few ticks
         if(isDead()) {
             start = end.copy();
         }
@@ -94,7 +94,7 @@ public class Segment {
 
     /**
      *
-     * @param g whether the segment is growing
+     * @param g true if the segment is growing
      */
     public void setGrowing(boolean g) {
         this.growing = g;
@@ -102,7 +102,7 @@ public class Segment {
 
     /**
      *
-     * @param d whether the segment is dying
+     * @param d true if the segment is dying
      */
     public void setDying(boolean d) {
         this.dying = d;
@@ -110,7 +110,7 @@ public class Segment {
 
     /**
      *
-     * @return whether the segment no longer exists.
+     * @return true if the segment does not exist
      */
     public boolean isDead() {
         //TODO: check death detection
