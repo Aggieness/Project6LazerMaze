@@ -4,7 +4,7 @@ import processing.core.PVector;
 
 public class Segment {
     private static float step = 1; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
-    private PVector start, end;
+    private PVector origin, head;
     private final PVector DIRECTION;
     private boolean growing, dying;
 
@@ -14,8 +14,8 @@ public class Segment {
      * @param dir direction of travel of the segment
      */
     public Segment(PVector pos, PVector dir) {
-        start = pos.copy();
-        end = pos.copy();
+        origin = pos.copy();
+        head = pos.copy();
         growing = true;
         dying = false;
         DIRECTION = dir.copy().normalize();
@@ -28,8 +28,8 @@ public class Segment {
      * @param angle the vector makes with the +x-axis in radians
      */
     public Segment(float x, float y, float angle) {
-        start = new PVector(x, y);
-        end = start.copy();
+        origin = new PVector(x, y);
+        head = origin.copy();
         growing = true;
         dying = false;
         DIRECTION = PVector.fromAngle(angle);
@@ -48,7 +48,7 @@ public class Segment {
         }
 
         if(isDead()) {
-            start = end.copy();
+            origin = head.copy();
         }
     }
 
@@ -56,14 +56,14 @@ public class Segment {
      * increments the end of the segment by the step amount
      */
     private void step() {
-        end.add(getDir().mult(step));
+        head.add(getDir().mult(step));
     }
 
     /**
      * increments the start of the segment by the step amount
      */
     private void backStep() {
-        start.add(getDir().mult(step));
+        origin.add(getDir().mult(step));
     }
 
     /**
@@ -78,16 +78,16 @@ public class Segment {
      *
      * @return the vector representing the start (tail) of the segment.
      */
-    public PVector getStart() {
-        return start.copy();
+    public PVector getOrigin() {
+        return origin.copy();
     }
 
     /**
      *
      * @return the vector representing the end (tip) of the segment.
      */
-    public PVector getEnd() {
-        return end.copy();
+    public PVector getHead() {
+        return head.copy();
     }
 
     /**
@@ -120,7 +120,7 @@ public class Segment {
         means the segment should be dead.
          */
 
-        PVector trueDir = PVector.sub(end, start);
+        PVector trueDir = PVector.sub(head, origin);
         float dotProduct = PVector.dot(DIRECTION, trueDir);
         return dotProduct <= 0;
     }

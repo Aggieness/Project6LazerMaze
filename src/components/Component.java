@@ -1,5 +1,7 @@
 package components;
 
+import light.Ray;
+import light.Segment;
 import processing.core.PVector;
 
 public abstract class Component {
@@ -19,6 +21,24 @@ public abstract class Component {
         position = new PVector(x, y);
         this.movable = movable;
         this.rotatable = rotatable;
+    }
+
+    /**
+     *
+     * @param seg front segment of the ray
+     * @return true if the segment has collided with the component
+     */
+    public boolean hasCollided(Segment seg){
+        //TODO
+        return false;
+    }
+
+    /**
+     *
+     * @param ray the ray of light that has collided with the component
+     */
+    public void collision(Ray ray){
+        //TODO
     }
 
     /**

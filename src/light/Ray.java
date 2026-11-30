@@ -24,6 +24,8 @@ public class Ray {
         if (segments.getFront().isDead()){
             segments.removeFront();
         }
+
+        //TODO collision detection
     }
 
     /**
