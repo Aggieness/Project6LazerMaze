@@ -1,6 +1,7 @@
 package core;
 import processing.core.PApplet;
 import screens.GameScreen;
+import screens.MenuScreen;
 import screens.Screen;
 import screens.ScreenSwitcher;
 
@@ -18,15 +19,16 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 
 	public DrawingSurface() {
 		screens = new ArrayList<>();
-		GameScreen screen1 = new GameScreen(this);
-		screens.add(screen1);
+		MenuScreen menuScreen = new MenuScreen(this);
+		GameScreen gameScreen = new GameScreen(this);
+		screens.add(menuScreen);
+		screens.add(gameScreen);
 		activeScreen = screens.getFirst();
 	}
 
 	public void settings() {
 		size(800, 600);
 	}
-
 
 	public void setup() {
 		windowResizable(false);
@@ -43,8 +45,6 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 
 	@Override
 	/** This method allows the screen to switch between different active screens.
-	 * Lead Coder:
-	 * Last Modified:
 	 *
 	 * @param i the index to which to switch the screen to
 	 */

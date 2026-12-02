@@ -5,7 +5,7 @@ import processing.core.PApplet;
 
 
 /** The class that contains the characteristics all screens have. 
- * @author Zach Shen
+ * @author
  * @version 5/21/2026
  */
 public abstract class Screen extends PApplet{
@@ -15,13 +15,11 @@ public abstract class Screen extends PApplet{
 	
 	/**
 	 * Creates a new screen of width width, height height, and on DrawingSurface surface
-	 * @param width the width of this screen
-	 * @param height the height of this screen
 	 * @param surface the DrawingSurface to draw on
 	 */
-	public Screen(int width, int height, DrawingSurface surface) {
-		this.SCREEN_WIDTH = width;
-		this.SCREEN_HEIGHT = height;
+	public Screen(DrawingSurface surface) {
+		this.SCREEN_WIDTH = 800;
+		this.SCREEN_HEIGHT = 600;
 		this.surface = surface;
 	}
 	

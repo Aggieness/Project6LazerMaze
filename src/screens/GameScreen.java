@@ -17,10 +17,9 @@ public class GameScreen extends Screen {
 	 * @param surface the DrawingSurface to draw on
 	 */
 	public GameScreen(DrawingSurface surface) {
-		super(800, 600, surface);
-		this.b = new Button(50, 200, 150, 50, "hello it's will");
+		super(surface);
+		this.b = new Button(50, 200, 150, 50, "hello it's will", 20);
 		b.setColor(200);
-		b.setTextSize(20);
 	}
 
 
@@ -52,6 +51,7 @@ public class GameScreen extends Screen {
 		b.draw(surface);
 		surface.stroke(0, 200, 255);
 		surface.circle(100,50,100);
+		surface.text("This is the GameScreen", 400, 300);
 	}
 	
 }
