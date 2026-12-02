@@ -44,7 +44,7 @@ public class Ray {
      * adds a new segment to the Ray, allowing it to grow in a new direction
      * @param dir direction of the new segment
      */
-    public void add(PVector dir) {
+    public void addSegment(PVector dir) {
         dir = dir.normalize();
         segments.getFront().setGrowing(false);
         segments.addRear(new Segment(segments.getRear().getHead(), dir));
