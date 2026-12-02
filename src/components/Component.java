@@ -28,18 +28,13 @@ public abstract class Component {
      * @param seg front segment of the ray
      * @return true if the segment has collided with the component
      */
-    public boolean hasCollided(Segment seg){
-        //TODO
-        return false;
-    }
+    public abstract boolean hasCollided(Segment seg);
 
     /**
      *
      * @param ray the ray of light that has collided with the component
      */
-    public void collision(Ray ray){
-        //TODO
-    }
+    public abstract void collision(Ray ray);
 
     /**
      *
