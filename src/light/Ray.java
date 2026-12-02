@@ -46,7 +46,7 @@ public class Ray {
      */
     public void addSegment(PVector dir) {
         dir = dir.normalize();
-        segments.getFront().setGrowing(false);
+        segments.getRear().setGrowing(false);
         segments.addRear(new Segment(segments.getRear().getHead(), dir));
     }
 
