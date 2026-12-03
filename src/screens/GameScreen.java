@@ -1,6 +1,8 @@
 package screens;
 
 import core.DrawingSurface;
+import core.World;
+
 import java.awt.*;
 
 
@@ -11,6 +13,7 @@ import java.awt.*;
 public class GameScreen extends Screen {
 
 	Button backMenuButton;
+	World thisWorld;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
@@ -20,6 +23,16 @@ public class GameScreen extends Screen {
 		super(surface);
 	}
 
+	// The statements in the setup() function
+	// execute once when the program begins
+	/**
+	 * Initializes all objects, settings, and fonts.
+	 */
+	public void setup() {
+		this.backMenuButton = new Button(50, 200, 150, 50, "Back to Menu", 20);
+		backMenuButton.setColor(200);
+		thisWorld = new World(20);
+	}
 
 	/**
 	 * Resets this screen back to its initial state. 
@@ -28,15 +41,7 @@ public class GameScreen extends Screen {
 
 	}
 
-	// The statements in the setup() function 
-	// execute once when the program begins
-	/**
-	 * Initializes all objects, settings, and fonts.
-	 */
-	public void setup() {
-		this.backMenuButton = new Button(50, 200, 150, 50, "Back to Menu", 20);
-		backMenuButton.setColor(200);
-	}
+
 
 	// The statements in draw() are executed until the 
 	// program is stopped. Each statement is executed in 
@@ -55,7 +60,6 @@ public class GameScreen extends Screen {
 	}
 
 	public void mousePressed() {
-		//System.out.println("Clicked");
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		}
