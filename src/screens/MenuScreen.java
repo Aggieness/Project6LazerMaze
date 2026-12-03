@@ -27,6 +27,7 @@ public class MenuScreen extends Screen{
     }
 
     public void mousePressed() {
+        //System.out.println("Clicked");
         if(gameButton.contains(surface.mouseX, surface.mouseY)){
             surface.switchScreen(ScreenSwitcher.GAME_SCREEN);
         }
