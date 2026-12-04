@@ -2,6 +2,7 @@ package components;
 
 import light.Ray;
 import light.Segment;
+import processing.core.PApplet;
 import processing.core.PShape;
 import processing.core.PVector;
 
@@ -38,6 +39,10 @@ public abstract class Component extends PShape{
      * @param ray the ray of light that has collided with the component
      */
     public abstract void collision(Ray ray);
+
+    public void draw(PApplet surface){
+        //this is the default for all components
+    }
 
     /**
      *
