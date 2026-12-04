@@ -2,19 +2,22 @@ package components;
 
 import light.Ray;
 import light.Segment;
+import processing.core.PShape;
 import processing.core.PVector;
 
-public abstract class Component {
+//Each component is either a PShape or a Shape
+public abstract class Component extends PShape{
 
     private PVector position;
-    //TODO: make an image (I don't know how we are planning on making our image)
     private boolean movable;
     private boolean rotatable;
+    private PShape shape; //must be a SVG file, use Adobe Illustrator (provided by Bowdoin) to make graphics
 
-    public Component(float x, float y) {
+    public Component(float x, float y, String imageName) {
         position = new PVector(x, y);
         movable = false;
         rotatable = false;
+        //shape = loadShape(imageName);
     }
 
     public Component(float x, float y, boolean movable, boolean rotatable){
