@@ -1,5 +1,6 @@
 package light;
 
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Segment {
@@ -38,7 +39,7 @@ public class Segment {
     /**
      * updates the segment automatically.
      */
-    public void tick() {
+    public void draw(PApplet surface) {
         if(growing) {
             step();
         }
@@ -50,6 +51,8 @@ public class Segment {
         if(isDead()) {
             origin = head.copy();
         }
+
+        //TODO draw me!
     }
 
     /**

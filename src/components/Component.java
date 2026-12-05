@@ -1,5 +1,6 @@
 package components;
 
+import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
@@ -21,10 +22,11 @@ public abstract class Component extends PShape{
         //shape = loadShape(imageName);
     }
 
-    public Component(float x, float y, boolean movable, boolean rotatable){
+    public Component(float x, float y) {
         position = new PVector(x, y);
-        this.movable = movable;
-        this.rotatable = rotatable;
+        movable = false;
+        rotatable = false;
+        shape = null;
     }
 
     /**
@@ -74,5 +76,10 @@ public abstract class Component extends PShape{
      */
     public float getY(){
         return position.y;
+    }
+
+
+    public int fakeHashCode() {
+        return (int) ((World.WIDTH * getY() + getX()) / World.CELL_SIZE);
     }
 }

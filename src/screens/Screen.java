@@ -10,7 +10,7 @@ import processing.core.PApplet;
  */
 public abstract class Screen extends PApplet{
 
-	public final int SCREEN_WIDTH, SCREEN_HEIGHT;
+	public static final int SCREEN_WIDTH=800, SCREEN_HEIGHT=600;
 	protected final DrawingSurface surface;
 	
 	/**
@@ -18,8 +18,6 @@ public abstract class Screen extends PApplet{
 	 * @param surface the DrawingSurface to draw on
 	 */
 	public Screen(DrawingSurface surface) {
-		this.SCREEN_WIDTH = 800;
-		this.SCREEN_HEIGHT = 600;
 		this.surface = surface;
 	}
 	

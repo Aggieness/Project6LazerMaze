@@ -1,12 +1,23 @@
 package components;
 
+import light.CustomQueue;
 import light.Ray;
 import light.Segment;
+import processing.core.PVector;
 
-public class LightSource extends Component{
+import java.util.ArrayList;
 
-    public LightSource(float x, float y) {
+public abstract class LightSource extends Component{
+
+    private ArrayList<Ray> rays;
+    private PVector direction;
+    private boolean on;
+
+    public LightSource(float x, float y, PVector direction) {
         super(x, y);
+        rays = new ArrayList<>();
+        on = false;
+        this.direction = direction;
     }
 
     @Override
@@ -18,5 +29,43 @@ public class LightSource extends Component{
     public void collision(Ray ray) {
 
     }
+
+    /**
+     * turns on the light, adding a new ray to the list
+     *
+     * @return true if the light was off, otherwise false
+     */
+    public abstract boolean turnOn();
+
+    /**
+     * turns off the light, setting the rays to dying
+     *
+     * @return true if the light was on, otherwise false
+     */
+    public abstract boolean turnOff();
+
+    public boolean getOn(){
+        return on;
+    }
+
+    public void setOn(boolean on){
+        this.on = on;
+    }
+
+    public ArrayList<Ray> getRays(){
+        return rays;
+    }
+
+    public PVector getDirection(){
+        return direction;
+    }
+
+    public boolean equals(Object o){
+        if (o instanceof LightSource ls){
+            return ls.fakeHashCode() == fakeHashCode();
+        }
+        return false;
+    }
+
 
 }
