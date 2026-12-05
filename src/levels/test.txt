@@ -1,0 +1,16 @@
+WWWWWWWWWW
+W.......GW
+W........W
+W...W....W
+W...W....W
+W...W....W
+W...W....W
+W...W....W
+W.L.W....W
+WWWWWWWWWW
+
+**********
+
+# type: amount (#), rotatable (T/F), movable (T/F)
+
+PM: 1, T, T
