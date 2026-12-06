@@ -3,7 +3,7 @@ package components;
 import light.Ray;
 import light.Segment;
 
-public class Mirror extends Component {
+public abstract class Mirror extends Component {
 
 
     public Mirror(float x, float y) {
