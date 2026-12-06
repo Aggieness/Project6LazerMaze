@@ -67,10 +67,10 @@ public class SandboxScreen extends Screen {
 
 
 		//fake grid
-		for (int x = 50; x <= surface.width; x += World.CELL_SIZE) {
-			surface.line(x, 0, x, surface.height);                   // vertical lines
+		for (int x = 0; x <= surface.width; x += World.CELL_SIZE) {
+			surface.line(x, 50, x, surface.height);                   // vertical lines
 		}
-		for (int y = 0; y <= surface.height; y += World.CELL_SIZE) {
+		for (int y = 50; y <= surface.height; y += World.CELL_SIZE) {
 			surface.line(0, y, surface.width, y);                    // horizontal lines
 		}
 
