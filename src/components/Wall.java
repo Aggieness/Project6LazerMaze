@@ -1,12 +1,23 @@
 package components;
 
+import core.World;
 import light.Ray;
 import light.Segment;
+import processing.core.PApplet;
+import processing.core.PShape;
 
 public class Wall extends Component {
-
+    PShape square;
     public Wall(float x, float y) {
         super(x, y);
+    }
+
+    public void draw(PApplet surface){
+        surface.fill(0, 128, 128);
+        surface.stroke(0);
+        surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
+        super.draw(surface);
+        surface.noFill();
     }
 
     @Override

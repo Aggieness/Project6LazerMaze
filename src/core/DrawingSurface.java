@@ -1,9 +1,6 @@
 package core;
 import processing.core.PApplet;
-import screens.GameScreen;
-import screens.MenuScreen;
-import screens.Screen;
-import screens.ScreenSwitcher;
+import screens.*;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -20,9 +17,14 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 	public DrawingSurface() {
 		screens = new ArrayList<>();
 		MenuScreen menuScreen = new MenuScreen(this);
+		LevelScreen levelScreen = new LevelScreen(this);
 		GameScreen gameScreen = new GameScreen(this);
+		SandboxScreen sandboxScreen = new SandboxScreen(this);
 		screens.add(menuScreen);
+		screens.add(levelScreen);
 		screens.add(gameScreen);
+		screens.add(sandboxScreen);
+
 		activeScreen = screens.getFirst();
 	}
 

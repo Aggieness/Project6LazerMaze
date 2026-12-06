@@ -1,33 +1,40 @@
 package components;
-
 import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
+import processing.core.PImage;
 import processing.core.PShape;
 import processing.core.PVector;
 
-//Each component is either a PShape or a Shape
-public abstract class Component extends PShape{
+public abstract class Component{
 
     private PVector position;
     private boolean movable;
     private boolean rotatable;
-    private PShape shape; //must be a SVG file, use Adobe Illustrator (provided by Bowdoin) to make graphics
+    private PImage image;
 
-    public Component(float x, float y, String imageName) {
+    public Component(float x, float y, PImage imageName) {
         position = new PVector(x, y);
         movable = false;
         rotatable = false;
-        //shape = loadShape(imageName);
+        image = imageName;
     }
 
     public Component(float x, float y) {
         position = new PVector(x, y);
         movable = false;
         rotatable = false;
-        shape = null;
+        image = null;
     }
+
+
+    public void draw(PApplet surface){
+        if(image != null){
+            surface.image(image, position.x, position.y);
+        }
+    }
+
 
     /**
      *
@@ -41,10 +48,6 @@ public abstract class Component extends PShape{
      * @param ray the ray of light that has collided with the component
      */
     public abstract void collision(Ray ray);
-
-    public void draw(PApplet surface){
-        //this is the default for all components
-    }
 
     /**
      *

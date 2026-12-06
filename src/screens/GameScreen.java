@@ -6,7 +6,7 @@ import core.World;
 import java.awt.*;
 
 
-/** Is the main game screen with the planets and player. Extends Screen.
+/** Extends Screen.
  * @author Agnes Ko
  * @version 5/25/2026
  */
@@ -64,5 +64,4 @@ public class GameScreen extends Screen {
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		}
 	}
-	
 }

@@ -1,5 +1,6 @@
 package screens;
 import core.DrawingSurface;
+import processing.core.PImage;
 
 public class MenuScreen extends Screen{
     /**
@@ -9,6 +10,7 @@ public class MenuScreen extends Screen{
      */
 
     Button gameButton, sandboxButton, infoButton;
+    PImage image;
 
     public MenuScreen(DrawingSurface surface) {
         super(surface);
@@ -16,20 +18,27 @@ public class MenuScreen extends Screen{
     }
 
     public void setup() {
-        this.gameButton = new Button(250, 200, 300, 50, "Lazer Maze Game", 32);
-
+        this.sandboxButton = new Button(218, 350, 180, 72, "", 32);
+        this.gameButton = new Button(445, 350, 135, 72, "", 32);
+        image = surface.loadImage("img/mainScreen.png");
     }
 
     public void draw() {
-        surface.background(0,0,0);
+        //surface.background(0,0,0);
+        surface.image(image, 0, 0);
         gameButton.draw(surface);
-        surface.text("This is the MenuScreen", 400, 300);
+        sandboxButton.draw(surface);
+        //surface.text("This is the MenuScreen", 400, 300);
     }
 
     public void mousePressed() {
-        //System.out.println("Clicked");
+        System.out.println(surface.mouseX + ", " + surface.mouseY);
         if(gameButton.contains(surface.mouseX, surface.mouseY)){
-            surface.switchScreen(ScreenSwitcher.GAME_SCREEN);
+            surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
         }
+        if(sandboxButton.contains(surface.mouseX, surface.mouseY)){
+            surface.switchScreen(ScreenSwitcher.SANDBOX_SCREEN);
+        }
+
     }
 }

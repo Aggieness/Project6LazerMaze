@@ -6,11 +6,12 @@ package screens;
  */
 public interface ScreenSwitcher {
 	public static final int MENU_SCREEN = 0;
-	public static final int GAME_SCREEN = 1;
-	public static final int SANDBOX_SCREEN = 2;
-	public static final int INSTRUCTIONS_SCREEN = 3;
-	public static final int MESSAGE_SCREEN = 4;
-	public static final int WIN_SCREEN = 5;
+	public static final int LEVEL_SCREEN = 1;
+	public static final int GAME_SCREEN = 2;
+	public static final int SANDBOX_SCREEN = 3;
+	public static final int INSTRUCTIONS_SCREEN = 4;
+	public static final int MESSAGE_SCREEN = 5;
+	public static final int WIN_SCREEN = 6;
 	
 	/**
 	 * Switches the current screen to the screen coded to the value of i

@@ -1,0 +1,66 @@
+package screens;
+
+import core.DrawingSurface;
+import core.World;
+
+
+/** Extends Screen.
+ * @author Agnes Ko
+ * @version 5/25/2026
+ */
+public class SandboxScreen extends Screen {
+
+	Button backMenuButton;
+	World thisWorld;
+
+	/**
+	 * Creates an GameScreen. The constructor initializes all arrays and buttons
+	 * @param surface the DrawingSurface to draw on
+	 */
+	public SandboxScreen(DrawingSurface surface) {
+		super(surface);
+	}
+
+	// The statements in the setup() function
+	// execute once when the program begins
+	/**
+	 * Initializes all objects, settings, and fonts.
+	 */
+	public void setup() {
+		this.backMenuButton = new Button(10, 500, 150, 50, "Back to Menu", 20);
+		backMenuButton.setColor(200);
+		thisWorld = new World();
+	}
+
+	/**
+	 * Resets this screen back to its initial state. 
+	 */
+	public void reset() {
+
+	}
+
+
+
+	// The statements in draw() are executed until the 
+	// program is stopped. Each statement is executed in 
+	// sequence and after the last line is read, the first 
+	// line is executed again.
+	/**
+	 * Draws all objects to the screen. Additionally, handles all interactions between the player and other object, 
+	 * and draws the minimap and text. Overrides draw from PApplet
+	 */
+	public void draw() {
+		surface.background(255,255,255);
+		backMenuButton.draw(surface);
+		surface.stroke(0, 200, 255);
+		surface.circle(100,50,100);
+		surface.text("This is the Sandbox Screen", 400, 300);
+	}
+
+	public void mousePressed() {
+		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
+			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		}
+	}
+	
+}
