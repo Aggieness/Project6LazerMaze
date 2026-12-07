@@ -37,4 +37,9 @@ public class PlanarMirror extends Component {
     public void collision(Ray ray) {
 
     }
+
+    @Override
+    public String toString() {
+        return "Planar Mirror @ [" + getX() + ", " + getY() + "]";
+    }
 }

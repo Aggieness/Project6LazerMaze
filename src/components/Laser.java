@@ -31,4 +31,8 @@ public class Laser extends LightSource{
         return true;
     }
 
+    public String toString(){
+        return "Laser @ [" + getX() + ", " + getY() + "]";
+    }
+
 }

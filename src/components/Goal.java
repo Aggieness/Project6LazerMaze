@@ -18,4 +18,8 @@ public class Goal extends Component{
     public void collision(Ray ray) {
 
     }
+
+    public String toString(){
+        return "Goal @ [" + getX() + ", " + getY() + "]";
+    }
 }

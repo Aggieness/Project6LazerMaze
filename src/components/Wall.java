@@ -30,4 +30,8 @@ public class Wall extends Component {
         ray.setGrowing(false);
     }
 
+    public String toString(){
+        return "Wall @ [" + getX() +", " + getY() + "]";
+    }
+
 }

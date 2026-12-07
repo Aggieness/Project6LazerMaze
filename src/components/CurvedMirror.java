@@ -74,5 +74,9 @@ public class CurvedMirror extends Component{
     public void collision(Ray ray) {
 
     }
+
+    public String toString(){
+        return "Curved Mirror @ [" + getX() + ", " + getY() + "]";
+    }
     
 }
