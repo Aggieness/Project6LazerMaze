@@ -44,11 +44,19 @@ public class CurvedMirror extends Component{
     }
 
     private PVector collisionPoint(Segment seg) {
-        PVector point = seg.getHead();
+        PVector head = seg.getHead();
+        PVector origin = seg.getOrigin();
         PVector heading = seg.getDir();
-        PVector dir = pointHeading(point);
+        PVector dir = pointHeading(head);
         if(dir.heading() >= start && dir.heading() <= start + angle) {
-            if(center().dist(point) >= innerR() && center().dist(point) <= outerR()) {
+            if(center().dist(head) >= innerR() && center().dist(head) <= outerR()) {
+                float intersectionR;
+                if(PVector.dot(heading, dir) > 0) {
+                    intersectionR = innerR();
+                } else {
+                    intersectionR = outerR();
+                }
+
                 return dir.mult((outerR() + innerR()) / 2f).add(center());//ignoring thickness (reflects off of the middle of the mirror)
             }
         }
