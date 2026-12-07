@@ -4,7 +4,10 @@ import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
+import processing.core.PConstants;
 import processing.core.PShape;
+import processing.core.PVector;
+
 import java.awt.geom.Rectangle2D;
 
 import static processing.core.PApplet.radians;
@@ -13,17 +16,25 @@ import static processing.core.PApplet.radians;
 
 public class PlanarMirror extends Component {
 
+    public static final float thickness = 5;
+    public static final float length = World.CELL_SIZE - 5;
     private PShape mirror;
+    private float angle;
 
     public PlanarMirror(float x, float y) {
         super(x, y);
+        angle = -PConstants.PI / 2;
+    }
 
+    public PlanarMirror(float x, float y, float angle) {
+        super(x, y);
+        this.angle = angle;
     }
 
     public void draw(PApplet surface){
         surface.stroke(0);
-        surface.strokeWeight(5);
-        surface.line(getX() + 5, getY() + 5, getX() + World.CELL_SIZE - 5, getY() + World.CELL_SIZE - 5);
+        surface.strokeWeight(thickness);
+        surface.line(startPoint().x, startPoint().y, endPoint().x, endPoint().y);
         super.draw(surface);
         surface.noFill();
     }
@@ -36,6 +47,14 @@ public class PlanarMirror extends Component {
     @Override
     public void collision(Ray ray) {
 
+    }
+
+    private PVector startPoint() {
+        return PVector.sub(center(), PVector.fromAngle(angle).mult(length / 2));
+    }
+
+    private PVector endPoint() {
+        return PVector.add(center(), PVector.fromAngle(angle).mult(length / 2));
     }
 
     @Override

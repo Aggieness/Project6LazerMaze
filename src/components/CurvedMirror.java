@@ -9,7 +9,7 @@ import processing.core.PVector;
 
 public class CurvedMirror extends Component{
 
-    private static final float diameter = World.CELL_SIZE - 8f;
+    private static final float diameter = World.CELL_SIZE - 8;
     private static final float thickness = 5;
     private float angle;
     private float start;
@@ -46,20 +46,31 @@ public class CurvedMirror extends Component{
     private PVector collisionPoint(Segment seg) {
         PVector point = seg.getHead();
         PVector heading = seg.getDir();
-        if(pointHeading(point).heading() >= start && pointHeading(point).heading() <= start + angle) {
+        PVector dir = pointHeading(point);
+        if(dir.heading() >= start && dir.heading() <= start + angle) {
             if(center().dist(point) >= innerR() && center().dist(point) <= outerR()) {
-                //TODO: calculate the point where they do intersect
+                return dir.mult((outerR() + innerR()) / 2f).add(center());//ignoring thickness (reflects off of the middle of the mirror)
             }
         }
         return null;
     }
 
-    private PVector pointHeading(PVector point) {
-        return PVector.sub(point, center()).normalize();
+    @Override
+    public void collision(Ray ray) {
+        PVector normal = pointHeading(collisionPoint(ray.getHead())).normalize();
+        PVector current = ray.getHead().getHead().normalize();
+        if(PVector.dot(normal, current) > 0) {
+            normal = normal.mult(-1);
+        }
+        ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
     }
 
-    private PVector center() {
-        return new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f);
+    public String toString(){
+        return "Curved Mirror @ [" + getX() + ", " + getY() + "]";
+    }
+
+    private PVector pointHeading(PVector point) {
+        return PVector.sub(point, center()).normalize();
     }
 
     private float outerR() {
@@ -69,14 +80,4 @@ public class CurvedMirror extends Component{
     private float innerR() {
         return (diameter - thickness) / 2;
     }
-
-    @Override
-    public void collision(Ray ray) {
-
-    }
-
-    public String toString(){
-        return "Curved Mirror @ [" + getX() + ", " + getY() + "]";
-    }
-    
 }

@@ -35,6 +35,9 @@ public abstract class Component{
         }
     }
 
+    public PVector center() {
+        return new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f);
+    }
 
     /**
      *

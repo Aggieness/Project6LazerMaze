@@ -52,7 +52,8 @@ public class Segment {
             origin = head.copy();
         }
 
-        //TODO draw me!
+        surface.stroke(255, 0, 0);
+        surface.line(origin.x, origin.y, head.x, head.y);
     }
 
     /**
@@ -114,7 +115,6 @@ public class Segment {
      * @return true if the segment does not exist
      */
     public boolean isDead() {
-        //TODO: check death detection
         /*
         the logic is to compare the actual direction (start --> end) against the set direction.
         if they are in the same direction, then the dot product between the set direction and
