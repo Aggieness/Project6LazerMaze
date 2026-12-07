@@ -41,12 +41,16 @@ public class PlanarMirror extends Component {
 
     @Override
     public boolean hasCollided(Segment seg) {
-        return false;
+        return collisionPoint(seg) != null;
     }
 
     @Override
     public void collision(Ray ray) {
 
+    }
+
+    private PVector collisionPoint(Segment seg) {
+        return null;
     }
 
     private PVector startPoint() {
