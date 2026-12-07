@@ -6,24 +6,98 @@ import processing.core.PApplet;
 import processing.core.PVector;
 import screens.Screen;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 public class World {
 
     private HashMap<Integer, Component> components;
     private ArrayList<LightSource> lightSources;
+    private HashMap<Character, Integer> inventoryMap;
     public static final int CELL_SIZE=50;
-    public static final int WIDTH=Screen.SCREEN_WIDTH / CELL_SIZE,
-                            HEIGHT=Screen.SCREEN_HEIGHT / CELL_SIZE;
+    public static final int WIDTH=Screen.SCREEN_WIDTH / CELL_SIZE;
+    public static final int HEIGHT=Screen.SCREEN_HEIGHT / CELL_SIZE;
     public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3;
 
     /**
      *
      */
-    public World(){
+    public World(String pathName) throws IllegalArgumentException{
         lightSources = new ArrayList<>();
         components = new HashMap<>();
+        inventoryMap = new HashMap<>();
+
+        try{
+            Scanner scanner = new Scanner(new File(pathName));
+
+            String nextLine = scanner.nextLine();
+
+            if (!pathName.contains(nextLine)){
+                throw new IllegalArgumentException("File must start with the filename");
+            }
+
+            do {
+                nextLine = scanner.nextLine();
+            } while (nextLine.isEmpty() || nextLine.startsWith("#"));
+
+            int y = 0;
+
+            do {
+                nextLine = scanner.nextLine();
+                char[] mapLine = nextLine.toCharArray();
+
+                for (int x = 0; x < mapLine.length; x++) {
+                    if (mapLine[x] == 'W'){
+                        Wall wall = new Wall(x * CELL_SIZE, y * CELL_SIZE);
+                        components.put(wall.fakeHashCode(), wall);
+                    } else if (mapLine[x] == 'G'){
+                        Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
+                        components.put(goal.fakeHashCode(), goal);
+                    }
+                }
+
+                y++;
+            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
+
+            do {
+                nextLine = scanner.nextLine();
+            } while (nextLine.isEmpty() || nextLine.startsWith("#"));
+
+            do {
+                nextLine = scanner.nextLine();
+
+                String[] line = nextLine.split(" ");
+
+                if (line[0].startsWith("L")) {
+                    int myX = Integer.parseInt(line[1]);
+                    int myY = Integer.parseInt(line[2]);
+                    int myDir = Integer.parseInt(line[3]);
+
+                    Laser laser = new Laser(myX, myY, PVector.fromAngle((float) Math.toRadians(myDir)));
+                    components.put(laser.fakeHashCode(), laser);
+                }
+
+            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
+
+            do {
+                nextLine = scanner.nextLine();
+            } while (nextLine.isEmpty() || nextLine.startsWith("#"));
+
+            do {
+                nextLine = scanner.nextLine();
+                String[] line = nextLine.split(" ");
+                inventoryMap.put(line[0].charAt(0), Integer.parseInt(line[1]));
+            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
+
+        } catch (FileNotFoundException e) {
+            System.out.println("scanner error: " + e.getMessage());
+        } catch (NoSuchElementException e){
+            System.out.println("Poorly written file class");
+        }
     }
 
     /**

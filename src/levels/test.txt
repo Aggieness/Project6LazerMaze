@@ -1,16 +1,24 @@
-WWWWWWWWWW
-W.......GW
-W........W
-W...W....W
-W...W....W
-W...W....W
-W...W....W
-W...W....W
-W.L.W....W
-WWWWWWWWWW
+test.txt
 
-**********
+############
 
-# type: amount (#), rotatable (T/F), movable (T/F)
+WWWWWWWWWWWWWWWW
+W.............GW
+W..............W
+W...W..........W
+W...W..........W
+W...W..........W
+W...W..........W
+W...W..........W
+W...W..........W
+W...W..........W
+W...W..........W
+WWWWWWWWWWWWWWWW
 
-PM: 1, T, T
+################
+
+L 9 2 90 1 0
+
+##############
+
+P 1

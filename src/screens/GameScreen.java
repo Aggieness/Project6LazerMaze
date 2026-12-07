@@ -31,7 +31,7 @@ public class GameScreen extends Screen {
 	public void setup() {
 		this.backMenuButton = new Button(50, 200, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
-		thisWorld = new World();
+		thisWorld = new World("src/levels/test.txt");
 	}
 
 	/**

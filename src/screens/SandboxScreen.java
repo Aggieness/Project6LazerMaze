@@ -37,7 +37,7 @@ public class SandboxScreen extends Screen {
 	public void setup() {
 		this.backMenuButton = new Button(10, 550, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
-		thisWorld = new World();
+		thisWorld = new World("src/levels/test.txt");
 
 		//testing components
 		wall = new Wall(50, 50);
