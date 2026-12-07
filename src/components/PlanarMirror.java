@@ -17,7 +17,6 @@ public class PlanarMirror extends Mirror {
     }
 
     public void draw(PApplet surface){
-        surface.fill(128, 128, 128);
         surface.stroke(0);
         surface.strokeWeight(5);
         surface.line(getX() + 5, getY() + 5, getX() + World.CELL_SIZE - 5, getY() + World.CELL_SIZE - 5);

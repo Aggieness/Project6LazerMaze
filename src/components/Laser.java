@@ -1,6 +1,7 @@
 package components;
 
 import light.Ray;
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Laser extends LightSource{
@@ -8,7 +9,6 @@ public class Laser extends LightSource{
     public Laser(float x, float y, PVector direction) {
         super(x, y, direction);
     }
-
 
 
     public boolean turnOn(){

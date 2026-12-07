@@ -1,5 +1,7 @@
 package screens;
 
+import components.CurvedMirror;
+import components.LightSource;
 import components.PlanarMirror;
 import components.Wall;
 import core.DrawingSurface;
@@ -16,6 +18,8 @@ public class SandboxScreen extends Screen {
 	World thisWorld;
 	Wall wall;
 	PlanarMirror planarMirror;
+	CurvedMirror curvedMirror;
+	LightSource lightSource;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
@@ -38,6 +42,8 @@ public class SandboxScreen extends Screen {
 		//testing components
 		wall = new Wall(50, 50);
 		planarMirror = new PlanarMirror(50, 100);
+		curvedMirror = new CurvedMirror(100, 100);
+		lightSource = new Light
 	}
 
 	/**
@@ -77,6 +83,7 @@ public class SandboxScreen extends Screen {
 		//drawing components
 		wall.draw(surface);
 		planarMirror.draw(surface);
+		curvedMirror.draw(surface);
 
 	}
 

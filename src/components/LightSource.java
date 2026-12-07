@@ -3,6 +3,7 @@ package components;
 import light.CustomQueue;
 import light.Ray;
 import light.Segment;
+import processing.core.PApplet;
 import processing.core.PVector;
 
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public abstract class LightSource extends Component{
         on = false;
         this.direction = direction;
     }
+
 
     @Override
     public boolean hasCollided(Segment seg) {
