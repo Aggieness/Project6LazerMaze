@@ -1,6 +1,8 @@
 package components;
 
 import core.World;
+import light.Ray;
+import light.Segment;
 import processing.core.PApplet;
 import processing.core.PShape;
 import java.awt.geom.Rectangle2D;
@@ -9,8 +11,10 @@ import static processing.core.PApplet.radians;
 
 //Should also make a Rectangle2D.Double where the rectangle is to make calcuations easier
 
-public class PlanarMirror extends Mirror {
-    PShape mirror;
+public class PlanarMirror extends Component {
+
+    private PShape mirror;
+
     public PlanarMirror(float x, float y) {
         super(x, y);
 
@@ -24,4 +28,13 @@ public class PlanarMirror extends Mirror {
         surface.noFill();
     }
 
+    @Override
+    public boolean hasCollided(Segment seg) {
+        return false;
+    }
+
+    @Override
+    public void collision(Ray ray) {
+
+    }
 }

@@ -73,7 +73,7 @@ public class Segment {
      *
      * @return A unit vector in the direction of the segment
      */
-    private PVector getDir() {
+    public PVector getDir() {
         return DIRECTION.copy();
     }
 
