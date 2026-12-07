@@ -43,7 +43,6 @@ public class SandboxScreen extends Screen {
 		wall = new Wall(50, 50);
 		planarMirror = new PlanarMirror(50, 100);
 		curvedMirror = new CurvedMirror(100, 100);
-		lightSource = new Light
 	}
 
 	/**
