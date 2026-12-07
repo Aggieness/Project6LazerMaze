@@ -46,8 +46,7 @@ public class World {
 
             int y = 0;
 
-            do {
-                nextLine = scanner.nextLine();
+            while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 char[] mapLine = nextLine.toCharArray();
 
                 for (int x = 0; x < mapLine.length; x++) {
@@ -61,15 +60,14 @@ public class World {
                 }
 
                 y++;
-            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
-
-            do {
                 nextLine = scanner.nextLine();
-            } while (nextLine.isEmpty() || nextLine.startsWith("#"));
+            }
 
-            do {
+            while (nextLine.isEmpty() || nextLine.startsWith("#")) {
                 nextLine = scanner.nextLine();
+            }
 
+            while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 String[] line = nextLine.split(" ");
 
                 if (line[0].startsWith("L")) {
@@ -77,21 +75,31 @@ public class World {
                     int myY = Integer.parseInt(line[2]);
                     int myDir = Integer.parseInt(line[3]);
 
-                    Laser laser = new Laser(myX, myY, PVector.fromAngle((float) Math.toRadians(myDir)));
+                    Laser laser = new Laser(myX * CELL_SIZE, myY * CELL_SIZE, PVector.fromAngle((float) Math.toRadians(myDir)));
                     components.put(laser.fakeHashCode(), laser);
+                } else if (line[0].startsWith("P")) {
+                    int myX = Integer.parseInt(line[1]);
+                    int myY = Integer.parseInt(line[2]);
+                    int myDir = Integer.parseInt(line[3]);
+
+                    PlanarMirror pm = new PlanarMirror(myX * CELL_SIZE, myY * CELL_SIZE);
+                    components.put(pm.fakeHashCode(), pm);
                 }
 
-            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
-
-            do {
                 nextLine = scanner.nextLine();
-            } while (nextLine.isEmpty() || nextLine.startsWith("#"));
+            }
 
-            do {
+            while (nextLine.isEmpty() || nextLine.startsWith("#")) {
                 nextLine = scanner.nextLine();
+            }
+
+            while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 String[] line = nextLine.split(" ");
                 inventoryMap.put(line[0].charAt(0), Integer.parseInt(line[1]));
-            } while (!(nextLine.isEmpty() || nextLine.startsWith("#")));
+                if (scanner.hasNext()) {
+                    nextLine = scanner.nextLine();
+                }
+            }
 
         } catch (FileNotFoundException e) {
             System.out.println("scanner error: " + e.getMessage());

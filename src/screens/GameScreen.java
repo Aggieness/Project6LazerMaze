@@ -54,9 +54,10 @@ public class GameScreen extends Screen {
 	public void draw() {
 		surface.background(255,255,255);
 		backMenuButton.draw(surface);
-		surface.stroke(0, 200, 255);
-		surface.circle(100,50,100);
-		surface.text("This is the GameScreen", 400, 300);
+//		surface.stroke(0, 200, 255);
+//		surface.circle(100,50,100);
+//		surface.text("This is the GameScreen", 400, 300);
+		thisWorld.draw(surface);
 	}
 
 	public void mousePressed() {

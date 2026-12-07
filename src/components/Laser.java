@@ -1,5 +1,6 @@
 package components;
 
+import core.World;
 import light.Ray;
 import processing.core.PApplet;
 import processing.core.PVector;
@@ -29,6 +30,27 @@ public class Laser extends LightSource{
         setOn(false);
         getRays().getLast().setDying(false);
         return true;
+    }
+
+    public void draw(PApplet surface){
+        surface.fill(237, 225, 180);
+        surface.stroke(0);
+
+        float x = getX() + World.CELL_SIZE / 10f;
+        float y = getY() + World.CELL_SIZE / 3f;
+        float width = World.CELL_SIZE * 4 / 5f;
+        float height = World.CELL_SIZE / 3f;
+
+        surface.pushMatrix();
+        surface.translate(x + width / 2f, y + height / 2f);
+        surface.rotate(-getDirection().heading());
+        surface.rect(-width / 2f, -height / 2f, width, height);
+        surface.fill(204, 18, 18);
+        surface.rect(width * 3 / 10f, -height / 2f, width / 5f, height);
+        surface.popMatrix();
+
+        super.draw(surface);
+        surface.noFill();
     }
 
     public String toString(){
