@@ -136,7 +136,7 @@ public class World {
             throw new IllegalArgumentException("Position out of bounds");
         }
 
-        int code = (int) ((WIDTH * y + x) / CELL_SIZE);
+        int code = Component.fakeHashCode(x, y);
         return components.get(code);
     }
 
@@ -194,6 +194,17 @@ public class World {
 
                 //TODO fix the collisions
                 Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
+
+                //DEBUG:
+                surface.stroke(150, 255, 255);
+                surface.strokeWeight(10);
+                if(comp != null)
+                    surface.rect(comp.getX(), comp.getY(), CELL_SIZE, CELL_SIZE);
+                surface.stroke(150, 255, 150);
+                PVector h = ray.getHead().getHead();
+                surface.strokeWeight(5);
+                surface.rect((int)(h.x / CELL_SIZE) * CELL_SIZE, (int)(h.y / CELL_SIZE) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+
                 if (comp != null && comp.hasCollided(ray.getHead())){
                     comp.collision(ray);
                 }

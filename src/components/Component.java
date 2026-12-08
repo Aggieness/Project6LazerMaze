@@ -86,6 +86,12 @@ public abstract class Component{
 
 
     public int fakeHashCode() {
-        return (int) ((World.WIDTH * getY() + getX()) / World.CELL_SIZE);
+        return fakeHashCode(getX(), getY());
+    }
+
+    public static int fakeHashCode(float x, float y) {
+        int xN = (int)(x / World.CELL_SIZE);
+        int yN = (int)(y / World.CELL_SIZE);
+        return World.WIDTH * xN + yN;
     }
 }
