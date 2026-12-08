@@ -42,18 +42,23 @@ public class PlanarMirror extends Component {
 
     @Override
     public void collision(Ray ray) {
-        PVector current = ray.getHead().getHead().normalize();
-        PVector normal = this.normal;
+        PVector current = ray.getHead().getHead().copy().normalize();
+        PVector normal = this.normal.copy();
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
-        ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
+
+        ray.addSegment(PVector.fromAngle(current.heading() + 2 * (current.heading() - normal.heading() + PConstants.HALF_PI)));
+
+//        ray.addSegment(PVector.fromAngle(normal.heading() * 2 + current.heading()));
+
+//        ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
     }
 
     private PVector collisionPoint(Segment seg) {
-        PVector origin = seg.getOrigin();
-        PVector head = seg.getHead();
-        PVector dir = seg.getDir();
+        PVector origin = seg.getOrigin().copy();
+        PVector head = seg.getHead().copy();
+        PVector dir = seg.getDir().copy();
         PVector relativePos = PVector.sub(head, center()).rotate(normal.heading() - PConstants.PI / 2);
         if(relativePos.x >= -length / 2 && relativePos.x <= length / 2) {
             if(relativePos.y >= -thickness / 2 && relativePos.y <= thickness / 2) {
@@ -78,11 +83,11 @@ public class PlanarMirror extends Component {
     }
 
     private PVector startPoint() {
-        return PVector.sub(center(), normal.copy().mult(length / 2));
+        return PVector.add(center(), normal.copy().rotate(-PConstants.HALF_PI).mult(length / 2));
     }
 
     private PVector endPoint() {
-        return PVector.add(center(), normal.copy().mult(length / 2));
+        return PVector.add(center(), normal.copy().rotate(PConstants.HALF_PI).mult(length / 2));
     }
 
     @Override
