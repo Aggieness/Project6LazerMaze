@@ -50,14 +50,16 @@ public class CurvedMirror extends Component{
         PVector dir = pointHeading(head);
         if(dir.heading() >= start && dir.heading() <= start + angle) {
             if(center().dist(head) >= innerR() && center().dist(head) <= outerR()) {
+                PVector h = PVector.sub(head.copy(), center());
                 float intersectionR;
+                float a = dir.x * h.y + dir.y * h.y;
                 if(PVector.dot(heading, dir) > 0) {
                     intersectionR = innerR();
+                    a += (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
                 } else {
                     intersectionR = outerR();
+                    a -= (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
                 }
-                PVector h = PVector.sub(head.copy(), center());
-                float a = dir.x * h.y + dir.y * h.y + (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
                 return PVector.sub(head, dir.mult(a));
             }
         }
