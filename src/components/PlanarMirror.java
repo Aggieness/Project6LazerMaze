@@ -37,23 +37,25 @@ public class PlanarMirror extends Component {
 
     @Override
     public boolean hasCollided(Segment seg) {
-        return collisionPoint(seg) != null;
+        PVector normal = this.normal.copy();
+        PVector head = seg.getHead().copy();
+        PVector relativePos = PVector.sub(head, center()).rotate(normal.heading() - PConstants.PI / 2);
+        if(relativePos.x >= -length / 2 && relativePos.x <= length / 2) {
+            return relativePos.y >= -thickness / 2 && relativePos.y <= thickness / 2;
+        }
+        return false;
     }
 
     @Override
     public void collision(Ray ray) {
-        PVector current = ray.getHead().getHead().copy().normalize();
+        PVector current = ray.getHead().getDir().copy();
         PVector normal = this.normal.copy();
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
 
-        //ray.setHead(collisionPoint(ray.getHead()));
-        ray.addSegment(PVector.fromAngle(current.heading() + 2 * (current.heading() - normal.heading() + PConstants.HALF_PI)));
-
-//        ray.addSegment(PVector.fromAngle(normal.heading() * 2 + current.heading()));
-
-//        ray.addSegment(normal.copy().rotate(normal.heading() - current.mult(-1).heading()));
+//        ray.setHead(collisionPoint(ray.getHead()));
+        ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 
     private PVector collisionPoint(Segment seg) {
@@ -62,26 +64,24 @@ public class PlanarMirror extends Component {
         PVector head = seg.getHead().copy();
         PVector dir = seg.getDir().copy();
         PVector relativePos = PVector.sub(head, center()).rotate(normal.heading() - PConstants.PI / 2);
-        if(relativePos.x >= -length / 2 && relativePos.x <= length / 2) {
-            if(relativePos.y >= -thickness / 2 && relativePos.y <= thickness / 2) {
-                PVector newStart;
-                PVector newEnd;
-                if(PVector.dot(dir, normal) > 0) {
-                    newStart = PVector.sub(startPoint(), normal.mult(thickness / 2));
-                    newEnd = PVector.sub(endPoint(), normal.mult(thickness / 2));
-                } else {
-                    newStart = PVector.add(startPoint(), normal.mult(thickness / 2));
-                    newEnd = PVector.add(endPoint(), normal.mult(thickness / 2));
-                }
-                float denom = (newStart.x - newEnd.x)*(origin.y - head.y) - (newStart.y - newEnd.y)*(origin.x - head.x);
-                float num1 = (newStart.x * newEnd.y - newStart.y * newEnd.x);
-                float num2 = (origin.x * head.y - origin.y * head.x);
-                float finalX = (num1 * (origin.x - head.x) - num2 * (newStart.x - newEnd.x))/ denom;
-                float finalY = (num1 * (origin.y - head.y) - num2 * (newStart.y - newEnd.y)) / denom;
-                return new PVector(finalX, finalY);//Line intersection formula: https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
-            }
+        PVector newStart;
+        PVector newEnd;
+        if(PVector.dot(dir, normal) > 0) {
+            newStart = PVector.sub(startPoint(), normal.mult(thickness / 2));
+            newEnd = PVector.sub(endPoint(), normal.mult(thickness / 2));
+        } else {
+            newStart = PVector.add(startPoint(), normal.mult(thickness / 2));
+            newEnd = PVector.add(endPoint(), normal.mult(thickness / 2));
         }
-        return null;
+        float denom = (newStart.x - newEnd.x)*(origin.y - head.y) - (newStart.y - newEnd.y)*(origin.x - head.x);
+        if(denom == 0) {
+            throw new IllegalArgumentException("There is no collision point!");
+        }
+        float num1 = (newStart.x * newEnd.y - newStart.y * newEnd.x);
+        float num2 = (origin.x * head.y - origin.y * head.x);
+        float finalX = (num1 * (origin.x - head.x) - num2 * (newStart.x - newEnd.x))/ denom;
+        float finalY = (num1 * (origin.y - head.y) - num2 * (newStart.y - newEnd.y)) / denom;
+        return new PVector(finalX, finalY);//Line intersection formula: https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
     }
 
     private PVector startPoint() {

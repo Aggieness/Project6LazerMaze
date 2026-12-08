@@ -41,41 +41,44 @@ public class CurvedMirror extends Component{
 
     @Override
     public boolean hasCollided(Segment seg) {
-        return collisionPoint(seg) != null;
+        PVector head = seg.getHead();
+        PVector dir = pointHeading(head);
+        if(dir.heading() >= start && dir.heading() <= start + angle) {
+            return center().dist(head) >= innerR() && center().dist(head) <= outerR();
+        }
+        return false;
     }
 
     private PVector collisionPoint(Segment seg) {
         PVector head = seg.getHead();
         PVector heading = seg.getDir();
         PVector dir = pointHeading(head);
-        if(dir.heading() >= start && dir.heading() <= start + angle) {
-            if(center().dist(head) >= innerR() && center().dist(head) <= outerR()) {
-                PVector h = PVector.sub(head.copy(), center());
-                float intersectionR;
-                float a = dir.x * h.y + dir.y * h.y;
-                if(PVector.dot(heading, dir) > 0) {
-                    intersectionR = innerR();
-                    a += (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
-                } else {
-                    intersectionR = outerR();
-                    a -= (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
-                }
-                return PVector.sub(head, dir.mult(a));
-            }
+        PVector h = PVector.sub(head.copy(), center());
+        float intersectionR;
+        float a = dir.x * h.y + dir.y * h.y;
+        if (PVector.dot(heading, dir) > 0) {
+            intersectionR = innerR();
+            a += (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
+        } else {
+            intersectionR = outerR();
+            a -= (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
         }
-        return null;
+        if(Float.isNaN(a)) {
+            throw new IllegalArgumentException("There is no collision point!");
+        }
+        return PVector.sub(head, dir.mult(a));
     }
 
     @Override
-    public void collision(Ray ray) {//STILL HAVE TO RESET SEGMENT END POSITION
+    public void collision(Ray ray) {
         PVector collisionPoint = collisionPoint(ray.getHead());
         PVector normal = pointHeading(collisionPoint).normalize();
-        PVector current = ray.getHead().getHead().normalize();
+        PVector current = ray.getHead().getDir().normalize();
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
-        ray.setHead(collisionPoint);
-        ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
+//        ray.setHead(collisionPoint);
+        ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 
     public String toString(){
