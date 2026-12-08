@@ -17,12 +17,13 @@ public class CurvedMirror extends Component{
     public CurvedMirror(float x, float y) {
         super(x, y);
         start = 0;
+        angle = PConstants.PI;
     }
 
-    public CurvedMirror(float x, float y, float angle) {
+    public CurvedMirror(float x, float y, float start, float angle) {
         super(x, y);
         this.angle = angle;
-        start = 0;
+        this.start = start;
 
     }
 
@@ -45,7 +46,6 @@ public class CurvedMirror extends Component{
 
     private PVector collisionPoint(Segment seg) {
         PVector head = seg.getHead();
-        PVector origin = seg.getOrigin();
         PVector heading = seg.getDir();
         PVector dir = pointHeading(head);
         if(dir.heading() >= start && dir.heading() <= start + angle) {
@@ -56,8 +56,9 @@ public class CurvedMirror extends Component{
                 } else {
                     intersectionR = outerR();
                 }
-
-                return dir.mult((outerR() + innerR()) / 2f).add(center());//ignoring thickness (reflects off of the middle of the mirror)
+                PVector h = PVector.sub(head.copy(), center());
+                float a = dir.x * h.y + dir.y * h.y + (float) Math.sqrt(dir.x * dir.x * h.x * h.x + 2 * dir.x * h.x * dir.y * h.y + dir.y * dir.y * h.y * h.y - h.mag() + intersectionR * intersectionR);
+                return PVector.sub(head, dir.mult(a));
             }
         }
         return null;
