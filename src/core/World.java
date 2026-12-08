@@ -79,14 +79,15 @@ public class World {
                     case "L" -> {
                         Laser laser = new Laser(compX, compY, PVector.fromAngle(angle));
                         components.put(laser.fakeHashCode(), laser);
+                        lightSources.add(laser);
                     }
                     case "P" -> {
-                        PlanarMirror pm = new PlanarMirror(compX, compY, PConstants.PI - angle);
+                        PlanarMirror pm = new PlanarMirror(compX, compY, angle);
                         components.put(pm.fakeHashCode(), pm);
                     }
                     case "C" -> {
                         float sweep = PConstants.PI;
-                        CurvedMirror cm = new CurvedMirror(compX, compY, PConstants.PI - angle, sweep);
+                        CurvedMirror cm = new CurvedMirror(compX, compY, angle, sweep);
                         components.put(cm.fakeHashCode(), cm);
                     }
                     default -> throw new IllegalArgumentException("Incorrect component character used");
@@ -136,11 +137,7 @@ public class World {
         }
 
         int code = (int) ((WIDTH * y + x) / CELL_SIZE);
-        Component c = components.get(code);
-        if (c == null){
-            throw new IllegalArgumentException("No component in this grid cell");
-        }
-        return c;
+        return components.get(code);
     }
 
     /**
@@ -190,15 +187,17 @@ public class World {
         }
 
         for (LightSource ls : lightSources){
-//            ls.turnOn();
+            ls.turnOn();
+            ls.draw(surface);
             for (Ray ray : ls.getRays()) {
                 ray.draw(surface);
 
-                for (Component c : components.values()) {
-                    if (c != null && c.hasCollided(ray.getHead())) {
-                        c.collision(ray);
-                    }
+                //TODO fix the collisions
+                Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
+                if (comp != null && comp.hasCollided(ray.getHead())){
+                    comp.collision(ray);
                 }
+
             }
 
         }

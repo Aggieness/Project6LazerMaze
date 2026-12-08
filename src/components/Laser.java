@@ -18,7 +18,7 @@ public class Laser extends LightSource{
         }
 
         setOn(true);
-        getRays().add(new Ray(new PVector(getX(), getY()), getDirection()));
+        getRays().add(new Ray(new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f), getDirection()));
         return true;
     }
 
@@ -43,7 +43,7 @@ public class Laser extends LightSource{
 
         surface.pushMatrix();
         surface.translate(x + width / 2f, y + height / 2f);
-        surface.rotate(-getDirection().heading());
+        surface.rotate(getDirection().heading());
         surface.rect(-width / 2f, -height / 2f, width, height);
         surface.fill(204, 18, 18);
         surface.rect(width * 3 / 10f, -height / 2f, width / 5f, height);
@@ -51,6 +51,10 @@ public class Laser extends LightSource{
 
         super.draw(surface);
         surface.noFill();
+    }
+
+    public boolean hasCollided(Ray ray){
+        return false;
     }
 
     public String toString(){
