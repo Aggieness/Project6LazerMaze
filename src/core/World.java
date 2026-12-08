@@ -3,6 +3,7 @@ package core;
 import components.*;
 import light.Ray;
 import processing.core.PApplet;
+import processing.core.PConstants;
 import processing.core.PVector;
 import screens.Screen;
 
@@ -68,22 +69,27 @@ public class World {
             }
 
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
-                String[] line = nextLine.split(" ");
+                String[] compInfo = nextLine.split(" ");
 
-                if (line[0].startsWith("L")) {
-                    int myX = Integer.parseInt(line[1]);
-                    int myY = Integer.parseInt(line[2]);
-                    int myDir = Integer.parseInt(line[3]);
+                int compX = Integer.parseInt(compInfo[1]) * CELL_SIZE;
+                int compY = Integer.parseInt(compInfo[2]) * CELL_SIZE;
+                float angle = (float) Math.toRadians(Integer.parseInt(compInfo[3]));
 
-                    Laser laser = new Laser(myX * CELL_SIZE, myY * CELL_SIZE, PVector.fromAngle((float) Math.toRadians(myDir)));
-                    components.put(laser.fakeHashCode(), laser);
-                } else if (line[0].startsWith("P")) {
-                    int myX = Integer.parseInt(line[1]);
-                    int myY = Integer.parseInt(line[2]);
-                    int myDir = Integer.parseInt(line[3]);
-
-                    PlanarMirror pm = new PlanarMirror(myX * CELL_SIZE, myY * CELL_SIZE);
-                    components.put(pm.fakeHashCode(), pm);
+                switch (compInfo[0]){
+                    case "L" -> {
+                        Laser laser = new Laser(compX, compY, PVector.fromAngle(angle));
+                        components.put(laser.fakeHashCode(), laser);
+                    }
+                    case "P" -> {
+                        PlanarMirror pm = new PlanarMirror(compX, compY, PConstants.PI - angle);
+                        components.put(pm.fakeHashCode(), pm);
+                    }
+                    case "C" -> {
+                        float sweep = PConstants.PI;
+                        CurvedMirror cm = new CurvedMirror(compX, compY, PConstants.PI - angle, sweep);
+                        components.put(cm.fakeHashCode(), cm);
+                    }
+                    default -> throw new IllegalArgumentException("Incorrect component character used");
                 }
 
                 nextLine = scanner.nextLine();
@@ -95,16 +101,25 @@ public class World {
 
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 String[] line = nextLine.split(" ");
-                inventoryMap.put(line[0].charAt(0), Integer.parseInt(line[1]));
-                if (scanner.hasNext()) {
-                    nextLine = scanner.nextLine();
+
+                char type = line[0].charAt(0);
+                int num = Integer.parseInt(line[1]);
+
+                //to be added to as we create more types that can be used in the inventory
+                if (type != 'P' && type != 'C'){
+                    throw new IllegalArgumentException("Types in inventory creation are incorrect");
                 }
+
+                inventoryMap.put(type, num);
+                nextLine = scanner.nextLine();
             }
 
         } catch (FileNotFoundException e) {
-            System.out.println("scanner error: " + e.getMessage());
+            throw new IllegalArgumentException("scanner error: " + e.getMessage());
         } catch (NoSuchElementException e){
-            System.out.println("Poorly written file class");
+            throw new IllegalArgumentException("Poorly written file class");
+        } catch (NumberFormatException e){
+            throw new IllegalArgumentException("level file includes strings where there should be numbers");
         }
     }
 
@@ -175,6 +190,7 @@ public class World {
         }
 
         for (LightSource ls : lightSources){
+//            ls.turnOn();
             for (Ray ray : ls.getRays()) {
                 ray.draw(surface);
 

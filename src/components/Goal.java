@@ -13,7 +13,7 @@ public class Goal extends Component{
 
     @Override
     public boolean hasCollided(Segment seg) {
-        return false;
+        return true;//same logic as wall
     }
 
     @Override
