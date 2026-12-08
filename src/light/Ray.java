@@ -43,6 +43,10 @@ public class Ray {
         segments.addRear(new Segment(segments.getRear().getHead(), dir));
     }
 
+    public void setHead(PVector pos) {
+        segments.getRear().setHead(pos.copy());
+    }
+
     /**
      *
      * @param g true if the ray is growing

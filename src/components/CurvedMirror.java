@@ -68,11 +68,13 @@ public class CurvedMirror extends Component{
 
     @Override
     public void collision(Ray ray) {//STILL HAVE TO RESET SEGMENT END POSITION
-        PVector normal = pointHeading(collisionPoint(ray.getHead())).normalize();
+        PVector collisionPoint = collisionPoint(ray.getHead());
+        PVector normal = pointHeading(collisionPoint).normalize();
         PVector current = ray.getHead().getHead().normalize();
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
+        ray.setHead(collisionPoint);
         ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
     }
 

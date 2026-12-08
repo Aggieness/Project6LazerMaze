@@ -48,14 +48,16 @@ public class PlanarMirror extends Component {
             normal = normal.mult(-1);
         }
 
+        //ray.setHead(collisionPoint(ray.getHead()));
         ray.addSegment(PVector.fromAngle(current.heading() + 2 * (current.heading() - normal.heading() + PConstants.HALF_PI)));
 
 //        ray.addSegment(PVector.fromAngle(normal.heading() * 2 + current.heading()));
 
-//        ray.addSegment(normal.rotate(normal.heading() - current.mult(-1).heading()));
+//        ray.addSegment(normal.copy().rotate(normal.heading() - current.mult(-1).heading()));
     }
 
     private PVector collisionPoint(Segment seg) {
+        PVector normal = this.normal.copy();
         PVector origin = seg.getOrigin().copy();
         PVector head = seg.getHead().copy();
         PVector dir = seg.getDir().copy();

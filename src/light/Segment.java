@@ -70,6 +70,10 @@ public class Segment {
         origin.add(getDir().mult(step));
     }
 
+    public void setHead(PVector pos) {
+        head = pos.copy();
+    }
+
     /**
      *
      * @return A unit vector in the direction of the segment
