@@ -1,12 +1,15 @@
 package core;
 
 import components.*;
+import components.Component;
 import light.Ray;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
 import screens.Screen;
 
+import javax.swing.text.Position;
+import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -19,6 +22,7 @@ public class World {
     private HashMap<Integer, Component> components;
     private ArrayList<LightSource> lightSources;
     private HashMap<Character, Integer> inventoryMap;
+    private Component currentComponent, hoveredComponent;
     public static final int CELL_SIZE=50;
     public static final int WIDTH=Screen.SCREEN_WIDTH / CELL_SIZE;
     public static final int HEIGHT=Screen.SCREEN_HEIGHT / CELL_SIZE;
@@ -83,11 +87,13 @@ public class World {
                     }
                     case "P" -> {
                         PlanarMirror pm = new PlanarMirror(compX, compY, angle);
+                        pm.setMovable(true);
                         components.put(pm.fakeHashCode(), pm);
                     }
                     case "C" -> {
                         float sweep = PConstants.PI;
                         CurvedMirror cm = new CurvedMirror(compX, compY, angle, sweep);
+                        cm.setMovable(true);
                         components.put(cm.fakeHashCode(), cm);
                     }
                     default -> throw new IllegalArgumentException("Incorrect component character used");
@@ -140,6 +146,14 @@ public class World {
         return components.get(code);
     }
 
+    public Point gridLocationAt(float x, float y){
+        if (isOutOfBounds(x, y)){
+            throw new IllegalArgumentException("Position out of bounds");
+        }
+
+        return new Point((int) x % CELL_SIZE, (int) y % CELL_SIZE);
+    }
+
     /**
      *
      * @param type type of component (0=WALL, 1=PLANAR_MIRROR, 2=CURVED_MIRROR, 3=LASER)
@@ -181,6 +195,22 @@ public class World {
 
     public void draw(PApplet surface){
         //drawing
+        try{
+            Component previousComponent = hoveredComponent;
+            hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
+
+            if(previousComponent != null) previousComponent.setMouseOver(false);
+            if(hoveredComponent != null) hoveredComponent.setMouseOver(true);
+
+        } catch (IllegalArgumentException exception) {
+            hoveredComponent = null;
+        }
+
+        if(currentComponent != null){
+            currentComponent.setSelected(true);
+        }
+        //draw hovered boxes where component could go
+
 
         for (Component c : components.values()){
             c.draw(surface);
@@ -214,7 +244,22 @@ public class World {
         }
     }
 
-    public void checkComponentClicked(int x, int y){
+    public void checkComponentClicked(int mouseX, int mouseY){
+        try{
+            currentComponent = getComponent(mouseX, mouseY);
+        } catch (IllegalArgumentException exception) {
 
+//            try{
+//                //try to move the component
+//            } catch (Exception e) {
+//                throw new RuntimeException(e);
+//            }
+
+            if(currentComponent != null) currentComponent.setSelected(false);
+            currentComponent = null;
+            //figure out how to only select one box
+        }
     }
+
+
 }

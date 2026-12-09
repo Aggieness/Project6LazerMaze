@@ -10,10 +10,9 @@ import processing.core.PVector;
 public abstract class Component{
 
     private PVector position;
-    private boolean movable;
+    private boolean movable, selected, mouseOver;
     private boolean rotatable;
     private PImage image;
-    private boolean selected;
 
     public Component(float x, float y, PImage imageName) {
         position = new PVector(x, y);
@@ -34,10 +33,20 @@ public abstract class Component{
         if(image != null){
             surface.image(image, position.x, position.y);
         }
-
-        if(selected){
-
+        surface.push();
+        surface.noFill();
+        surface.strokeWeight(5);
+        if(mouseOver && movable){
+            surface.stroke(144, 213, 255);
+            if(selected) surface.stroke(112, 219, 139);
+            surface.rect(getX() + 2, getY() + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
         }
+        if(selected){
+            surface.stroke(112, 219, 139);
+            surface.rect(getX() + 2, getY() + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
+        }
+        surface.pop();
+
     }
 
     public PVector center() {
@@ -98,5 +107,18 @@ public abstract class Component{
         int xN = (int)(x / World.CELL_SIZE);
         int yN = (int)(y / World.CELL_SIZE);
         return World.WIDTH * xN + yN;
+    }
+
+    //maybe a better way to optimize this?
+    public void setMouseOver(boolean b){
+        mouseOver = b;
+    }
+
+    public void setMovable(boolean b){
+        movable = b;
+    }
+
+    public void setSelected(boolean b){
+        selected = b;
     }
 }
