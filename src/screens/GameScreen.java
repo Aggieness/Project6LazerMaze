@@ -64,5 +64,7 @@ public class GameScreen extends Screen {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		}
+
+		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
 }

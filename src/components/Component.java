@@ -13,6 +13,7 @@ public abstract class Component{
     private boolean movable;
     private boolean rotatable;
     private PImage image;
+    private boolean selected;
 
     public Component(float x, float y, PImage imageName) {
         position = new PVector(x, y);
@@ -32,6 +33,10 @@ public abstract class Component{
     public void draw(PApplet surface){
         if(image != null){
             surface.image(image, position.x, position.y);
+        }
+
+        if(selected){
+
         }
     }
 

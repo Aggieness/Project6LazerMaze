@@ -213,4 +213,8 @@ public class World {
 
         }
     }
+
+    public void checkComponentClicked(int x, int y){
+
+    }
 }

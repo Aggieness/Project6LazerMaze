@@ -8,7 +8,7 @@ import processing.core.PApplet;
  * @author
  * @version 5/21/2026
  */
-public abstract class Screen extends PApplet{
+public abstract class Screen{
 
 	public static final int SCREEN_WIDTH=800, SCREEN_HEIGHT=600;
 	protected final DrawingSurface surface;
