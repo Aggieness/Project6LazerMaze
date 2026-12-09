@@ -60,6 +60,9 @@ public class GameScreen extends Screen {
 		thisWorld.draw(surface);
 	}
 
+	/**
+	 * From PApplet, runs everytime the mouse is pressed
+	 */
 	public void mousePressed() {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
@@ -67,4 +70,9 @@ public class GameScreen extends Screen {
 
 		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
+
+	/**
+	 *
+	 */
+
 }

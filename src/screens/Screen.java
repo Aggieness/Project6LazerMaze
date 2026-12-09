@@ -6,7 +6,7 @@ import processing.core.PApplet;
 
 /** The class that contains the characteristics all screens have. 
  * @author
- * @version 5/21/2026
+ * @version
  */
 public abstract class Screen{
 
@@ -39,7 +39,21 @@ public abstract class Screen{
 	public void mousePressed() {
 		
 	}
-	
+
+	/**
+	 * Called when any key is pressed, overrides keyPressed from PApplet in Screen
+	 */
+	public void keyPressed(){
+
+	}
+
+	/**
+	 * Called when any key is released, overrides keyReleased from PApplet in Screen
+	 */
+	public void keyRelease(){
+
+	}
+
 	/**
 	 * Called when the mouse is moved. Overrides mouseMoved from PApplet
 	 */
