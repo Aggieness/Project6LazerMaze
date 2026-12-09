@@ -8,7 +8,6 @@ import processing.core.PConstants;
 import processing.core.PVector;
 import screens.Screen;
 
-import javax.swing.text.Position;
 import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -23,6 +22,7 @@ public class World {
     private ArrayList<LightSource> lightSources;
     private HashMap<Character, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
+    private PVector availableCellLoc;
     public static final int CELL_SIZE=50;
     public static final int WIDTH=Screen.SCREEN_WIDTH / CELL_SIZE;
     public static final int HEIGHT=Screen.SCREEN_HEIGHT / CELL_SIZE;
@@ -134,8 +134,8 @@ public class World {
      *
      * @param x x value of the point
      * @param y y value of the point
-     * @return the component in the cell containing the point
-     * @exception IllegalArgumentException the position is out of bounds or there is no component in that grid cell
+     * @return the component in the cell containing the point, returns null when there is no component there
+     * @exception IllegalArgumentException the position is out of bounds
      */
     public Component getComponent(float x, float y) {
         if (isOutOfBounds(x, y)){
@@ -146,12 +146,12 @@ public class World {
         return components.get(code);
     }
 
-    public Point gridLocationAt(float x, float y){
-        if (isOutOfBounds(x, y)){
-            throw new IllegalArgumentException("Position out of bounds");
-        }
 
-        return new Point((int) x % CELL_SIZE, (int) y % CELL_SIZE);
+    public PVector getEmptyCell(float x, float y){
+        if (isOutOfBounds(x, y)){
+            return null;
+        }
+        return new PVector((int) (x / CELL_SIZE)*CELL_SIZE, (int) (y / CELL_SIZE)*CELL_SIZE);
     }
 
     /**
@@ -206,10 +206,20 @@ public class World {
             hoveredComponent = null;
         }
 
+
         if(currentComponent != null){
             currentComponent.setSelected(true);
+            if(hoveredComponent == null){
+                surface.noFill();
+                surface.strokeWeight(5);
+                surface.stroke(112, 219, 139);
+                availableCellLoc = getEmptyCell(surface.mouseX, surface.mouseY);
+                if(availableCellLoc != null) surface.rect( availableCellLoc.x+ 2, availableCellLoc.y + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
+            }
+            //this is where i forgot the if statement and died
+            else availableCellLoc = null;
         }
-        //draw hovered boxes where component could go
+
 
 
         for (Component c : components.values()){
@@ -244,22 +254,23 @@ public class World {
         }
     }
 
-    public void checkComponentClicked(int mouseX, int mouseY){
-        try{
+    public void checkComponentClicked(int mouseX, int mouseY) {
+        try {
+            Component selected = currentComponent;
             currentComponent = getComponent(mouseX, mouseY);
+
+            if(selected != null && availableCellLoc != null){
+                components.remove(selected.hashCode());
+                selected.moveComponent(availableCellLoc);
+                components.put(selected.fakeHashCode(), selected);
+                selected.setSelected(false);
+            }
+
+           //try to move it here
         } catch (IllegalArgumentException exception) {
 
-//            try{
-//                //try to move the component
-//            } catch (Exception e) {
-//                throw new RuntimeException(e);
-//            }
 
-            if(currentComponent != null) currentComponent.setSelected(false);
-            currentComponent = null;
-            //figure out how to only select one box
         }
+
     }
-
-
 }

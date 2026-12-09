@@ -4,8 +4,8 @@ import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
 import processing.core.PImage;
-import processing.core.PShape;
 import processing.core.PVector;
+import java.awt.*;
 
 public abstract class Component{
 
@@ -33,19 +33,16 @@ public abstract class Component{
         if(image != null){
             surface.image(image, position.x, position.y);
         }
-        surface.push();
-        surface.noFill();
-        surface.strokeWeight(5);
-        if(mouseOver && movable){
-            surface.stroke(144, 213, 255);
-            if(selected) surface.stroke(112, 219, 139);
+
+        if (selected || (mouseOver && movable)) {
+            surface.push();
+            surface.noFill();
+            surface.strokeWeight(5);
+            surface.stroke(selected ? surface.color(112, 219, 139) : surface.color(144, 213, 255));
             surface.rect(getX() + 2, getY() + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
+            surface.pop();
         }
-        if(selected){
-            surface.stroke(112, 219, 139);
-            surface.rect(getX() + 2, getY() + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
-        }
-        surface.pop();
+
 
     }
 
@@ -107,6 +104,12 @@ public abstract class Component{
         int xN = (int)(x / World.CELL_SIZE);
         int yN = (int)(y / World.CELL_SIZE);
         return World.WIDTH * xN + yN;
+    }
+
+    public void moveComponent(PVector newLoc){
+        if(movable){
+            position = newLoc;
+        }
     }
 
     //maybe a better way to optimize this?
