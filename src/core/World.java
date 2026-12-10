@@ -22,10 +22,10 @@ public class World {
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
     private PVector availableCellLoc;
-    public static final int CELL_SIZE=45;
+    public static final int CELL_SIZE=50;
     public static final int WIDTH=16;
-    public static final int HEIGHT=13;
-    public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4;
+    public static final int HEIGHT=14;
+    public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6;
 
     /**
      *
@@ -294,6 +294,8 @@ public class World {
             case 'C' -> CURVED_MIRROR;
             case 'L' -> LASER;
             case 'G' -> GOAL;
+            case 'B' -> BLOCK;
+            case 'H' -> CHECKPOINT;
             default -> -1;
         };
     }
