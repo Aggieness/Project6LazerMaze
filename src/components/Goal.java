@@ -7,18 +7,21 @@ import processing.core.PApplet;
 
 public class Goal extends Component{
 
+    private boolean isHit;
+
     public Goal(float x, float y) {
         super(x, y);
+        isHit = false;
     }
 
     @Override
-    public boolean hasCollided(Segment seg) {
+    public boolean hasCollided(Segment segment){
         return true;//same logic as wall
     }
 
     @Override
     public void collision(Ray ray) {
-
+        isHit = true;
     }
 
     @Override
