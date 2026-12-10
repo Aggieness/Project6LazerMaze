@@ -59,6 +59,9 @@ public class World {
                     } else if (mapLine[x] == 'G'){
                         Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
                         components.put(goal.fakeHashCode(), goal);
+                    } else if (mapLine[x] == 'B'){
+                        Block block = new Block(x * CELL_SIZE, y * CELL_SIZE);
+                        components.put(block.fakeHashCode(), block);
                     }
                 }
 
@@ -181,6 +184,8 @@ public class World {
             case CURVED_MIRROR -> new CurvedMirror(x, y);
             case LASER -> new Laser(x, y, new PVector(1, 0));
             case GOAL -> new Goal(x, y);
+            case BLOCK -> new Block(x, y);
+//            case CHECKPOINT ->
             default -> throw new IllegalArgumentException("Not a defined type!");
         };
 
