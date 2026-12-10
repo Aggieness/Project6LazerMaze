@@ -1,18 +1,14 @@
 level1.txt
 
-WWWWWWWWWWWWWWWW
-W..............W
-W.............GW
-W...W..........W
-W...W..........W
-W...W..........W
-W...W..........W
-W...W..........W
-W...W..........W
-W...W..........W
-W...W..........W
-WWWWWWWWWWWWWWWW
+WWWWWWWW
+W.....GW
+W......W
+W...W..W
+W...W..W
+W...W..W
+W...W..W
+WWWWWWWW
 
-L 2 9 -90
+L 2 6 -90
 
 P 1

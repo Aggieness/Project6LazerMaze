@@ -10,7 +10,7 @@ import processing.core.PApplet;
  */
 public abstract class Screen{
 
-	public static final int SCREEN_WIDTH=800, SCREEN_HEIGHT=600;
+	public static final int SCREEN_WIDTH=600, SCREEN_HEIGHT=750;
 	protected final DrawingSurface surface;
 	
 	/**
