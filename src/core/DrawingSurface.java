@@ -29,7 +29,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 	}
 
 	public void settings() {
-		size(800, 600);
+		size(600, 750);
 	}
 
 	public void setup() {

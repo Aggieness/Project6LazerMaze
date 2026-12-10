@@ -22,9 +22,9 @@ public class World {
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
     private PVector availableCellLoc;
-    public static final int CELL_SIZE=50;
-    public static final int WIDTH=16;
-    public static final int HEIGHT=14;
+    public static final int CELL_SIZE=75;
+    public static final int WIDTH=8;
+    public static final int HEIGHT=10;
     public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6;
 
     /**
@@ -228,10 +228,10 @@ public class World {
         }
 
         for(int i = 0; i < 4; i++) {
-            if(components.get(Component.fakeHashCode(i * CELL_SIZE, 12 * CELL_SIZE)) == null) {
+            if(components.get(Component.fakeHashCode(i * CELL_SIZE, 8 * CELL_SIZE)) == null) {
                 if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
-                    addComponent(i, i * CELL_SIZE, 12 * CELL_SIZE);
-                    Component newComp = components.get(Component.fakeHashCode(i * CELL_SIZE, 12 * CELL_SIZE));
+                    addComponent(i, i * CELL_SIZE, 8 * CELL_SIZE);
+                    Component newComp = components.get(Component.fakeHashCode(i * CELL_SIZE, 8 * CELL_SIZE));
                     newComp.setRotatable(true);
                     newComp.setMovable(true);
                     inventoryMap.put(i, inventoryMap.get(i) - 1);
@@ -239,22 +239,24 @@ public class World {
             }
         }
 
-        Component trash = components.get(Component.fakeHashCode(15 * CELL_SIZE, 12 * CELL_SIZE));
-        if(trash != null) {
+        Component trash = components.get(Component.fakeHashCode(7 * CELL_SIZE,5  * CELL_SIZE));
+        if(trash != null && false) {//AHHHHHHH
             System.out.println(trash.getTypeInt());
             inventoryMap.put(trash.getTypeInt(), inventoryMap.get(trash.getTypeInt()) + 1);
             components.remove(trash.fakeHashCode());
         }
 
         for (Component c : components.values()){
-            c.draw(surface);
+            if(!isOutOfBounds(c.getX(), c.getY())) {
+                c.draw(surface);
 
-            if(c instanceof LightSource ls) {
-                ls.turnOn();//ONLY WHILE NO BUTTON
-                for (Ray ray : ls.getRays()) {
-                    Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
-                    if (comp != null && comp.hasCollided(ray.getHead())) {
-                        comp.collision(ray);
+                if (c instanceof LightSource ls) {
+                    ls.turnOn();//ONLY WHILE NO BUTTON
+                    for (Ray ray : ls.getRays()) {
+                        Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
+                        if (comp != null && comp.hasCollided(ray.getHead())) {
+                            comp.collision(ray);
+                        }
                     }
                 }
             }
