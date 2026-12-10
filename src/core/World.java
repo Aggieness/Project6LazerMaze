@@ -120,6 +120,10 @@ public class World {
                 }
 
                 inventoryMap.put(typeInt(type), num);
+                
+                if (!scanner.hasNext()){
+                    break;
+                }
                 nextLine = scanner.nextLine();
             }
 

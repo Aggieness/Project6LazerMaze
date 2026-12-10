@@ -13,28 +13,50 @@ public class LevelScreen extends Screen {
      * @param surface the DrawingSurface to draw on
      */
 
-    Button one;
+    Button[][] buttons;
     PImage image;
 
     public LevelScreen(DrawingSurface surface) {
         super(surface);
     }
     public void setup() {
-        this.one = new Button(50, 200, 50, 50, "1", 20);
-        this.one.setColor(255);
-        image = surface.loadImage("img/levels.png");
+        this.buttons = new Button[3][10];
 
+        int mult = 72;
+        int size = 52;
+
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 10; c++) {
+                String num = levelNum(r, c) + "";
+                buttons[r][c] = new Button(50 + mult * c, 200 + mult * r, size, size, num, size - 30);
+                buttons[r][c].setColor(255);
+            }
+        }
+
+        image = surface.loadImage("img/levels.png");
     }
 
     public void draw() {
         surface.image(image, 0,0);
-        one.draw(surface);
+        for (Button[] buttons1 : buttons){
+            for (Button button : buttons1) {
+                button.draw(surface);
+            }
+        }
 
     }
 
+    private int levelNum(int r, int c){
+        return c + 1 + 10 * r;
+    }
+
     public void mousePressed() {
-        if(one.contains(surface.mouseX, surface.mouseY)){
-            surface.switchScreen(ScreenSwitcher.GAME_SCREEN);
+        for (int r = 0; r < buttons.length; r++) {
+            for (int c = 0; c < buttons[r].length; c++) {
+                if (buttons[r][c].contains(surface.mouseX, surface.mouseY)){
+                    surface.switchScreen(ScreenSwitcher.GAME_SCREEN, levelNum(r, c));
+                }
+            }
         }
     }
 }

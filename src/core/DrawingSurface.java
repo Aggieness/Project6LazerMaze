@@ -55,6 +55,13 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		activeScreen.switchedTo();
 	}
 
+	public void switchScreen(int i, int level){
+		switchScreen(i);
+		if (activeScreen instanceof GameScreen gameScreen){
+			gameScreen.setLevel(level);
+		}
+	}
+
 	/**
 	 * Calls the PApplet use the active screen's mousePressed (overrides)
 	 */

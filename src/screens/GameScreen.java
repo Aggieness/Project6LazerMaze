@@ -29,7 +29,7 @@ public class GameScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		this.backMenuButton = new Button(50, 200, 150, 50, "Back to Menu", 20);
+		this.backMenuButton = new Button(575, 545, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
 		thisWorld = new World("src/levels/test.txt");
 	}
@@ -39,6 +39,13 @@ public class GameScreen extends Screen {
 	 */
 	public void reset() {
 
+	}
+
+	public void setLevel(int level) throws IllegalArgumentException{
+		if (level < 0){
+			throw new IllegalArgumentException("Level must be greater than 0");
+		}
+		thisWorld = new World("src/levels/level" + level + ".txt");
 	}
 
 
