@@ -32,7 +32,7 @@ public class Block extends Component{
     }
 
     public void draw(PApplet surface){
-        surface.fill(163, 249, 255, 0.741f);
+        surface.fill(166, 166, 166);
         surface.stroke(0);
         surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
         super.draw(surface);
