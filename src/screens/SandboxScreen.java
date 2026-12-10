@@ -37,7 +37,7 @@ public class SandboxScreen extends Screen {
 	public void setup() {
 		this.backMenuButton = new Button(10, 550, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
-		thisWorld = new World("src/levels/test.txt");
+		thisWorld = new World("src/levels/sandbox.txt");
 
 		//testing components
 		wall = new Wall(50, 50);
@@ -70,19 +70,21 @@ public class SandboxScreen extends Screen {
 		surface.textSize(24);
 		surface.text("Drawing out the components", 400, 20);
 
+		thisWorld.draw(surface);
 
-		//fake grid
-		for (int x = 0; x <= surface.width; x += World.CELL_SIZE) {
-			surface.line(x, 50, x, surface.height);                   // vertical lines
-		}
-		for (int y = 50; y <= surface.height; y += World.CELL_SIZE) {
-			surface.line(0, y, surface.width, y);                    // horizontal lines
-		}
+
+//		//fake grid
+//		for (int x = 0; x <= surface.width; x += World.CELL_SIZE) {
+//			surface.line(x, 50, x, surface.height);                   // vertical lines
+//		}
+//		for (int y = 50; y <= surface.height; y += World.CELL_SIZE) {
+//			surface.line(0, y, surface.width, y);                    // horizontal lines
+//		}
 
 		//drawing components
-		wall.draw(surface);
-		planarMirror.draw(surface);
-		curvedMirror.draw(surface);
+//		wall.draw(surface);
+//		planarMirror.draw(surface);
+//		curvedMirror.draw(surface);
 
 	}
 
