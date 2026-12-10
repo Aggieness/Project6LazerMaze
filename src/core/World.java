@@ -309,6 +309,7 @@ public class World {
             if(currentComponent != null && p.key == PConstants.CODED){
                 if(p.keyCode == PConstants.LEFT) currentComponent.rotate(-1);
                 else currentComponent.rotate(1);
+                resetAllLight();
             }
         }
     }
