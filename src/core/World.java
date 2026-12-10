@@ -71,6 +71,11 @@ public class World {
             }
 
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
+                if(nextLine.startsWith("-")) {
+                    nextLine = scanner.nextLine();
+                    break;
+                }
+
                 String[] compInfo = nextLine.split(" ");
 
                 int compX = Integer.parseInt(compInfo[1]) * CELL_SIZE;

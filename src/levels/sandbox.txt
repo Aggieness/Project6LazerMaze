@@ -1,1 +1,24 @@
 sandbox.txt
+
+WWWWWWWWWWWWWWWW
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+W..............W
+WWWWWWWWWWWWWWWW
+
+-----
+
+# only 196 spaces, so if the number is > 200, we can display infinity
+
+W 400
+P 400
+C 400
+L 400
+G 400
