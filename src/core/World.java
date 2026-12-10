@@ -256,6 +256,7 @@ public class World {
                     for (Ray ray : ls.getRays()) {
                         Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
                         if (comp != null && comp.hasCollided(ray.getHead())) {
+                            if(comp instanceof Goal && ((Goal)comp).getIsHit()) win = true;
                             comp.collision(ray);
                         }
                     }
