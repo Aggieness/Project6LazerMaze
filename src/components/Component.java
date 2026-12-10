@@ -28,6 +28,12 @@ public abstract class Component{
         image = null;
     }
 
+    public Component(float x, float y, boolean mov, boolean rot) {
+        position = new PVector(x, y);
+        movable = mov;
+        rotatable = rot;
+        image = null;
+    }
 
     public void draw(PApplet surface){
         if(image != null){
@@ -95,6 +101,7 @@ public abstract class Component{
         return position.y;
     }
 
+    public abstract int getTypeInt();
 
     public int fakeHashCode() {
         return fakeHashCode(getX(), getY());
@@ -103,7 +110,7 @@ public abstract class Component{
     public static int fakeHashCode(float x, float y) {
         int xN = (int)(x / World.CELL_SIZE);
         int yN = (int)(y / World.CELL_SIZE);
-        return World.WIDTH * xN + yN;
+        return World.WIDTH * yN + xN;
     }
 
     public void moveComponent(PVector newLoc){
@@ -119,6 +126,10 @@ public abstract class Component{
 
     public void setMovable(boolean b){
         movable = b;
+    }
+
+    public void setRotatable(boolean b) {
+        rotatable = b;
     }
 
     public void setSelected(boolean b){

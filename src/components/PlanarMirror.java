@@ -58,6 +58,11 @@ public class PlanarMirror extends Component {
         ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 
+    @Override
+    public int getTypeInt() {
+        return 1;
+    }
+
     private PVector collisionPoint(Segment seg) {
         PVector normal = this.normal.copy();
         PVector origin = seg.getOrigin().copy();

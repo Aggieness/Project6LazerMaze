@@ -34,6 +34,8 @@ public class Laser extends LightSource{
     }
 
     public void draw(PApplet surface){
+        super.draw(surface);
+
         surface.fill(237, 225, 180);
         surface.stroke(0);
         surface.strokeWeight(4);
@@ -53,6 +55,11 @@ public class Laser extends LightSource{
 
         super.draw(surface);
         surface.noFill();
+    }
+
+    @Override
+    public int getTypeInt() {
+        return 3;
     }
 
     public boolean hasCollided(Ray ray){

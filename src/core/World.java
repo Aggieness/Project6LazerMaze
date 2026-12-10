@@ -19,20 +19,18 @@ import java.util.Scanner;
 public class World {
 
     private HashMap<Integer, Component> components;
-    private ArrayList<LightSource> lightSources;
-    private HashMap<Character, Integer> inventoryMap;
+    private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
     private PVector availableCellLoc;
-    public static final int CELL_SIZE=50;
-    public static final int WIDTH=Screen.SCREEN_WIDTH / CELL_SIZE;
-    public static final int HEIGHT=Screen.SCREEN_HEIGHT / CELL_SIZE;
-    public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3;
+    public static final int CELL_SIZE=45;
+    public static final int WIDTH=16;
+    public static final int HEIGHT=13;
+    public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4;
 
     /**
      *
      */
     public World(String pathName) throws IllegalArgumentException{
-        lightSources = new ArrayList<>();
         components = new HashMap<>();
         inventoryMap = new HashMap<>();
 
@@ -83,7 +81,6 @@ public class World {
                     case "L" -> {
                         Laser laser = new Laser(compX, compY, PVector.fromAngle(angle));
                         components.put(laser.fakeHashCode(), laser);
-                        lightSources.add(laser);
                     }
                     case "P" -> {
                         PlanarMirror pm = new PlanarMirror(compX, compY, angle);
@@ -117,7 +114,7 @@ public class World {
                     throw new IllegalArgumentException("Types in inventory creation are incorrect");
                 }
 
-                inventoryMap.put(type, num);
+                inventoryMap.put(typeInt(type), num);
                 nextLine = scanner.nextLine();
             }
 
@@ -171,13 +168,8 @@ public class World {
             case WALL -> new Wall(x, y);
             case PLANAR_MIRROR -> new PlanarMirror(x, y);
             case CURVED_MIRROR -> new CurvedMirror(x, y);
-            case LASER -> {
-                LightSource laser = new Laser(x, y, new PVector(1, 0));
-                if (!lightSources.contains(laser)) {
-                    lightSources.add(laser);
-                }
-                yield laser;
-            }
+            case LASER -> new Laser(x, y, new PVector(1, 0));
+            case GOAL -> new Goal(x, y);
             default -> throw new IllegalArgumentException("Not a defined type!");
         };
 
@@ -194,7 +186,6 @@ public class World {
 
 
     public void draw(PApplet surface){
-        //drawing
         try{
             Component previousComponent = hoveredComponent;
             hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
@@ -220,37 +211,37 @@ public class World {
             else availableCellLoc = null;
         }
 
+        for(int i = 0; i < 4; i++) {
+            if(components.get(Component.fakeHashCode(i * CELL_SIZE, 12 * CELL_SIZE)) == null) {
+                if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
+                    addComponent(i, i * CELL_SIZE, 12 * CELL_SIZE);
+                    Component newComp = components.get(Component.fakeHashCode(i * CELL_SIZE, 12 * CELL_SIZE));
+                    newComp.setRotatable(true);
+                    newComp.setMovable(true);
+                    inventoryMap.put(i, inventoryMap.get(i) - 1);
+                }
+            }
+        }
 
+        Component trash = components.get(Component.fakeHashCode(15 * CELL_SIZE, 12 * CELL_SIZE));
+        if(trash != null) {
+            System.out.println(trash.getTypeInt());
+            inventoryMap.put(trash.getTypeInt(), inventoryMap.get(trash.getTypeInt()) + 1);
+            components.remove(trash.fakeHashCode());
+        }
 
         for (Component c : components.values()){
             c.draw(surface);
-        }
 
-        for (LightSource ls : lightSources){
-            ls.turnOn();
-            ls.draw(surface);
-            for (Ray ray : ls.getRays()) {
-                ray.draw(surface);
-
-                //TODO fix the collisions
-                Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
-
-                //DEBUG:
-//                surface.stroke(150, 255, 255);
-//                surface.strokeWeight(10);
-//                if(comp != null)
-//                    surface.rect(comp.getX(), comp.getY(), CELL_SIZE, CELL_SIZE);
-//                surface.stroke(150, 255, 150);
-//                PVector h = ray.getHead().getHead();
-//                surface.strokeWeight(5);
-//                surface.rect((int)(h.x / CELL_SIZE) * CELL_SIZE, (int)(h.y / CELL_SIZE) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
-//
-                if (comp != null && comp.hasCollided(ray.getHead())){
-                    comp.collision(ray);
+            if(c instanceof LightSource ls) {
+                ls.turnOn();//ONLY WHILE NO BUTTON
+                for (Ray ray : ls.getRays()) {
+                    Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
+                    if (comp != null && comp.hasCollided(ray.getHead())) {
+                        comp.collision(ray);
+                    }
                 }
-
             }
-
         }
     }
 
@@ -260,10 +251,11 @@ public class World {
             currentComponent = getComponent(mouseX, mouseY);
 
             if(selected != null && availableCellLoc != null){
-                components.remove(selected.hashCode());
+                components.remove(selected.fakeHashCode());
                 selected.moveComponent(availableCellLoc);
                 components.put(selected.fakeHashCode(), selected);
                 selected.setSelected(false);
+                resetAllLight();
             }
 
            //try to move it here
@@ -272,5 +264,23 @@ public class World {
 
         }
 
+    }
+
+    public void resetAllLight() {
+        for(Component c : components.values()) {
+            if (c instanceof LightSource ls) {
+                ls.clearRays();
+            }
+        }
+    }
+
+    public int typeInt(char c) {
+        return switch(c) {
+            case 'W' -> 0;
+            case 'P' -> 1;
+            case 'C' -> 2;
+            case 'L' -> 3;
+            default -> throw new IllegalArgumentException("Not a component type");
+        };
     }
 }

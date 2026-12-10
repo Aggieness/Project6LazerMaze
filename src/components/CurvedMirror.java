@@ -81,6 +81,10 @@ public class CurvedMirror extends Component{
         ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 
+    public int getTypeInt() {
+        return 2;
+    }
+
     public String toString(){
         return "Curved Mirror @ [" + getX() + ", " + getY() + "]";
     }

@@ -21,6 +21,12 @@ public abstract class LightSource extends Component{
         this.direction = direction;
     }
 
+    @Override
+    public void draw(PApplet surface) {
+        for(Ray r : rays) {
+            r.draw(surface);
+        }
+    }
 
     @Override
     public boolean hasCollided(Segment seg) {
@@ -56,6 +62,12 @@ public abstract class LightSource extends Component{
 
     public ArrayList<Ray> getRays(){
         return rays;
+    }
+
+    public void clearRays() {
+        for(Ray r : rays) {
+            r.reset();
+        }
     }
 
     public PVector getDirection(){

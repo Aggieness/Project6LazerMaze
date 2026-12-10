@@ -21,6 +21,11 @@ public class Goal extends Component{
 
     }
 
+    @Override
+    public int getTypeInt() {
+        return 4;
+    }
+
     public void draw(PApplet surface){
         surface.fill(105, 240, 105);
         surface.stroke(0);

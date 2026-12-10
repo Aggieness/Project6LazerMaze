@@ -31,6 +31,11 @@ public class Wall extends Component {
         ray.setGrowing(false);
     }
 
+    @Override
+    public int getTypeInt() {
+        return 0;
+    }
+
     public String toString(){
         return "Wall @ [" + getX() +", " + getY() + "]";
     }
