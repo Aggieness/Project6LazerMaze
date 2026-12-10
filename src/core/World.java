@@ -18,6 +18,7 @@ import java.util.Scanner;
 
 public class World {
 
+    public boolean win;
     private HashMap<Integer, Component> components;
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
