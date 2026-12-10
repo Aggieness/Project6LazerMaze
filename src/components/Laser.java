@@ -62,6 +62,11 @@ public class Laser extends LightSource{
         return 3;
     }
 
+    @Override
+    public void rotate(int dir) {
+
+    }
+
     public boolean hasCollided(Ray ray){
         return false;
     }

@@ -14,7 +14,6 @@ public class PlanarMirror extends Component {
 
     public static final float thickness = 5;
     public static final float length = World.CELL_SIZE - 5;
-    private PShape mirror;
     private PVector normal;
 
     public PlanarMirror(float x, float y) {
@@ -61,6 +60,11 @@ public class PlanarMirror extends Component {
     @Override
     public int getTypeInt() {
         return 1;
+    }
+
+    @Override
+    public void rotate(int dir) {
+        normal.rotate((float) Math.toRadians(5)*dir);
     }
 
     private PVector collisionPoint(Segment seg) {

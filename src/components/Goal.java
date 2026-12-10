@@ -29,6 +29,11 @@ public class Goal extends Component{
         return 4;
     }
 
+    @Override
+    public void rotate(int dir) {
+
+    }
+
     public void draw(PApplet surface){
         surface.fill(105, 240, 105);
         surface.stroke(0);

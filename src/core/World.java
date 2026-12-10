@@ -252,6 +252,8 @@ public class World {
                 }
             }
         }
+
+        inputs(surface);
     }
 
     public void checkComponentClicked(int mouseX, int mouseY) {
@@ -291,5 +293,18 @@ public class World {
             case 'L' -> 3;
             default -> throw new IllegalArgumentException("Not a component type");
         };
+    }
+
+    /**
+     * Deals with all keyboard input
+     * @param p
+     */
+    public void inputs(PApplet p){
+        if(p.keyPressed){
+            if(currentComponent != null && p.key == PConstants.CODED){
+                if(p.keyCode == PConstants.LEFT) currentComponent.rotate(-1);
+                else currentComponent.rotate(1);
+            }
+        }
     }
 }

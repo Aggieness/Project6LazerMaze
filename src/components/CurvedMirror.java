@@ -35,8 +35,9 @@ public class CurvedMirror extends Component{
         super.draw(surface);
     }
 
-    public void rotate(){
-        start += (PConstants.QUARTER_PI);
+    @Override
+    public void rotate(int dir){
+        start += (float)(Math.toRadians(5)*dir);
     }
 
     @Override
@@ -84,6 +85,7 @@ public class CurvedMirror extends Component{
     public int getTypeInt() {
         return 2;
     }
+
 
     public String toString(){
         return "Curved Mirror @ [" + getX() + ", " + getY() + "]";

@@ -36,6 +36,11 @@ public class Wall extends Component {
         return 0;
     }
 
+    @Override
+    public void rotate(int dir) {
+
+    }
+
     public String toString(){
         return "Wall @ [" + getX() +", " + getY() + "]";
     }

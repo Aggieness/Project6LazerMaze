@@ -5,7 +5,6 @@ import light.Segment;
 import processing.core.PApplet;
 import processing.core.PImage;
 import processing.core.PVector;
-import java.awt.*;
 
 public abstract class Component{
 
@@ -35,6 +34,10 @@ public abstract class Component{
         image = null;
     }
 
+    /**
+     *
+     * @param surface PApplet the "surface" we draw on
+     */
     public void draw(PApplet surface){
         if(image != null){
             surface.image(image, position.x, position.y);
@@ -118,6 +121,12 @@ public abstract class Component{
             position = newLoc;
         }
     }
+
+    /**
+     * Rotates the component by 5 degrees
+     * @param dir The direction of rotation, -1 being to the left, and 1 being to the right
+     */
+    public abstract void rotate(int dir);
 
     //maybe a better way to optimize this?
     public void setMouseOver(boolean b){
