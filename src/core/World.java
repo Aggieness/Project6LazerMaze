@@ -1,17 +1,13 @@
 package core;
-
 import components.*;
 import components.Component;
 import light.Ray;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
-import screens.Screen;
-
 import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -26,6 +22,7 @@ public class World {
     public static final int WIDTH=16;
     public static final int HEIGHT=13;
     public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4;
+    public boolean win;
 
     /**
      *
@@ -249,6 +246,7 @@ public class World {
                 for (Ray ray : ls.getRays()) {
                     Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
                     if (comp != null && comp.hasCollided(ray.getHead())) {
+                        if(comp instanceof Goal && ((Goal) comp).getIsHit()) win = true;
                         comp.collision(ray);
                     }
                 }
@@ -256,6 +254,8 @@ public class World {
         }
 
         inputs(surface);
+        //check win
+
     }
 
     public void checkComponentClicked(int mouseX, int mouseY) {

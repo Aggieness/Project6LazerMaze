@@ -24,6 +24,10 @@ public class Goal extends Component{
         isHit = true;
     }
 
+    public boolean getIsHit(){
+        return isHit;
+    }
+
     @Override
     public int getTypeInt() {
         return 4;

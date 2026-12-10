@@ -12,8 +12,8 @@ import java.awt.*;
  */
 public class GameScreen extends Screen {
 
-	Button backMenuButton;
-	World thisWorld;
+	private Button backMenuButton, nextLevelButton;
+	private World thisWorld;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
@@ -29,8 +29,9 @@ public class GameScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		this.backMenuButton = new Button(575, 545, 150, 50, "Back to Menu", 20);
+		backMenuButton = new Button(575, 545, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
+		nextLevelButton = new Button((double) surface.width/2 - 75, (double)surface.height/2 + 25, 150, 50, "Next Level", 20);
 		thisWorld = new World("src/levels/test.txt");
 	}
 
@@ -59,9 +60,18 @@ public class GameScreen extends Screen {
 	 * and draws the minimap and text. Overrides draw from PApplet
 	 */
 	public void draw() {
-		surface.background(255,255,255);
-		backMenuButton.draw(surface);
-		thisWorld.draw(surface);
+		if(!thisWorld.win){
+			surface.background(255,255,255);
+			backMenuButton.draw(surface);
+			thisWorld.draw(surface);
+		}
+		else{
+			surface.stroke(0);
+			surface.fill(0, 0, 255, 50);
+			surface.rect((float) surface.width /2 + 200, (float) surface.height /2 + 100, 400, 200);
+			nextLevelButton.draw(surface);
+			surface.text("You win!", 200, 300);
+		}
 	}
 
 	/**
@@ -71,6 +81,7 @@ public class GameScreen extends Screen {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		}
+
 		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
 
