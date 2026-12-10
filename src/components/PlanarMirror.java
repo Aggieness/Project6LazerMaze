@@ -12,7 +12,7 @@ import processing.core.PVector;
 
 public class PlanarMirror extends Component {
 
-    public static final float thickness = 5;
+    public static final float width = 5;
     public static final float length = World.CELL_SIZE - 5;
     private PVector normal;
 
@@ -28,7 +28,7 @@ public class PlanarMirror extends Component {
 
     public void draw(PApplet surface){
         surface.stroke(0);
-        surface.strokeWeight(thickness);
+        surface.strokeWeight(width);
         surface.line(startPoint().x, startPoint().y, endPoint().x, endPoint().y);
         super.draw(surface);
         surface.noFill();
@@ -37,10 +37,10 @@ public class PlanarMirror extends Component {
     @Override
     public boolean hasCollided(Segment seg) {
         PVector normal = this.normal.copy();
-        PVector head = seg.getHead().copy();
-        PVector relativePos = PVector.sub(head, center()).rotate(normal.heading() - PConstants.PI / 2);
+        PVector head = seg.getHead();
+        PVector relativePos = PVector.sub(head, center()).rotate(-normal.heading() - PConstants.PI / 2);
         if(relativePos.x >= -length / 2 && relativePos.x <= length / 2) {
-            return relativePos.y >= -thickness / 2 && relativePos.y <= thickness / 2;
+            return relativePos.y >= -width / 2 && relativePos.y <= width / 2;
         }
         return false;
     }
@@ -52,8 +52,7 @@ public class PlanarMirror extends Component {
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
-
-//        ray.setHead(collisionPoint(ray.getHead()));
+        ray.setHead(collisionPoint(ray.getHead()));
         ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 
@@ -72,15 +71,14 @@ public class PlanarMirror extends Component {
         PVector origin = seg.getOrigin().copy();
         PVector head = seg.getHead().copy();
         PVector dir = seg.getDir().copy();
-        PVector relativePos = PVector.sub(head, center()).rotate(normal.heading() - PConstants.PI / 2);
         PVector newStart;
         PVector newEnd;
         if(PVector.dot(dir, normal) > 0) {
-            newStart = PVector.sub(startPoint(), normal.mult(thickness / 2));
-            newEnd = PVector.sub(endPoint(), normal.mult(thickness / 2));
+            newStart = PVector.sub(startPoint(), normal.mult(width / 2));
+            newEnd = PVector.sub(endPoint(), normal.mult(width / 2));
         } else {
-            newStart = PVector.add(startPoint(), normal.mult(thickness / 2));
-            newEnd = PVector.add(endPoint(), normal.mult(thickness / 2));
+            newStart = PVector.add(startPoint(), normal.mult(width / 2));
+            newEnd = PVector.add(endPoint(), normal.mult(width / 2));
         }
         float denom = (newStart.x - newEnd.x)*(origin.y - head.y) - (newStart.y - newEnd.y)*(origin.x - head.x);
         if(denom == 0) {

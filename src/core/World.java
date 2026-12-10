@@ -115,11 +115,13 @@ public class World {
                 int num = Integer.parseInt(line[1]);
 
                 //to be added to as we create more types that can be used in the inventory
-                if (type != 'P' && type != 'C'){
+
+                int typeInt = typeInt(type);
+                if (typeInt < 0){
                     throw new IllegalArgumentException("Types in inventory creation are incorrect");
                 }
 
-                inventoryMap.put(typeInt(type), num);
+                inventoryMap.put(typeInt, num);
                 
                 if (!scanner.hasNext()){
                     break;
@@ -287,11 +289,12 @@ public class World {
 
     public int typeInt(char c) {
         return switch(c) {
-            case 'W' -> 0;
-            case 'P' -> 1;
-            case 'C' -> 2;
-            case 'L' -> 3;
-            default -> throw new IllegalArgumentException("Not a component type");
+            case 'W' -> WALL;
+            case 'P' -> PLANAR_MIRROR;
+            case 'C' -> CURVED_MIRROR;
+            case 'L' -> LASER;
+            case 'G' -> GOAL;
+            default -> -1;
         };
     }
 
