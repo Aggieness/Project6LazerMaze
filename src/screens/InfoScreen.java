@@ -19,13 +19,12 @@ public class InfoScreen extends Screen{
     }
 
     public void setup(){
-        this.menuButton = new Button(20, 20, 100, 40, "Menu", 30);
-//        this.image = surface.loadImage("img/info.png");
+        this.menuButton = new Button(439, 671, 135, 55, "", 30, false);
+        this.image = surface.loadImage("img/info.png");
     }
 
     public void draw(){
-//        surface.image(image, 0, 0);
-        menuButton.draw(surface);
+        surface.image(image, 0, 0);
     }
 
     public void mousePressed(){
