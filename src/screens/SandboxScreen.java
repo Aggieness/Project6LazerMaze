@@ -16,10 +16,6 @@ public class SandboxScreen extends Screen {
 
 	Button backMenuButton;
 	World thisWorld;
-	Wall wall;
-	PlanarMirror planarMirror;
-	CurvedMirror curvedMirror;
-	LightSource lightSource;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
@@ -39,10 +35,6 @@ public class SandboxScreen extends Screen {
 		backMenuButton.setColor(200);
 		thisWorld = new World("src/levels/sandbox.txt");
 
-		//testing components
-		wall = new Wall(50, 50);
-		planarMirror = new PlanarMirror(50, 100);
-		curvedMirror = new CurvedMirror(100, 100);
 	}
 
 	/**
@@ -65,26 +57,7 @@ public class SandboxScreen extends Screen {
 	public void draw() {
 		surface.background(255,255,255);
 		backMenuButton.draw(surface);
-		surface.stroke(0);
-		surface.text("This is the Sandbox Screen", 400, 350);
-		surface.textSize(24);
-		surface.text("Drawing out the components", 400, 20);
-
 		thisWorld.draw(surface);
-
-
-//		//fake grid
-//		for (int x = 0; x <= surface.width; x += World.CELL_SIZE) {
-//			surface.line(x, 50, x, surface.height);                   // vertical lines
-//		}
-//		for (int y = 50; y <= surface.height; y += World.CELL_SIZE) {
-//			surface.line(0, y, surface.width, y);                    // horizontal lines
-//		}
-
-		//drawing components
-//		wall.draw(surface);
-//		planarMirror.draw(surface);
-//		curvedMirror.draw(surface);
 
 	}
 
