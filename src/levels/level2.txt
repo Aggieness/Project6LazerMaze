@@ -9,6 +9,6 @@ W...W..W
 W...W..W
 WWWWWWWW
 
-L 2 6 -90
+L 2 6 -90 1
 
 P 1

@@ -21,6 +21,13 @@ public abstract class LightSource extends Component{
         this.direction = direction;
     }
 
+    public LightSource(float x, float y, PVector direction, boolean mov, boolean rot) {
+        super(x, y, mov, rot);
+        rays = new ArrayList<>();
+        on = false;
+        this.direction = direction;
+    }
+
     @Override
     public void draw(PApplet surface) {
         for(Ray r : rays) {

@@ -14,6 +14,11 @@ public class Checkpoint extends Component{
         hasBeenHit = false;
     }
 
+    public Checkpoint(float x, float y, boolean mov){
+        super(x, y, mov, false);
+        hasBeenHit = false;
+    }
+
     @Override
     public boolean hasCollided(Segment seg) {
         return true;

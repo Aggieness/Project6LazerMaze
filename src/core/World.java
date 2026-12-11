@@ -95,20 +95,21 @@ public class World {
                 int compX = Integer.parseInt(compInfo[1]) * CELL_SIZE;
                 int compY = Integer.parseInt(compInfo[2]) * CELL_SIZE;
                 float angle = (float) Math.toRadians(Integer.parseInt(compInfo[3]));
+                boolean rot = Integer.parseInt(compInfo[4]) == 1;
 
                 switch (compInfo[0]){
                     case "L" -> {
-                        Laser laser = new Laser(compX, compY, PVector.fromAngle(angle));
+                        Laser laser = new Laser(compX, compY, PVector.fromAngle(angle), false, rot);
                         components.put(laser.fakeHashCode(), laser);
                     }
                     case "P" -> {
-                        PlanarMirror pm = new PlanarMirror(compX, compY, angle);
+                        PlanarMirror pm = new PlanarMirror(compX, compY, angle, false, rot);
                         pm.setMovable(true);
                         components.put(pm.fakeHashCode(), pm);
                     }
                     case "C" -> {
                         float sweep = PConstants.PI;
-                        CurvedMirror cm = new CurvedMirror(compX, compY, angle, sweep);
+                        CurvedMirror cm = new CurvedMirror(compX, compY, angle, sweep, false, rot);
                         cm.setMovable(true);
                         components.put(cm.fakeHashCode(), cm);
                     }
@@ -190,13 +191,13 @@ public class World {
         }
 
         Component c = switch (type) {
-            case WALL -> new Wall(x, y);
-            case PLANAR_MIRROR -> new PlanarMirror(x, y);
-            case CURVED_MIRROR -> new CurvedMirror(x, y);
-            case LASER -> new Laser(x, y, new PVector(1, 0));
-            case GOAL -> new Goal(x, y);
-            case BLOCK -> new Block(x, y);
-            case CHECKPOINT -> new Checkpoint(x, y);
+            case WALL -> new Wall(x, y, true);
+            case PLANAR_MIRROR -> new PlanarMirror(x, y, true, true);
+            case CURVED_MIRROR -> new CurvedMirror(x, y, true, true);
+            case LASER -> new Laser(x, y, new PVector(1, 0), true, true);
+            case GOAL -> new Goal(x, y, true);
+            case BLOCK -> new Block(x, y, true);
+            case CHECKPOINT -> new Checkpoint(x, y, true);
             default -> throw new IllegalArgumentException("Not a defined type!");
         };
 
@@ -273,9 +274,6 @@ public class World {
             if(components.get(Component.fakeHashCode(x, y)) == null) {
                 if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
                     addComponent(i, x, y);
-                    Component newComp = components.get(Component.fakeHashCode(x, y));
-                    newComp.setRotatable(true);
-                    newComp.setMovable(true);
                     inventoryMap.put(i, inventoryMap.get(i) - 1);
                 }
             }

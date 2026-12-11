@@ -20,11 +20,23 @@ public class CurvedMirror extends Component{
         angle = PConstants.PI;
     }
 
+    public CurvedMirror(float x, float y, boolean mov, boolean rot) {
+        super(x, y, mov, rot);
+        start = 0;
+        angle = PConstants.PI;
+    }
+
     public CurvedMirror(float x, float y, float start, float angle) {
         super(x, y);
         this.angle = angle;
         this.start = start;
 
+    }
+
+    public CurvedMirror(float x, float y, float start, float angle, boolean mov, boolean rot) {
+        super(x, y, mov, rot);
+        this.angle = angle;
+        this.start = start;
     }
 
     public void draw(PApplet surface){
