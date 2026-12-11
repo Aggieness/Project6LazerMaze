@@ -9,7 +9,7 @@ public class Checkpoint extends Component{
 
     private boolean hasBeenHit;
 
-    public Checkpoint(int x, int y){
+    public Checkpoint(float x, float y){
         super(x, y);
         hasBeenHit = false;
     }

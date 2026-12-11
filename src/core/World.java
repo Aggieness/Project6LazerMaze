@@ -54,16 +54,26 @@ public class World {
                 char[] mapLine = nextLine.toCharArray();
 
                 for (int x = 0; x < mapLine.length; x++) {
-                    if (mapLine[x] == 'W'){
-                        Wall wall = new Wall(x * CELL_SIZE, y * CELL_SIZE);
-                        components.put(wall.fakeHashCode(), wall);
-                    } else if (mapLine[x] == 'G'){
-                        Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
-                        components.put(goal.fakeHashCode(), goal);
-                    } else if (mapLine[x] == 'B'){
-                        Block block = new Block(x * CELL_SIZE, y * CELL_SIZE);
-                        components.put(block.fakeHashCode(), block);
-                    }
+
+                    switch (mapLine[x]) {
+                      case 'W' -> {
+                          Wall wall = new Wall(x * CELL_SIZE, y * CELL_SIZE);
+                          components.put(wall.fakeHashCode(), wall);
+                      }
+                      case 'G' -> {
+                          Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
+                          components.put(goal.fakeHashCode(), goal);
+                      }
+                      case 'B' -> {
+                          Block block = new Block(x * CELL_SIZE, y * CELL_SIZE);
+                          components.put(block.fakeHashCode(), block);
+                      }
+                      case 'H' -> {
+                          Checkpoint checkpoint = new Checkpoint(x * CELL_SIZE, y * CELL_SIZE);
+                          components.put(checkpoint.fakeHashCode(), checkpoint);
+                      }
+                    };
+
                 }
 
                 y++;
@@ -186,7 +196,7 @@ public class World {
             case LASER -> new Laser(x, y, new PVector(1, 0));
             case GOAL -> new Goal(x, y);
             case BLOCK -> new Block(x, y);
-//            case CHECKPOINT ->
+            case CHECKPOINT -> new Checkpoint(x, y);
             default -> throw new IllegalArgumentException("Not a defined type!");
         };
 
