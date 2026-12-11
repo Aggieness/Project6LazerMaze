@@ -12,6 +12,10 @@ public class Wall extends Component {
         super(x, y);
     }
 
+    public Wall(float x, float y, boolean moveable){
+        super (x, y, moveable, false);
+    }
+
     public void draw(PApplet surface){
         super.draw(surface);
         surface.strokeWeight(2);

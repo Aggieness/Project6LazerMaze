@@ -21,8 +21,18 @@ public class PlanarMirror extends Component {
         normal = PVector.fromAngle(PConstants.QUARTER_PI);
     }
 
+    public PlanarMirror(float x, float y, boolean mov, boolean rot) {
+        super(x, y, mov, rot);
+        normal = PVector.fromAngle(PConstants.QUARTER_PI);
+    }
+
     public PlanarMirror(float x, float y, float angle) {
         super(x, y);
+        this.normal = PVector.fromAngle(angle);
+    }
+
+    public PlanarMirror(float x, float y, float angle, boolean mov, boolean rot) {
+        super(x, y, mov, rot);
         this.normal = PVector.fromAngle(angle);
     }
 

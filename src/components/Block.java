@@ -11,6 +11,10 @@ public class Block extends Component{
         super(x, y);
     }
 
+    public Block(float x, float y, boolean mov){
+        super(x, y, mov, false);
+    }
+
     @Override
     public boolean hasCollided(Segment seg) {
         return true;

@@ -9,7 +9,10 @@ public class Laser extends LightSource{
 
     public Laser(float x, float y, PVector direction) {
         super(x, y, direction);
+    }
 
+    public Laser(float x, float y, PVector direction, boolean mov, boolean rot) {
+        super(x, y, direction, mov, rot);
     }
 
 
@@ -34,7 +37,7 @@ public class Laser extends LightSource{
     }
 
     public void draw(PApplet surface){
-        super.draw(surface);
+//        super.draw(surface);
 
         surface.fill(237, 225, 180);
         surface.stroke(0);

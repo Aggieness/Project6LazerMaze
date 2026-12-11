@@ -14,6 +14,11 @@ public class Goal extends Component{
         isHit = false;
     }
 
+    public Goal(float x, float y, boolean mov) {
+        super(x, y, mov, false);
+        isHit = false;
+    }
+
     @Override
     public boolean hasCollided(Segment segment){
         return true;//same logic as wall
