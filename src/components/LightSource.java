@@ -80,7 +80,7 @@ public abstract class LightSource extends Component{
         }
 
         setOn(false);
-        getRays().getLast().setDying(false);
+        getRays().getLast().setDying(true);
         return true;
     }
 
