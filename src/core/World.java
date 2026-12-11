@@ -180,7 +180,8 @@ public class World {
      */
     public Component getComponent(float x, float y) {
         if (isOutOfBounds(x, y)){
-            throw new IllegalArgumentException("Position out of bounds");
+            return null;
+//            throw new IllegalArgumentException("Position out of bounds");
         }
 
         int code = Component.fakeHashCode(x, y);
@@ -238,7 +239,11 @@ public class World {
      * @return true if positions are out of bounds, otherwise false
      */
     private boolean isOutOfBounds(float x, float y){
-        return x < 0 || y < 0 || x > WIDTH * CELL_SIZE || y > HEIGHT * CELL_SIZE;
+
+        if (y > (HEIGHT - 2) * CELL_SIZE){
+            return x > 3 * CELL_SIZE;
+        }
+        return x < 0 || y < 0 || x > WIDTH * CELL_SIZE;
     }
 
     /**
