@@ -10,9 +10,9 @@ import java.awt.geom.Rectangle2D;
 public class Button extends Rectangle2D.Double {
 
 	private String text;
-	private int color, textSize;
+	private int borderColor, textSize, fillColor;
 	private boolean visibility;
-	private boolean borders;
+	private boolean filled;
 	
 	/** This represents a clickable button with text inside.
 	 *
@@ -25,17 +25,20 @@ public class Button extends Rectangle2D.Double {
 	public Button(double x, double y, double w, double h, String text, int textSize) {
 		super(x,y,w,h);
 		this.text = text;
-		color = 255;
+		borderColor= 0;
 		this.textSize = textSize;
 		visibility = true;
+		filled = false;
+
 	}
 
 	public Button(double x, double y, double w, double h, String text, int textSize, boolean visibility) {
 		super(x,y,w,h);
 		this.text = text;
-		color = 255;
+		borderColor = 0;
 		this.textSize = textSize;
 		this.visibility = visibility;
+		filled = false;
 	}
 	
 	/** This method demonstrates how to draw the button by setting up the drawing style and positioning. 
@@ -44,12 +47,13 @@ public class Button extends Rectangle2D.Double {
 	 */
 	public void draw(PApplet surface) {
 		if(visibility) {
-			surface.stroke(color);
+			surface.stroke(borderColor);
 			surface.strokeWeight(3);
-			surface.noFill();
+			if(filled) surface.fill(fillColor);
+			else surface.noFill();
 			surface.rectMode(PApplet.CORNER);
 			surface.rect((float)x, (float)y, (float)width, (float)height, 10, 10, 10, 10);
-			surface.fill(color);
+			surface.fill(borderColor);
 			surface.textSize(textSize);
 			surface.textAlign(PApplet.CENTER);
 			surface.text(text, (float)x+(float)width/2, (float)y+(float)height/2+surface.textAscent()/4);
@@ -61,7 +65,7 @@ public class Button extends Rectangle2D.Double {
 	 * @param c the color to set it to
 	 */
 	public void setColor(int c) {
-		color = c;
+		borderColor = c;
 	}
 	
 	public void moveTo(PVector p){
@@ -79,12 +83,19 @@ public class Button extends Rectangle2D.Double {
 		text = s;
 	}
 
+
 	public void setVisibility(boolean v) {
 		visibility = v;
 	}
 	
 	public boolean getVisibility() {
 		return visibility;
+	}
+
+
+	public void setButtonFillColor(int color){
+		fillColor = color;
+		filled = true;
 	}
 	
 }

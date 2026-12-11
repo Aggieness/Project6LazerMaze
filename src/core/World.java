@@ -7,6 +7,7 @@ import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
 import screens.Button;
+import screens.LightSwitch;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -21,7 +22,7 @@ public class World {
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
     private PVector availableCellLoc;
-    private Button lightSwitch;
+    private LightSwitch lightSwitch;
     public static final int CELL_SIZE=75;
     public static final int WIDTH=8;
     public static final int HEIGHT=10;
@@ -37,7 +38,7 @@ public class World {
         inventoryMap = new HashMap<>();
 
         readFile(pathName);
-        //lightSwitch =
+        lightSwitch = new LightSwitch();
     }
 
     /**
@@ -296,9 +297,7 @@ public class World {
 
         displayInventory(surface);
         inputs(surface);
-
-        //button that turns the light on and off
-
+        lightSwitch.draw(surface);
     }
 
     /**
@@ -360,26 +359,25 @@ public class World {
     }
 
     /**
-     * updates the position of a moved component
+     * Takes in all mouse click input regarding the world: updates the position of a moved component, checks if the lightswitch has been licked
      *
      * @param mouseX x-position of the mouse
      * @param mouseY y-position of the mouse
      */
-    public void checkComponentClicked(int mouseX, int mouseY) {
-        try {
-            Component selected = currentComponent;
-            currentComponent = getComponent(mouseX, mouseY);
+    public void mouseClicked(int mouseX, int mouseY) {
 
-            if(selected != null && availableCellLoc != null){
-                components.remove(selected.fakeHashCode());
-                selected.moveComponent(availableCellLoc);
-                components.put(selected.fakeHashCode(), selected);
-                selected.setSelected(false);
-                resetAllLight();
-            }
+        //checks if the component is a valid movable component and selects/moves it if it is
+        Component selected = currentComponent;
+        currentComponent = getComponent(mouseX, mouseY);
+        if(selected != null && availableCellLoc != null){
+            components.remove(selected.fakeHashCode());
+            selected.moveComponent(availableCellLoc);
+            components.put(selected.fakeHashCode(), selected);
+            selected.setSelected(false);
+            resetAllLight();
+        }
 
-           //try to move it here
-        } catch (IllegalArgumentException _){}
+
 
     }
 

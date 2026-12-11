@@ -77,7 +77,7 @@ public class SandboxScreen extends Screen {
 		} else if(resetButton.contains(surface.mouseX, surface.mouseY)) {
 			setup();
 		}
-		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
+		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
 
 	public void saveLevel() {
