@@ -8,11 +8,12 @@ import processing.core.PVector;
 public class Ray {
 
     private CustomQueue<Segment> segments;//rear is the head, front is the origin
-    private boolean growing, dying;
+    private boolean growing, dying, dead;
 
     public Ray(PVector pos, PVector dir) {
         growing = true;
         dying = false;
+        dead = false;
         segments = new CustomQueue<>();
         segments.addRear(new Segment(pos, dir));
     }
@@ -30,6 +31,10 @@ public class Ray {
 
         if (segments.getFront().isDead()){
             segments.removeFront();
+        }
+
+        if(segments.isEmpty()) {
+            dead = true;
         }
     }
 
@@ -84,6 +89,10 @@ public class Ray {
      */
     public boolean isDying() {
         return dying;
+    }
+
+    public boolean isDead() {
+        return dead;
     }
 
     public Segment getHead(){

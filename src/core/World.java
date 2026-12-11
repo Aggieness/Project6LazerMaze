@@ -3,6 +3,7 @@ package core;
 import components.*;
 import components.Component;
 import light.Ray;
+import light.Segment;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
@@ -294,7 +295,6 @@ public class World {
                     if(lightOn) ls.turnOn();
                     else ls.turnOff();
                     rayCollision(ls);
-
                 }
             }
         }
@@ -312,6 +312,9 @@ public class World {
      */
     private void rayCollision(LightSource ls){
         for (Ray ray : ls.getRays()) {
+            if(ray.isDead()) {
+                continue;
+            }
             Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
             if (comp != null && comp.hasCollided(ray.getHead())) {
                 if(comp instanceof Goal && ((Goal)comp).getIsHit()) {

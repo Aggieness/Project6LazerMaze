@@ -33,6 +33,7 @@ public abstract class LightSource extends Component{
 
     @Override
     public void draw(PApplet surface) {
+        rays.removeIf(Ray::isDead);
         for(Ray r : rays) {
             r.draw(surface);
         }
@@ -51,7 +52,9 @@ public abstract class LightSource extends Component{
 
     @Override
     public void rotate(int dir) {
-         direction.rotate((float) Math.toRadians(5)*dir);
+        if(isRotatable()) {
+            direction.rotate((float) Math.toRadians(5) * dir);
+        }
     }
 
     /**
