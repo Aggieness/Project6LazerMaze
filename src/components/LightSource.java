@@ -33,6 +33,7 @@ public abstract class LightSource extends Component{
         for(Ray r : rays) {
             r.draw(surface);
         }
+        super.draw(surface);
     }
 
     @Override

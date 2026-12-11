@@ -62,9 +62,8 @@ public class SandboxScreen extends Screen {
 	}
 
 	public void mousePressed() {
-		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
-			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
-		}
+		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
 	
 }
