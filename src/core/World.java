@@ -416,7 +416,7 @@ public class World {
     public void inputs(PApplet surface){
         if(surface.keyPressed){
             if(currentComponent != null && surface.key == PConstants.CODED){
-                if(surface.keyCode == PConstants.LEFT) currentComponent.rotate(-1);
+                if(surface.keyCode == PConstants.LEFT || surface.keyCode == PConstants.DOWN) currentComponent.rotate(-1);
                 else currentComponent.rotate(1);
                 resetAllLight();
             }
