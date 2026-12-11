@@ -253,19 +253,29 @@ public class World {
      */
     public void draw(PApplet surface){
         //highlights cells when hovered over with the mouse, or when clicked
+
+        Component previousComponent;
         try{
-            Component previousComponent = hoveredComponent;
+            previousComponent = hoveredComponent;
             hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
 
-            if(previousComponent != null) previousComponent.setMouseOver(false);
-            if(hoveredComponent != null) hoveredComponent.setMouseOver(true);
+            if (previousComponent != null) {
+                previousComponent.setMouseOver(false);
+            }
+            if (hoveredComponent != null) {
+                hoveredComponent.setMouseOver(true);
+            }
 
         } catch (IllegalArgumentException exception) {
+            System.out.println("hovered component null");
             hoveredComponent = null;
+            previousComponent = null;
         }
 
         if(currentComponent != null){
-            currentComponent.setSelected(true);
+            currentComponent.setSelected(!currentComponent.equals(previousComponent));
+
+//            currentComponent.setSelected(true);
             if(hoveredComponent == null){
                 surface.noFill();
                 surface.strokeWeight(5);
@@ -381,7 +391,8 @@ public class World {
         //checks if the component is a valid movable component and selects/moves it if it is
         Component selected = currentComponent;
         currentComponent = getComponent(mouseX, mouseY);
-        if(selected != null && availableCellLoc != null){
+
+        if (selected != null && availableCellLoc != null) {
             components.remove(selected.fakeHashCode());
             selected.moveComponent(availableCellLoc);
             components.put(selected.fakeHashCode(), selected);
