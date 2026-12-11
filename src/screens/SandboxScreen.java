@@ -32,9 +32,10 @@ public class SandboxScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		this.backMenuButton = new Button(4 * World.CELL_SIZE + 5, 9 * World.CELL_SIZE + 5, 150, 50, "Back to Menu", 20);
+		this.backMenuButton = new Button(4 * World.CELL_SIZE + 5, 9 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Back to Menu", 20);
 		backMenuButton.setColor(200);
-		saveButton = new Button(4 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 5, 2 * World.CELL_SIZE, World.CELL_SIZE, "Save Level", 20);
+		saveButton = new Button(4 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Save Level", 20);
+		saveButton.setColor(0);
 		thisWorld = new World("src/levels/sandbox.txt");
 
 	}
