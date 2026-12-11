@@ -31,7 +31,7 @@ public class GameScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-//		backMenuButton = new Button((float) surface.width /2 - 155, (float) surface.height /2 + 45, 150, 40, "Back to Menu", 20);
+		backMenuButton = new Button((float) surface.width /2 - 155, (float) surface.height /2 + 45, 150, 40, "Back to Menu", 20);
 		nextLevelButton = new Button((double) surface.width/2 - 75, (double)surface.height/2 - 15, 150, 40, "Next Level", 20);
 		backLevelButton = new Button(50, 710, 150, 40, "Back to Levels", 20);
 		backLevelButton.setColor(0);
@@ -79,7 +79,7 @@ public class GameScreen extends Screen {
 			backLevelButton.setColor(255);
 			backLevelButton.moveTo(new PVector((float) surface.width /2 + 5, (float) surface.height /2  + 45));
 			backLevelButton.draw(surface);
-//			backMenuButton.draw(surface);
+			backMenuButton.draw(surface);
 			surface.textSize(30);
 			surface.text("You passed level " + thisLevel + "!", 300, 320);
 		}
@@ -89,7 +89,7 @@ public class GameScreen extends Screen {
 	 * From PApplet, runs everytime the mouse is pressed
 	 */
 	public void mousePressed() {
-//		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		if(nextLevelButton.contains(surface.mouseX, surface.mouseY)) setLevel(thisLevel+1);
 		if(backLevelButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
 		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
