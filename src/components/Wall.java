@@ -37,7 +37,7 @@ public class Wall extends Component {
 
     @Override
     public int getTypeInt() {
-        return 0;
+        return World.WALL;
     }
 
     @Override

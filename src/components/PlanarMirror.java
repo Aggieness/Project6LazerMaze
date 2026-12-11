@@ -68,7 +68,7 @@ public class PlanarMirror extends Component {
 
     @Override
     public int getTypeInt() {
-        return 1;
+        return World.PLANAR_MIRROR;
     }
 
     @Override

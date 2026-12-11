@@ -35,7 +35,7 @@ public class Goal extends Component{
 
     @Override
     public int getTypeInt() {
-        return 4;
+        return World.GOAL;
     }
 
     @Override

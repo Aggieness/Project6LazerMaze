@@ -62,7 +62,7 @@ public class Laser extends LightSource{
 
     @Override
     public int getTypeInt() {
-        return 3;
+        return World.LASER;
     }
 
     public boolean hasCollided(Ray ray){

@@ -95,7 +95,7 @@ public class CurvedMirror extends Component{
     }
 
     public int getTypeInt() {
-        return 2;
+        return World.CURVED_MIRROR;
     }
 
 
