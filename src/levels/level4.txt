@@ -1,0 +1,14 @@
+level4.txt
+
+WWWWWWWW
+W......W
+W......W
+W..H...W
+W......W
+W..G...W
+W......W
+WWWWWWWW
+
+L 4 5 0 0
+
+P 2

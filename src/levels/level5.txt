@@ -1,0 +1,14 @@
+level5.txt
+
+WWWWWWWW
+W......W
+W......W
+W......W
+W..G...W
+W..H...W
+W......W
+WWWWWWWW
+
+L 2 3 -90 0
+
+P 3

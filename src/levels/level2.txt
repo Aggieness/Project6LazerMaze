@@ -1,9 +1,9 @@
 level2.txt
 
 WWWWWWWW
-W..H..GW
+W.B...GW
 W......W
-W.B.W..W
+W...W..W
 W...W..W
 W...W..W
 W...W..W
