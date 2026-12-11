@@ -15,10 +15,10 @@ WWWWWWWWWWWWWWWW
 
 -----
 
-# only 196 spaces, so if the number is > 200, we can display infinity
+# only 36 spaces, so if the number is > 40, we can display infinity
 
-W 400
-P 400
-C 400
-L 400
-G 400
+W 80
+P 80
+C 80
+L 80
+G 80

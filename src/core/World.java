@@ -238,22 +238,15 @@ public class World {
             else availableCellLoc = null;
         }
 
-        for(int i = 0; i < 4; i++) {
-            if(components.get(Component.fakeHashCode(i * CELL_SIZE, 8 * CELL_SIZE)) == null) {
-                if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
-                    addComponent(i, i * CELL_SIZE, 8 * CELL_SIZE);
-                    Component newComp = components.get(Component.fakeHashCode(i * CELL_SIZE, 8 * CELL_SIZE));
-                    newComp.setRotatable(true);
-                    newComp.setMovable(true);
-                    inventoryMap.put(i, inventoryMap.get(i) - 1);
-                }
+        surface.fill(75, 0, 100);
+        surface.text("trash", 3 * CELL_SIZE + 30, (HEIGHT - 1) * CELL_SIZE + 20);
+        Component trash = components.get(Component.fakeHashCode(3 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE));
+        if(trash != null) {
+            if(inventoryMap.get(trash.getTypeInt()) == null) {
+                inventoryMap.put(trash.getTypeInt(), 1);
+            } else {
+                inventoryMap.put(trash.getTypeInt(), inventoryMap.get(trash.getTypeInt()) + 1);
             }
-        }
-
-        Component trash = components.get(Component.fakeHashCode(7 * CELL_SIZE,5  * CELL_SIZE));
-        if(trash != null && false) {//AHHHHHHH
-            System.out.println(trash.getTypeInt());
-            inventoryMap.put(trash.getTypeInt(), inventoryMap.get(trash.getTypeInt()) + 1);
             components.remove(trash.fakeHashCode());
         }
 
@@ -272,6 +265,32 @@ public class World {
                     }
                 }
             }
+        }
+
+        for(int i = 0; i < 7; i++) {
+            float x = (i % 4) * CELL_SIZE;
+            float y = (HEIGHT - 2 + i / 4) * CELL_SIZE;
+            if(components.get(Component.fakeHashCode(x, y)) == null) {
+                if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
+                    addComponent(i, x, y);
+                    Component newComp = components.get(Component.fakeHashCode(x, y));
+                    newComp.setRotatable(true);
+                    newComp.setMovable(true);
+                    inventoryMap.put(i, inventoryMap.get(i) - 1);
+                }
+            }
+            Integer count = inventoryMap.get(i);
+            String dispCount;
+            if(count == null || count == 0) {
+                dispCount = "";
+            } else if(count > 40) {
+                dispCount = "∞";
+            } else {
+                dispCount = (count + 1) + "";
+            }
+            surface.textSize(20);
+            surface.fill(75, 0, 100);
+            surface.text(dispCount, x + 12, y + 20);
         }
 
         inputs(surface);
