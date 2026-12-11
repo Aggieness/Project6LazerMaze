@@ -89,9 +89,13 @@ public class GameScreen extends Screen {
 	 * From PApplet, runs everytime the mouse is pressed
 	 */
 	public void mousePressed() {
-		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
-		if(nextLevelButton.contains(surface.mouseX, surface.mouseY)) setLevel(thisLevel+1);
-		if(backLevelButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
+		if (thisWorld.win) {
+			if (backMenuButton.contains(surface.mouseX, surface.mouseY)) {
+				surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+			} else if (nextLevelButton.contains(surface.mouseX, surface.mouseY)) {
+				setLevel(thisLevel + 1);
+			}
+		} else if(backLevelButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
 		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
 
