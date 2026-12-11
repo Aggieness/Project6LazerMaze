@@ -43,7 +43,7 @@ public abstract class Component{
             surface.image(image, position.x, position.y);
         }
 
-        if (selected || (mouseOver && movable)) {
+        if (selected || (mouseOver && (movable || rotatable))){
             surface.push();
             surface.noFill();
             surface.strokeWeight(5);

@@ -36,9 +36,7 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 		windowResizable(false);
 		for (Screen s : screens)
 			s.setup();
-
 	}
-
 
 	public void draw() {
 		activeScreen.draw();
