@@ -1,6 +1,7 @@
 package screens;
 
 import processing.core.PApplet;
+import processing.core.PVector;
 
 import java.awt.geom.Rectangle2D;
 
@@ -60,7 +61,10 @@ public class Button extends Rectangle2D.Double {
 		return color;
 	}
 	
-	
+	public void moveTo(PVector p){
+		this.x = p.x;
+		this.y = p.y;
+	}
 	/** This method sets the text size for the button
 	 * @param s The size of the text
 	 */
