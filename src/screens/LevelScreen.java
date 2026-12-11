@@ -7,7 +7,7 @@ import processing.core.PImage;
 public class LevelScreen extends Screen {
 
     Button[][] buttons;
-    Button menuButton;
+    Button menuButton, lastLevel;
     PImage image;
 
     /**
@@ -65,5 +65,9 @@ public class LevelScreen extends Screen {
                 }
             }
         }
+    }
+
+    public void setLevelDone(int level){
+        buttons[level/4][level%4].setButtonFillColor(-12020123);
     }
 }

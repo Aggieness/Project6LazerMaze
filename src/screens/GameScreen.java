@@ -72,6 +72,7 @@ public class GameScreen extends Screen {
 			backLevelButton.draw(surface);
 		}
 		else{
+
 			surface.stroke(0);
 			surface.fill(138, 186, 151, 10);
 			surface.rect((float) surface.width /2 - 200, (float) surface.height /2 - 100, 400, 200);
@@ -82,6 +83,7 @@ public class GameScreen extends Screen {
 			backMenuButton.draw(surface);
 			surface.textSize(30);
 			surface.text("You passed level " + thisLevel + "!", 300, 320);
+
 		}
 	}
 
