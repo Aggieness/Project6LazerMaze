@@ -260,7 +260,16 @@ public class World {
                     for (Ray ray : ls.getRays()) {
                         Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
                         if (comp != null && comp.hasCollided(ray.getHead())) {
-                            if(comp instanceof Goal && ((Goal)comp).getIsHit()) win = true;
+                            if(comp instanceof Goal && ((Goal)comp).getIsHit()) {
+                                win = true;
+                                for(Component check : components.values()) {
+                                    if(check instanceof Checkpoint point) {
+                                        if(!point.hasBeenHit() && point.getY() <= 8 * CELL_SIZE) {
+                                            win = false;
+                                        }
+                                    }
+                                }
+                            }
                             comp.collision(ray);
                         }
                     }
@@ -319,6 +328,9 @@ public class World {
         for(Component c : components.values()) {
             if (c instanceof LightSource ls) {
                 ls.clearRays();
+            }
+            if(c instanceof Checkpoint ch) {
+                ch.setHit(false);
             }
         }
     }

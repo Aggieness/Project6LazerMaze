@@ -42,6 +42,14 @@ public class Checkpoint extends Component{
         surface.noFill();
     }
 
+    public boolean hasBeenHit() {
+        return hasBeenHit;
+    }
+
+    public void setHit(boolean b) {
+        hasBeenHit = b;
+    }
+
     @Override
     public void rotate(int dir) {
 
