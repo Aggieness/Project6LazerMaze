@@ -15,6 +15,7 @@ import core.World;
 public class SandboxScreen extends Screen {
 
 	Button backMenuButton;
+	Button saveButton;
 	World thisWorld;
 
 	/**
@@ -31,8 +32,9 @@ public class SandboxScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		this.backMenuButton = new Button(10, 550, 150, 50, "Back to Menu", 20);
+		this.backMenuButton = new Button(4 * World.CELL_SIZE + 5, 9 * World.CELL_SIZE + 5, 150, 50, "Back to Menu", 20);
 		backMenuButton.setColor(200);
+		saveButton = new Button(4 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 5, 2 * World.CELL_SIZE, World.CELL_SIZE, "Save Level", 20);
 		thisWorld = new World("src/levels/sandbox.txt");
 
 	}
@@ -57,6 +59,7 @@ public class SandboxScreen extends Screen {
 	public void draw() {
 		surface.background(255,255,255);
 		backMenuButton.draw(surface);
+		saveButton.draw(surface);
 		thisWorld.draw(surface);
 
 	}
