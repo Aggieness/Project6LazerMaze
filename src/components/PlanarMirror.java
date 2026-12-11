@@ -5,37 +5,45 @@ import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
 import processing.core.PConstants;
-import processing.core.PShape;
 import processing.core.PVector;
 
 //Should also make a Rectangle2D.Double where the rectangle is to make calcuations easier
 
+/**
+ * A flat mirror that will reflect {@link Ray}s according to the equation θ₁ = θ₂ where θ is with respect to the normal vector
+ */
 public class PlanarMirror extends Component {
 
     public static final float width = 5;
     public static final float length = World.CELL_SIZE - 5;
     private PVector normal;
 
-    public PlanarMirror(float x, float y) {
-        super(x, y);
-        normal = PVector.fromAngle(PConstants.QUARTER_PI);
-    }
-
+    /**
+     * creates a PlanarMirror given the information provided
+     * @param x x position
+     * @param y y position
+     * @param mov movable?
+     * @param rot rotatable?
+     */
     public PlanarMirror(float x, float y, boolean mov, boolean rot) {
         super(x, y, mov, rot);
         normal = PVector.fromAngle(PConstants.QUARTER_PI);
     }
 
-    public PlanarMirror(float x, float y, float angle) {
-        super(x, y);
-        this.normal = PVector.fromAngle(angle);
-    }
-
+    /**
+     * creates a PlanarMirror given the information provided
+     * @param x x position
+     * @param y y position
+     * @param angle angle of the normal vector
+     * @param mov movable?
+     * @param rot rotatable?
+     */
     public PlanarMirror(float x, float y, float angle, boolean mov, boolean rot) {
         super(x, y, mov, rot);
         this.normal = PVector.fromAngle(angle);
     }
 
+    @Override
     public void draw(PApplet surface){
         surface.stroke(0);
         surface.strokeWeight(width);
@@ -76,6 +84,11 @@ public class PlanarMirror extends Component {
         normal.rotate((float) Math.toRadians(5)*dir);
     }
 
+    /**
+     *
+     * @param seg the segment that is colliding with this mirror
+     * @return the PVector representation of the point where the segment collides with this mirror
+     */
     private PVector collisionPoint(Segment seg) {
         PVector normal = this.normal.copy();
         PVector origin = seg.getOrigin().copy();
@@ -101,10 +114,18 @@ public class PlanarMirror extends Component {
         return new PVector(finalX, finalY);//Line intersection formula: https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
     }
 
+    /**
+     *
+     * @return the PVector representation of the edge of the mirror to the left of the normal vector
+     */
     private PVector startPoint() {
         return PVector.add(center(), normal.copy().rotate(-PConstants.HALF_PI).mult(length / 2));
     }
 
+    /**
+     *
+     * @return the PVector representation of the edge of the mirror to the right of the normal vector
+     */
     private PVector endPoint() {
         return PVector.add(center(), normal.copy().rotate(PConstants.HALF_PI).mult(length / 2));
     }

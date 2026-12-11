@@ -4,18 +4,32 @@ import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
-import processing.core.PShape;
 
+/**
+ * a {@link Component} that blocks {@link Ray}s
+ */
 public class Wall extends Component {
-    PShape square;
+
+    /**
+     * creates a Wall at the given position, non-movable
+     * @param x x position
+     * @param y y position
+     */
     public Wall(float x, float y) {
         super(x, y);
     }
 
-    public Wall(float x, float y, boolean moveable){
-        super (x, y, moveable, false);
+    /**
+     * creates a Wall at the given position
+     * @param x x position
+     * @param y y position
+     * @param mov whether the Wall is movable
+     */
+    public Wall(float x, float y, boolean mov){
+        super (x, y, mov, false);
     }
 
+    @Override
     public void draw(PApplet surface){
         surface.strokeWeight(2);
         surface.fill(0, 128, 128);
@@ -48,5 +62,4 @@ public class Wall extends Component {
     public String toString(){
         return "Wall @ [" + getX() +", " + getY() + "]";
     }
-
 }
