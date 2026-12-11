@@ -180,6 +180,6 @@ public abstract class Component{
      * @param b whether this Component is currently selected by a player
      */
     public void setSelected(boolean b){
-        selected = b;
+        if(movable) selected = b;
     }
 }
