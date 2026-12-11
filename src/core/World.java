@@ -6,12 +6,9 @@ import light.Ray;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
-import screens.Screen;
 
-import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -26,64 +23,76 @@ public class World {
     public static final int CELL_SIZE=75;
     public static final int WIDTH=8;
     public static final int HEIGHT=10;
-    public static final int WALL=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, LASER=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6;
+    public static final int LASER=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, WALL=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6;
 
     /**
      *
+     * @param pathName name of the file-path
+     * @throws IllegalArgumentException if the pathname doesn't work, or the file is written poorly
      */
     public World(String pathName) throws IllegalArgumentException{
         components = new HashMap<>();
         inventoryMap = new HashMap<>();
 
+        readFile(pathName);
+    }
+
+    /**
+     *
+     * @param pathName name of the file-path
+     * @throws IllegalArgumentException if the pathname doesn't work, or the file is written poorly
+     */
+    private void readFile(String pathName) throws IllegalArgumentException{
         try{
             Scanner scanner = new Scanner(new File(pathName));
-
             String nextLine = scanner.nextLine();
 
+            //checks file start format
             if (!pathName.contains(nextLine)){
                 throw new IllegalArgumentException("File must start with the filename");
             }
 
+            //traverses to next info block
             do {
                 nextLine = scanner.nextLine();
             } while (nextLine.isEmpty() || nextLine.startsWith("#"));
 
+            //reads from grid
             int y = 0;
-
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 char[] mapLine = nextLine.toCharArray();
 
                 for (int x = 0; x < mapLine.length; x++) {
-
                     switch (mapLine[x]) {
-                      case 'W' -> {
-                          Wall wall = new Wall(x * CELL_SIZE, y * CELL_SIZE);
-                          components.put(wall.fakeHashCode(), wall);
-                      }
-                      case 'G' -> {
-                          Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
-                          components.put(goal.fakeHashCode(), goal);
-                      }
-                      case 'B' -> {
-                          Block block = new Block(x * CELL_SIZE, y * CELL_SIZE);
-                          components.put(block.fakeHashCode(), block);
-                      }
-                      case 'H' -> {
-                          Checkpoint checkpoint = new Checkpoint(x * CELL_SIZE, y * CELL_SIZE);
-                          components.put(checkpoint.fakeHashCode(), checkpoint);
-                      }
+                        case 'W' -> {
+                            Wall wall = new Wall(x * CELL_SIZE, y * CELL_SIZE);
+                            components.put(wall.fakeHashCode(), wall);
+                        }
+                        case 'G' -> {
+                            Goal goal = new Goal(x * CELL_SIZE, y * CELL_SIZE);
+                            components.put(goal.fakeHashCode(), goal);
+                        }
+                        case 'B' -> {
+                            Block block = new Block(x * CELL_SIZE, y * CELL_SIZE);
+                            components.put(block.fakeHashCode(), block);
+                        }
+                        case 'H' -> {
+                            Checkpoint checkpoint = new Checkpoint(x * CELL_SIZE, y * CELL_SIZE);
+                            components.put(checkpoint.fakeHashCode(), checkpoint);
+                        }
                     };
-
                 }
 
                 y++;
                 nextLine = scanner.nextLine();
             }
 
+            //traverses to next info block
             while (nextLine.isEmpty() || nextLine.startsWith("#")) {
                 nextLine = scanner.nextLine();
             }
 
+            //reads placed components
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 if(nextLine.startsWith("-")) {
                     nextLine = scanner.nextLine();
@@ -119,10 +128,12 @@ public class World {
                 nextLine = scanner.nextLine();
             }
 
+            //traverses to next info block
             while (nextLine.isEmpty() || nextLine.startsWith("#")) {
                 nextLine = scanner.nextLine();
             }
 
+            //reads inventory
             while (!(nextLine.isEmpty() || nextLine.startsWith("#"))) {
                 String[] line = nextLine.split(" ");
 
@@ -137,7 +148,7 @@ public class World {
                 }
 
                 inventoryMap.put(typeInt, num);
-                
+
                 if (!scanner.hasNext()){
                     break;
                 }
@@ -147,7 +158,7 @@ public class World {
         } catch (FileNotFoundException e) {
             throw new IllegalArgumentException("scanner error: " + e.getMessage());
         } catch (NoSuchElementException e){
-            throw new IllegalArgumentException("Poorly written file class");
+            throw new IllegalArgumentException("Poorly written text file");
         } catch (NumberFormatException e){
             throw new IllegalArgumentException("level file includes strings where there should be numbers");
         }
@@ -169,23 +180,28 @@ public class World {
         return components.get(code);
     }
 
-
+    /**
+     *
+     * @param x x-position
+     * @param y y-position
+     * @return PVector pointing to the top left corner of the grid cell that contains the input point
+     */
     public PVector getEmptyCell(float x, float y){
         if (isOutOfBounds(x, y)){
             return null;
         }
-        return new PVector((int) (x / CELL_SIZE)*CELL_SIZE, (int) (y / CELL_SIZE)*CELL_SIZE);
+        return new PVector((int) (x / CELL_SIZE) * CELL_SIZE, (int) (y / CELL_SIZE) * CELL_SIZE);
     }
 
     /**
      *
-     * @param type type of component (0=WALL, 1=PLANAR_MIRROR, 2=CURVED_MIRROR, 3=LASER)
+     * @param type integer representation of the component type
      * @param x x-coordinate of the component
      * @param y y-coordinate of the component
      * @throws IllegalArgumentException the type is not defined, the position is out of bounds, or there is already
      * a component in that position
      */
-    public void addComponent(int type, float x, float y) throws IllegalArgumentException{
+    public void addFromInventory(int type, float x, float y) throws IllegalArgumentException{
         if (isOutOfBounds(x, y)){
             throw new IllegalArgumentException("Position out of bounds");
         }
@@ -208,12 +224,23 @@ public class World {
         components.put(c.fakeHashCode(), c);
     }
 
+    /**
+     *
+     * @param x x-position
+     * @param y y-position
+     * @return true if positions are out of bounds, otherwise false
+     */
     private boolean isOutOfBounds(float x, float y){
         return x < 0 || y < 0 || x > WIDTH * CELL_SIZE || y > HEIGHT * CELL_SIZE;
     }
 
-
+    /**
+     * this draws the world
+     *
+     * @param surface surface on which the  world is drawn
+     */
     public void draw(PApplet surface){
+        //highlights cells when hovered over with the mouse, or when clicked
         try{
             Component previousComponent = hoveredComponent;
             hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
@@ -225,7 +252,6 @@ public class World {
             hoveredComponent = null;
         }
 
-
         if(currentComponent != null){
             currentComponent.setSelected(true);
             if(hoveredComponent == null){
@@ -233,15 +259,18 @@ public class World {
                 surface.strokeWeight(5);
                 surface.stroke(112, 219, 139);
                 availableCellLoc = getEmptyCell(surface.mouseX, surface.mouseY);
-                if(availableCellLoc != null) surface.rect( availableCellLoc.x+ 2, availableCellLoc.y + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
+                if (availableCellLoc != null) {
+                    surface.rect( availableCellLoc.x+ 2, availableCellLoc.y + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
+                }
             }
             //this is where i forgot the if statement and died
             else availableCellLoc = null;
         }
 
+        //draws trashcan and does logic for the trashcan
         surface.fill(75, 0, 100);
-        surface.text("trash", 3 * CELL_SIZE + 30, (HEIGHT - 1) * CELL_SIZE + 20);
-        Component trash = components.get(Component.fakeHashCode(3 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE));
+        surface.text("trash", 3 * CELL_SIZE + 30, (HEIGHT - 2) * CELL_SIZE + 20);
+        Component trash = components.get(Component.fakeHashCode(3 * CELL_SIZE, (HEIGHT - 2) * CELL_SIZE));
         if(trash != null) {
             if(inventoryMap.get(trash.getTypeInt()) == null) {
                 inventoryMap.put(trash.getTypeInt(), 1);
@@ -251,41 +280,63 @@ public class World {
             components.remove(trash.fakeHashCode());
         }
 
+        //draws and interacts with components
         for (Component c : components.values()){
             if(!isOutOfBounds(c.getX(), c.getY())) {
                 c.draw(surface);
-
                 if (c instanceof LightSource ls) {
-                    ls.turnOn();//ONLY WHILE NO BUTTON
-                    for (Ray ray : ls.getRays()) {
-                        Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
-                        if (comp != null && comp.hasCollided(ray.getHead())) {
-                            if(comp instanceof Goal && ((Goal)comp).getIsHit()) {
-                                win = true;
-                                for(Component check : components.values()) {
-                                    if(check instanceof Checkpoint point) {
-                                        if(!point.hasBeenHit() && point.getY() <= 8 * CELL_SIZE) {
-                                            win = false;
-                                        }
-                                    }
-                                }
-                            }
-                            comp.collision(ray);
-                        }
-                    }
+                    ls.turnOn();//TODO ONLY WHILE NO BUTTON
+                    rayCollision(ls);
                 }
             }
         }
 
-        for(int i = 0; i < 7; i++) {
-            float x = (i % 4) * CELL_SIZE;
-            float y = (HEIGHT - 2 + i / 4) * CELL_SIZE;
+        displayInventory(surface);
+        inputs(surface);
+    }
+
+    /**
+     * This collides all the rays that a light source holds with whichever
+     * Component is in the grid cell that the front of the ray is in
+     *
+     * @param ls LightSource Component whose rays need to collide
+     */
+    private void rayCollision(LightSource ls){
+        for (Ray ray : ls.getRays()) {
+            Component comp = getComponent(ray.getHead().getHead().x, ray.getHead().getHead().y);
+            if (comp != null && comp.hasCollided(ray.getHead())) {
+                if(comp instanceof Goal && ((Goal)comp).getIsHit()) {
+                    win = true;
+                    for(Component check : components.values()) {
+                        if(check instanceof Checkpoint point) {
+                            if(!point.hasBeenHit() && point.getY() <= 8 * CELL_SIZE) {
+                                win = false;
+                            }
+                        }
+                    }
+                }
+                comp.collision(ray);
+            }
+        }
+    }
+
+    /**
+     * This displays the inventory
+     *
+     * @param surface surface on which the inventory is drawn
+     */
+    private void displayInventory(PApplet surface){
+        for (int i = 0; i < 7; i++) {
+            float x = (i != 6 ? i % 3 : 4) * CELL_SIZE;
+            float y = ((i < 3 ? -2 : -1) + HEIGHT) * CELL_SIZE;
+
             if(components.get(Component.fakeHashCode(x, y)) == null) {
                 if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
-                    addComponent(i, x, y);
+                    addFromInventory(i, x, y);
                     inventoryMap.put(i, inventoryMap.get(i) - 1);
                 }
             }
+
             Integer count = inventoryMap.get(i);
             String dispCount;
             if(count == null || count == 0) {
@@ -298,11 +349,16 @@ public class World {
             surface.textSize(20);
             surface.fill(75, 0, 100);
             surface.text(dispCount, x + 12, y + 20);
-        }
 
-        inputs(surface);
+        }
     }
 
+    /**
+     * updates the position of a moved component
+     *
+     * @param mouseX x-position of the mouse
+     * @param mouseY y-position of the mouse
+     */
     public void checkComponentClicked(int mouseX, int mouseY) {
         try {
             Component selected = currentComponent;
@@ -317,13 +373,13 @@ public class World {
             }
 
            //try to move it here
-        } catch (IllegalArgumentException exception) {
-
-
-        }
+        } catch (IllegalArgumentException _){}
 
     }
 
+    /**
+     * resets the light in the world
+     */
     public void resetAllLight() {
         for(Component c : components.values()) {
             if (c instanceof LightSource ls) {
@@ -335,12 +391,17 @@ public class World {
         }
     }
 
+    /**
+     *
+     * @param c character representation of a component
+     * @return integer representation of that component
+     */
     public int typeInt(char c) {
         return switch(c) {
-            case 'W' -> WALL;
+            case 'L' -> LASER;
             case 'P' -> PLANAR_MIRROR;
             case 'C' -> CURVED_MIRROR;
-            case 'L' -> LASER;
+            case 'W' -> WALL;
             case 'G' -> GOAL;
             case 'B' -> BLOCK;
             case 'H' -> CHECKPOINT;
@@ -350,12 +411,12 @@ public class World {
 
     /**
      * Deals with all keyboard input
-     * @param p
+     * @param surface surface where the key is pressed
      */
-    public void inputs(PApplet p){
-        if(p.keyPressed){
-            if(currentComponent != null && p.key == PConstants.CODED){
-                if(p.keyCode == PConstants.LEFT) currentComponent.rotate(-1);
+    public void inputs(PApplet surface){
+        if(surface.keyPressed){
+            if(currentComponent != null && surface.key == PConstants.CODED){
+                if(surface.keyCode == PConstants.LEFT) currentComponent.rotate(-1);
                 else currentComponent.rotate(1);
                 resetAllLight();
             }
