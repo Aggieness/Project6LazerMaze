@@ -12,6 +12,7 @@ public class Button extends Rectangle2D.Double {
 	private String text;
 	private int color, textSize;
 	private boolean visibility;
+	private boolean borders;
 	
 	/** This represents a clickable button with text inside.
 	 *
@@ -22,6 +23,14 @@ public class Button extends Rectangle2D.Double {
 	 * @param text the text in the button
 	 */
 	public Button(double x, double y, double w, double h, String text, int textSize) {
+		super(x,y,w,h);
+		this.text = text;
+		color = 255;
+		this.textSize = textSize;
+		visibility = true;
+	}
+
+	public Button(double x, double y, double w, double h, String text, int textSize, boolean visibility) {
 		super(x,y,w,h);
 		this.text = text;
 		color = 255;

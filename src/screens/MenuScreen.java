@@ -18,8 +18,8 @@ public class MenuScreen extends Screen{
     }
 
     public void setup() {
-        this.sandboxButton = new Button(218, 350, 180, 72, "", 32);
-        this.gameButton = new Button(445, 350, 135, 72, "", 32);
+        this.sandboxButton = new Button(133, 445, 180, 70, "", 32, false);
+        this.gameButton = new Button(318, 445, 135, 70, "", 32, false);
         image = surface.loadImage("img/mainScreen.png");
     }
 
