@@ -91,5 +91,4 @@ public class GameScreen extends Screen {
 		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
 
-
 }
