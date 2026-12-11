@@ -26,6 +26,7 @@ public class LevelScreen extends Screen {
         int mult = 120 + size / 5;
 
         this.menuButton = new Button(250, 650, 100, 50, "Menu", 30);
+        menuButton.setColor(255);
 
         for (int r = 0; r < buttons.length; r++) {
             for (int c = 0; c < buttons[r].length; c++) {
