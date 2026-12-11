@@ -1,0 +1,14 @@
+level13.txt
+
+WWWWWWWW
+W......W
+W...H..W
+W..WWWBW
+W....WBW
+WWWWWWBW
+WWWG...W
+WWWWWWWW
+
+L 4 4 180 1
+
+P 4

@@ -1,0 +1,14 @@
+level9.txt
+
+WWWWWWWW
+W..W...W
+W..H...W
+W..B...W
+W..W.G.W
+WHHW...W
+W......W
+WWWWWWWW
+
+L 3 6 180 1
+
+P 2
