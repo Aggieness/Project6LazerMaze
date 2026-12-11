@@ -14,6 +14,7 @@ public class GameScreen extends Screen {
 
 	private Button backMenuButton, nextLevelButton;
 	private World thisWorld;
+	private int thisLevel;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons
@@ -46,6 +47,7 @@ public class GameScreen extends Screen {
 		if (level < 0){
 			throw new IllegalArgumentException("Level must be greater than 0");
 		}
+		thisLevel = level;
 		thisWorld = new World("src/levels/level" + level + ".txt");
 	}
 
@@ -67,10 +69,11 @@ public class GameScreen extends Screen {
 		}
 		else{
 			surface.stroke(0);
-			surface.fill(0, 0, 255, 50);
-			surface.rect((float) surface.width /2 + 200, (float) surface.height /2 + 100, 400, 200);
+			surface.fill(138, 186, 151, 10);
+			surface.rect((float) surface.width /2 - 200, (float) surface.height /2 - 100, 400, 200);
 			nextLevelButton.draw(surface);
-			surface.text("You win!", 200, 300);
+			surface.textSize(30);
+			surface.text("You passed level " + thisLevel + "!", 300, 320);
 		}
 	}
 
@@ -78,15 +81,13 @@ public class GameScreen extends Screen {
 	 * From PApplet, runs everytime the mouse is pressed
 	 */
 	public void mousePressed() {
-		if(backMenuButton.contains(surface.mouseX, surface.mouseY)){
-			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+		if(nextLevelButton.contains(surface.mouseX, surface.mouseY)){
+			System.out.println(thisLevel + 1);
+			setLevel(thisLevel+1);
 		}
-
 		thisWorld.checkComponentClicked(surface.mouseX, surface.mouseY);
 	}
 
-	/**
-	 *
-	 */
 
 }
