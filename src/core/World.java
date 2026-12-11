@@ -18,6 +18,7 @@ import java.util.Scanner;
 public class World {
 
     public boolean win;
+    private boolean lightOn;
     private HashMap<Integer, Component> components;
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
@@ -47,6 +48,7 @@ public class World {
      * @throws IllegalArgumentException if the pathname doesn't work, or the file is written poorly
      */
     private void readFile(String pathName) throws IllegalArgumentException{
+        lightOn = false;
         try{
             Scanner scanner = new Scanner(new File(pathName));
             String nextLine = scanner.nextLine();
@@ -289,8 +291,10 @@ public class World {
             if(!isOutOfBounds(c.getX(), c.getY())) {
                 c.draw(surface);
                 if (c instanceof LightSource ls) {
-                    ls.turnOn();//TODO ONLY WHILE NO BUTTON
+                    if(lightOn) ls.turnOn();
+                    else ls.turnOff();
                     rayCollision(ls);
+
                 }
             }
         }
@@ -377,8 +381,11 @@ public class World {
             resetAllLight();
         }
 
-
-
+        //checking lightswitch input
+        if(lightSwitch.contains(mouseX, mouseY)){
+            lightSwitch.switchOnOff();
+            lightOn = !lightOn;
+        }
     }
 
     /**
