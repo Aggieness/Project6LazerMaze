@@ -14,6 +14,7 @@ public class LevelScreen extends Screen {
      */
 
     Button[][] buttons;
+    Button menuButton;
     PImage image;
 
     public LevelScreen(DrawingSurface surface) {
@@ -22,9 +23,12 @@ public class LevelScreen extends Screen {
     public void setup() {
         this.buttons = new Button[4][4];
 
+
         int size = 60;
         int mult = 120 + size / 5;
 
+
+        this.menuButton = new Button(250, 650, 100, 50, "Menu", 30);
 
         for (int r = 0; r < buttons.length; r++) {
             for (int c = 0; c < buttons[r].length; c++) {
@@ -39,6 +43,7 @@ public class LevelScreen extends Screen {
 
     public void draw() {
         surface.image(image, 0,0);
+        menuButton.draw(surface);
         for (Button[] buttons1 : buttons){
             for (Button button : buttons1) {
                 button.draw(surface);
@@ -52,6 +57,10 @@ public class LevelScreen extends Screen {
     }
 
     public void mousePressed() {
+        if (menuButton.contains(surface.mouseX, surface.mouseY)){
+            surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
+        }
+
         for (int r = 0; r < buttons.length; r++) {
             for (int c = 0; c < buttons[r].length; c++) {
                 if (buttons[r][c].contains(surface.mouseX, surface.mouseY)){
