@@ -20,15 +20,16 @@ public class LevelScreen extends Screen {
         super(surface);
     }
     public void setup() {
-        this.buttons = new Button[3][10];
+        this.buttons = new Button[4][4];
 
-        int mult = 72;
-        int size = 52;
+        int size = 60;
+        int mult = 120 + size / 5;
 
-        for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 10; c++) {
+
+        for (int r = 0; r < buttons.length; r++) {
+            for (int c = 0; c < buttons[r].length; c++) {
                 String num = levelNum(r, c) + "";
-                buttons[r][c] = new Button(50 + mult * c, 200 + mult * r, size, size, num, size - 30);
+                buttons[r][c] = new Button((mult - size) + mult * c, 150 + mult * r, size, size, num, size - 30);
                 buttons[r][c].setColor(255);
             }
         }
@@ -47,7 +48,7 @@ public class LevelScreen extends Screen {
     }
 
     private int levelNum(int r, int c){
-        return c + 1 + 10 * r;
+        return c + 1 + buttons[0].length * r;
     }
 
     public void mousePressed() {

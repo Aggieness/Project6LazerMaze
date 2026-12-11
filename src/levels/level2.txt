@@ -1,4 +1,4 @@
-level1.txt
+level2.txt
 
 WWWWWWWW
 W..H..GW
