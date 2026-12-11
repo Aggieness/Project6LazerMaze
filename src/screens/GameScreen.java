@@ -35,7 +35,7 @@ public class GameScreen extends Screen {
 		nextLevelButton = new Button((double) surface.width/2 - 75, (double)surface.height/2 - 15, 150, 40, "Next Level", 20);
 		backLevelButton = new Button(50, 710, 150, 40, "Back to Levels", 20);
 		backLevelButton.setColor(0);
-		thisWorld = new World("src/levels/test.txt");
+		thisWorld = new World("src/levels/level1.txt");
 	}
 
 	/**
