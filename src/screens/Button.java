@@ -49,25 +49,19 @@ public class Button extends Rectangle2D.Double {
 			surface.noFill();
 			surface.rectMode(PApplet.CORNER);
 			surface.rect((float)x, (float)y, (float)width, (float)height, 10, 10, 10, 10);
-			
 			surface.fill(color);
 			surface.textSize(textSize);
 			surface.textAlign(PApplet.CENTER);
-			
 			surface.text(text, (float)x+(float)width/2, (float)y+(float)height/2+surface.textAscent()/4);
 		}
 	}
 
-	/** This method sets the color of the button
+	/** This method sets the color of the button (the borders and the text)
 	 *
 	 * @param c the color to set it to
 	 */
 	public void setColor(int c) {
 		color = c;
-	}
-	
-	public int getColor() {
-		return color;
 	}
 	
 	public void moveTo(PVector p){
@@ -80,15 +74,11 @@ public class Button extends Rectangle2D.Double {
 	public void setTextSize(int s) {
 		textSize = s;
 	}
-	
-	public int getTextSize() {
-		return textSize;
+
+	public void setText(String s){
+		text = s;
 	}
-	
-	public String getText() {
-		return text;
-	}
-	
+
 	public void setVisibility(boolean v) {
 		visibility = v;
 	}

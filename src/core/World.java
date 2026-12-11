@@ -37,7 +37,7 @@ public class World {
         inventoryMap = new HashMap<>();
 
         readFile(pathName);
-        lightSwitch = new Button(50, 710, 150, 40, "ON", 20);
+        //lightSwitch =
     }
 
     /**
