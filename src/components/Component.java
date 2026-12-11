@@ -1,48 +1,49 @@
 package components;
+
 import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
-import processing.core.PImage;
 import processing.core.PVector;
 
+/**
+ * A generic, abstract version of the interactable objects in {@link World}
+ */
 public abstract class Component{
 
     private PVector position;
     private boolean movable, selected, mouseOver;
     private boolean rotatable;
-    private PImage image;
 
-    public Component(float x, float y, PImage imageName) {
-        position = new PVector(x, y);
-        movable = false;
-        rotatable = false;
-        image = imageName;
-    }
-
+    /**
+     * Creates a default version of the component at x, y
+     * @param x x position
+     * @param y y position
+     */
     public Component(float x, float y) {
         position = new PVector(x, y);
         movable = false;
         rotatable = false;
-        image = null;
     }
 
+    /**
+     * Customizable constructor
+     * @param x x position
+     * @param y y position
+     * @param mov whether the Component is moveable
+     * @param rot whether the Component is rotatable
+     */
     public Component(float x, float y, boolean mov, boolean rot) {
         position = new PVector(x, y);
         movable = mov;
         rotatable = rot;
-        image = null;
     }
 
     /**
-     *
+     * draws the Component on the surface
      * @param surface PApplet the "surface" we draw on
      */
     public void draw(PApplet surface){
-        if(image != null){
-            surface.image(image, position.x, position.y);
-        }
-
         if (selected || (mouseOver && (movable || rotatable))){
             surface.push();
             surface.noFill();
@@ -55,6 +56,10 @@ public abstract class Component{
 
     }
 
+    /**
+     *
+     * @return the coordinates at the center of the grid cell containing the Component
+     */
     public PVector center() {
         return new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f);
     }
@@ -67,7 +72,7 @@ public abstract class Component{
     public abstract boolean hasCollided(Segment seg);
 
     /**
-     *
+     * performs the necessary calculations to tell a Ray what to do when colliding with this Component
      * @param ray the ray of light that has collided with the component
      */
     public abstract void collision(Ray ray);
@@ -104,18 +109,36 @@ public abstract class Component{
         return position.y;
     }
 
+    /**
+     *
+     * @return this Component type's integer representation in World
+     */
     public abstract int getTypeInt();
 
+    /**
+     *
+     * @return positional fakeHashCode of this Component
+     */
     public int fakeHashCode() {
         return fakeHashCode(getX(), getY());
     }
 
+    /**
+     *
+     * @param x x position
+     * @param y y position
+     * @return our semi-hash representation of a position in the World
+     */
     public static int fakeHashCode(float x, float y) {
         int xN = (int)(x / World.CELL_SIZE);
         int yN = (int)(y / World.CELL_SIZE);
         return World.WIDTH * yN + xN;
     }
 
+    /**
+     *
+     * @param newLoc the location this Component will move to
+     */
     public void moveComponent(PVector newLoc){
         if(movable){
             position = newLoc;
@@ -128,19 +151,34 @@ public abstract class Component{
      */
     public abstract void rotate(int dir);
 
-    //maybe a better way to optimize this?
+    /**
+     *
+     * @param b whether the mouse is over this Component
+     */
     public void setMouseOver(boolean b){
         mouseOver = b;
     }
 
+    /**
+     *
+     * @param b whether this Component will be movable
+     */
     public void setMovable(boolean b){
         movable = b;
     }
 
+    /**
+     *
+     * @param b whether this Component will be rotatable
+     */
     public void setRotatable(boolean b) {
         rotatable = b;
     }
 
+    /**
+     *
+     * @param b whether this Component is currently selected by a player
+     */
     public void setSelected(boolean b){
         selected = b;
     }

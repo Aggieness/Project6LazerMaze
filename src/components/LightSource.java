@@ -1,26 +1,29 @@
 package components;
 
-import light.CustomQueue;
+import core.World;
 import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
 import processing.core.PVector;
-
 import java.util.ArrayList;
 
+/**
+ * a generic, abstract representation of light-emitting {@link Component}s
+ */
 public abstract class LightSource extends Component{
 
     private ArrayList<Ray> rays;
     private PVector direction;
     private boolean on;
 
-    public LightSource(float x, float y, PVector direction) {
-        super(x, y);
-        rays = new ArrayList<>();
-        on = false;
-        this.direction = direction;
-    }
-
+    /**
+     * creates a default LightSource based on the information provided
+     * @param x x coordinate
+     * @param y y coordinate
+     * @param direction direction the LightSource (and its emitted light) will face
+     * @param mov movable?
+     * @param rot rotatable?
+     */
     public LightSource(float x, float y, PVector direction, boolean mov, boolean rot) {
         super(x, y, mov, rot);
         rays = new ArrayList<>();
@@ -56,43 +59,77 @@ public abstract class LightSource extends Component{
      *
      * @return true if the light was off, otherwise false
      */
-    public abstract boolean turnOn();
+    public boolean turnOn() {
+        if (getOn()){
+            return false;
+        }
+
+        setOn(true);
+        getRays().add(new Ray(new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f), getDirection()));
+        return true;
+    }
 
     /**
      * turns off the light, setting the rays to dying
      *
      * @return true if the light was on, otherwise false
      */
-    public abstract boolean turnOff();
+    public boolean turnOff() {
+        if (!getOn()){
+            return false;
+        }
 
+        setOn(false);
+        getRays().getLast().setDying(false);
+        return true;
+    }
+
+    /**
+     *
+     * @return true if the LightSource is on
+     */
     public boolean getOn(){
         return on;
     }
 
+    /**
+     *
+     * @param on whether the LightSource will now be on or off
+     */
     public void setOn(boolean on){
         this.on = on;
     }
 
+    /**
+     *
+     * @return the list of {@link Ray}s
+     */
     public ArrayList<Ray> getRays(){
         return rays;
     }
 
+    /**
+     * resets the light as if the LightSource were just created
+     */
     public void clearRays() {
         for(Ray r : rays) {
             r.reset(direction);
         }
     }
 
+    /**
+     *
+     * @return the direction this LightSource faces in
+     */
     public PVector getDirection(){
         return direction;
     }
 
+    @Override
     public boolean equals(Object o){
         if (o instanceof LightSource ls){
             return ls.fakeHashCode() == fakeHashCode();
         }
         return false;
     }
-
-
 }

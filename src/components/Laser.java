@@ -5,39 +5,26 @@ import light.Ray;
 import processing.core.PApplet;
 import processing.core.PVector;
 
+/**
+ * A {@link LightSource} that emits one {@link Ray} straight forward
+ */
 public class Laser extends LightSource{
 
-    public Laser(float x, float y, PVector direction) {
-        super(x, y, direction);
-    }
-
+    /**
+     * creates a Laser given the information provided
+     * @param x x position
+     * @param y y position
+     * @param direction direction the laser and its emitted light faces in
+     * @param mov movable?
+     * @param rot rotatable?
+     */
     public Laser(float x, float y, PVector direction, boolean mov, boolean rot) {
         super(x, y, direction, mov, rot);
     }
 
-
-    public boolean turnOn(){
-        if (getOn()){
-            return false;
-        }
-
-        setOn(true);
-        getRays().add(new Ray(new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f), getDirection()));
-        return true;
-    }
-
-    public boolean turnOff(){
-        if (!getOn()){
-            return false;
-        }
-
-        setOn(false);
-        getRays().getLast().setDying(false);
-        return true;
-    }
-
+    @Override
     public void draw(PApplet surface){
-//        super.draw(surface);
+        super.draw(surface);
 
         surface.fill(237, 225, 180);
         surface.stroke(0);
@@ -56,7 +43,6 @@ public class Laser extends LightSource{
         surface.rect(width * 3 / 10f, -height / 2f, width / 5f, height);
         surface.popMatrix();
 
-        super.draw(surface);
         surface.noFill();
     }
 
@@ -65,12 +51,8 @@ public class Laser extends LightSource{
         return World.LASER;
     }
 
-    public boolean hasCollided(Ray ray){
-        return false;
-    }
-
+    @Override
     public String toString(){
         return "Laser @ [" + getX() + ", " + getY() + "]";
     }
-
 }

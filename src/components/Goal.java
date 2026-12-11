@@ -5,15 +5,29 @@ import light.Ray;
 import light.Segment;
 import processing.core.PApplet;
 
+/**
+ * a {@link Component} that, when hit by a {@link Ray}, allows a level to be won (if all {@link Checkpoint}s are hit)
+ */
 public class Goal extends Component{
 
     private boolean isHit;
 
+    /**
+     * creates a Goal at the given position, non-movable
+     * @param x x position
+     * @param y y position
+     */
     public Goal(float x, float y) {
         super(x, y);
         isHit = false;
     }
 
+    /**
+     * creates a Goal at the given position
+     * @param x x position
+     * @param y y position
+     * @param mov whether the Wall is movable
+     */
     public Goal(float x, float y, boolean mov) {
         super(x, y, mov, false);
         isHit = false;
@@ -27,8 +41,13 @@ public class Goal extends Component{
     @Override
     public void collision(Ray ray) {
         isHit = true;
+        ray.setGrowing(false);
     }
 
+    /**
+     *
+     * @return whether this Goal has been hit by a Ray
+     */
     public boolean getIsHit(){
         return isHit;
     }
@@ -43,6 +62,7 @@ public class Goal extends Component{
 
     }
 
+    @Override
     public void draw(PApplet surface){
         surface.fill(105, 240, 105);
         surface.stroke(0);
@@ -51,6 +71,7 @@ public class Goal extends Component{
         surface.noFill();
     }
 
+    @Override
     public String toString(){
         return "Goal @ [" + getX() + ", " + getY() + "]";
     }
