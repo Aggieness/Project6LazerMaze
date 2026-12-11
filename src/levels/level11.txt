@@ -1,0 +1,14 @@
+level11.txt
+
+WWWWWWWW
+W..W...W
+W..B...W
+W..W...W
+W..W...W
+W..W...W
+WG.W...W
+WWWWWWWW
+
+L 6 6 -135 0
+
+P 4

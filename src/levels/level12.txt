@@ -1,0 +1,14 @@
+level12.txt
+
+WWWWWWWW
+WG....BW
+WWWWWBBW
+W....B.W
+W..WWWWW
+W......W
+W......W
+WWWWWWWW
+
+L 6 6 180 1
+
+P 4

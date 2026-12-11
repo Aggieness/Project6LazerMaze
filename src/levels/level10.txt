@@ -1,0 +1,14 @@
+level10.txt
+
+WWWWWWWW
+W......W
+W.H....W
+W..WG..W
+W...W..W
+W......W
+W......W
+WWWWWWWW
+
+L 5 3 90 0
+
+P 3

@@ -1,0 +1,14 @@
+level15.txt
+
+WWWWWWWW
+WG.....W
+W......W
+W...H..W
+W......W
+W.H....W
+W..H...W
+WWWWWWWW
+
+L 6 6 -135 1
+
+P 2

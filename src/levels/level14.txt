@@ -1,0 +1,14 @@
+level14.txt
+
+WWWWWWWW
+W.H....W
+W.H....W
+W.W....W
+W.G....W
+W.W....W
+W......W
+WWWWWWWW
+
+L 2 6 0 0
+
+P 3

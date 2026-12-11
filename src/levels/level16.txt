@@ -1,0 +1,14 @@
+level16.txt
+
+WWWWWWWW
+W...W.GW
+W.W.H..W
+W.....WW
+WH.W...W
+W....H.W
+W...W..W
+WWWWWWWW
+
+L 1 6 0 1
+
+P 5
