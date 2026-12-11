@@ -31,9 +31,10 @@ public class GameScreen extends Screen {
 	 * Initializes all objects, settings, and fonts.
 	 */
 	public void setup() {
-		backMenuButton = new Button(300, 545, 150, 40, "Back to Menu", 20);
+		backMenuButton = new Button((float) surface.width /2 - 155, (float) surface.height /2 + 45, 150, 40, "Back to Menu", 20);
 		nextLevelButton = new Button((double) surface.width/2 - 75, (double)surface.height/2 - 15, 150, 40, "Next Level", 20);
-		backLevelButton = new Button((double) surface.width/2 + 5, (double)surface.height/2  + 45, 150, 40, "Back to Levels", 20);
+		backLevelButton = new Button(50, 710, 150, 40, "Back to Levels", 20);
+		backLevelButton.setColor(0);
 		thisWorld = new World("src/levels/test.txt");
 	}
 
@@ -50,7 +51,8 @@ public class GameScreen extends Screen {
 		}
 		thisLevel = level;
 		thisWorld = new World("src/levels/level" + level + ".txt");
-		backMenuButton.moveTo(new PVector(450, 545));
+		backLevelButton.setColor(0);
+		backLevelButton.moveTo(new PVector(450, 710));
 	}
 
 
@@ -67,15 +69,16 @@ public class GameScreen extends Screen {
 		if(!thisWorld.win){
 			surface.background(255,255,255);
 			thisWorld.draw(surface);
-			backMenuButton.draw(surface);
+			backLevelButton.draw(surface);
 		}
 		else{
 			surface.stroke(0);
 			surface.fill(138, 186, 151, 10);
 			surface.rect((float) surface.width /2 - 200, (float) surface.height /2 - 100, 400, 200);
 			nextLevelButton.draw(surface);
+			backLevelButton.setColor(255);
+			backLevelButton.moveTo(new PVector((float) surface.width /2 + 5, (float) surface.height /2  + 45));
 			backLevelButton.draw(surface);
-			backMenuButton.moveTo(new PVector((float) surface.width /2 - 155, (float) surface.height /2 + 45));
 			backMenuButton.draw(surface);
 			surface.textSize(30);
 			surface.text("You passed level " + thisLevel + "!", 300, 320);

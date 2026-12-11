@@ -35,7 +35,7 @@ public class Button extends Rectangle2D.Double {
 		this.text = text;
 		color = 255;
 		this.textSize = textSize;
-		visibility = true;
+		this.visibility = visibility;
 	}
 	
 	/** This method demonstrates how to draw the button by setting up the drawing style and positioning. 

@@ -6,6 +6,7 @@ import light.Ray;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
+import screens.Button;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -20,6 +21,7 @@ public class World {
     private HashMap<Integer, Integer> inventoryMap;
     private Component currentComponent, hoveredComponent;
     private PVector availableCellLoc;
+    private Button lightSwitch;
     public static final int CELL_SIZE=75;
     public static final int WIDTH=8;
     public static final int HEIGHT=10;
@@ -35,6 +37,7 @@ public class World {
         inventoryMap = new HashMap<>();
 
         readFile(pathName);
+        lightSwitch = new Button(50, 710, 150, 40, "ON", 20);
     }
 
     /**
@@ -293,6 +296,9 @@ public class World {
 
         displayInventory(surface);
         inputs(surface);
+
+        //button that turns the light on and off
+
     }
 
     /**
