@@ -6,17 +6,15 @@ import processing.core.PImage;
 
 public class LevelScreen extends Screen {
 
+    Button[][] buttons;
+    Button menuButton;
+    PImage image;
 
     /**
      * Creates a new screen of width width, height height, and on DrawingSurface surface
      *
      * @param surface the DrawingSurface to draw on
      */
-
-    Button[][] buttons;
-    Button menuButton;
-    PImage image;
-
     public LevelScreen(DrawingSurface surface) {
         super(surface);
     }
@@ -26,7 +24,6 @@ public class LevelScreen extends Screen {
 
         int size = 60;
         int mult = 120 + size / 5;
-
 
         this.menuButton = new Button(250, 650, 100, 50, "Menu", 30);
 
