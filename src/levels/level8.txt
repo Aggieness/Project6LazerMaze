@@ -1,0 +1,14 @@
+level8.txt
+
+WWWWWWWW
+W..W.H.W
+W..W...W
+W..W...W
+W.GW...W
+W..B...W
+W......W
+WWWWWWWW
+
+L 4 2 0 0
+
+P 3

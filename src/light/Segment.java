@@ -4,7 +4,7 @@ import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Segment {
-    private static float step = 1; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
+    private static float step = 5; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
     private PVector origin, head;
     private final PVector DIRECTION;
     private boolean growing, dying;
