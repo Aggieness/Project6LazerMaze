@@ -12,14 +12,18 @@ import java.util.ArrayList;
 public class DrawingSurface extends PApplet implements ScreenSwitcher {
 
 	private Screen activeScreen;
+	private LevelScreen levelScreen;
+	private GameScreen gameScreen;
 	private Screen[] screens;
 
 	public DrawingSurface() {
 		screens = new Screen[5];
+		levelScreen = new LevelScreen(this);
+		gameScreen = new GameScreen(this);
 
 		screens[0] = new MenuScreen(this);
-		screens[1] = new LevelScreen(this);
-		screens[2] = new GameScreen(this);
+		screens[1] = levelScreen;
+		screens[2] = gameScreen;
 		screens[3] = new SandboxScreen(this);
 		screens[4] = new InfoScreen(this);
 
@@ -53,9 +57,15 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 
 	public void switchScreen(int i, int level){
 		switchScreen(i);
-		if (activeScreen instanceof GameScreen gameScreen){
-			gameScreen.setLevel(level);
-		}
+		gameScreen.setLevel(level);
+	}
+
+	/**
+	 * Sets the level as done
+	 * @param level
+	 */
+	public void setLevelDone(int level){
+		levelScreen.setLevelDone(level);
 	}
 
 	/**

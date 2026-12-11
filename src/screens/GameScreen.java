@@ -83,7 +83,7 @@ public class GameScreen extends Screen {
 			backMenuButton.draw(surface);
 			surface.textSize(30);
 			surface.text("You passed level " + thisLevel + "!", 300, 320);
-
+			surface.setLevelDone(thisLevel);
 		}
 	}
 
