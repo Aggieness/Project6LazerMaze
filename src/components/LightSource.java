@@ -38,6 +38,11 @@ public abstract class LightSource extends Component{
 
     }
 
+    @Override
+    public void rotate(int dir) {
+         direction.rotate((float) Math.toRadians(5)*dir);
+    }
+
     /**
      * turns on the light, adding a new ray to the list
      *
