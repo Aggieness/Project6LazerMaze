@@ -71,10 +71,9 @@ public class Ray {
         return growing;
     }
 
-    public void reset(PVector dir) {
-        PVector origin = segments.getFront().getOrigin();
+    public void reset(PVector pos, PVector dir) {
         segments.clear();
-        segments.addRear(new Segment(origin, dir));
+        segments.addRear(new Segment(pos, dir));
         growing = true;
         dying = false;
     }

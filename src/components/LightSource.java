@@ -113,7 +113,7 @@ public abstract class LightSource extends Component{
      */
     public void clearRays() {
         for(Ray r : rays) {
-            r.reset(direction);
+            r.reset(center(), direction);
         }
     }
 
