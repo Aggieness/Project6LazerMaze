@@ -333,7 +333,7 @@ public class World {
      */
     private void displayInventory(PApplet surface){
         for (int i = 0; i < 7; i++) {
-            float x = (i != 6 ? i % 3 : 4) * CELL_SIZE;
+            float x = (i != 6 ? i % 3 : 3) * CELL_SIZE;
             float y = ((i < 3 ? -2 : -1) + HEIGHT) * CELL_SIZE;
 
             if(components.get(Component.fakeHashCode(x, y)) == null) {
