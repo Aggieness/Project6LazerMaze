@@ -52,7 +52,7 @@ public class Block extends Component{
     @Override
     public void draw(PApplet surface){
         surface.fill(166, 166, 166);
-        surface.stroke(0);
+        surface.noStroke();
         surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
         super.draw(surface);
 

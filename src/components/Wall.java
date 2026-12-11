@@ -33,7 +33,7 @@ public class Wall extends Component {
     public void draw(PApplet surface){
         surface.strokeWeight(2);
         surface.fill(0, 128, 128);
-        surface.stroke(0);
+        surface.noStroke();
         surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
         surface.noFill();
         super.draw(surface);
