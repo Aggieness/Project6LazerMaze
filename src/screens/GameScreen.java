@@ -51,7 +51,6 @@ public class GameScreen extends Screen {
 		}
 		thisLevel = level;
 		thisWorld = new World("src/levels/level" + level + ".txt");
-		backLevelButton.setColor(0);
 		backLevelButton.moveTo(new PVector(450, 710));
 	}
 
@@ -77,7 +76,6 @@ public class GameScreen extends Screen {
 			surface.fill(138, 186, 151, 10);
 			surface.rect((float) surface.width /2 - 200, (float) surface.height /2 - 100, 400, 200);
 			nextLevelButton.draw(surface);
-			backLevelButton.setColor(255);
 			backLevelButton.moveTo(new PVector((float) surface.width /2 + 5, (float) surface.height /2  + 45));
 			backLevelButton.draw(surface);
 			backMenuButton.draw(surface);
