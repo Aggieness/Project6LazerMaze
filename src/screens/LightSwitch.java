@@ -5,7 +5,7 @@ import processing.core.PApplet;
 public class LightSwitch extends Button{
     private boolean isOn;
     public LightSwitch() {
-        super(400, 700, 80, 80, "OFF", 40);
+        super(450, 600, 150, 40, "LIGHT OFF", 30);
         isOn = false;
     }
 
@@ -14,11 +14,11 @@ public class LightSwitch extends Button{
         super.draw(surface);
 
         if(isOn){
-            setText("ON");
+            setText("LIGHT ON");
             setButtonFillColor(surface.color(72, 150, 101));
         }
         else {
-            setText("OFF");
+            setText("LIGHT OFF");
             setButtonFillColor(surface.color(7224, 58, 58));
         }
     }
