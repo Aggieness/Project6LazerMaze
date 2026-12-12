@@ -37,8 +37,6 @@ public class MenuScreen extends Screen{
      * runs everytime the mouse is pressed
      */
     public void mousePressed() {
-        System.out.println(surface.mouseX + ", " + surface.mouseY);
-
         if(gameButton.contains(surface.mouseX, surface.mouseY)){
             surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
         } else if(sandboxButton.contains(surface.mouseX, surface.mouseY)){
