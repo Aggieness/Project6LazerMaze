@@ -3,11 +3,9 @@ package core;
 import components.*;
 import components.Component;
 import light.Ray;
-import light.Segment;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
-import screens.Button;
 import screens.LightSwitch;
 
 import java.io.File;

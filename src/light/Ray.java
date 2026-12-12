@@ -111,5 +111,4 @@ public class Ray {
     public Segment getOrigin(){
         return segments.getFront();
     }
-
 }

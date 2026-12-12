@@ -74,14 +74,6 @@ public class Segment {
     }
 
     /**
-     * sets the head of the segment to the new position
-     * @param pos position to set the head to
-     */
-    public void setHead(PVector pos) {
-        head = pos.copy();
-    }
-
-    /**
      *
      * @return A unit vector in the direction of the segment
      */
@@ -126,24 +118,8 @@ public class Segment {
      * @return true if the segment does not exist
      */
     public boolean isDead() {
-        /*
-        the logic is to compare the actual direction (start --> end) against the set direction.
-        if they are in the same direction, then the dot product between the set direction and
-        actual direction should be greater than zero. If they are in opposite directions (and thus
-        the start has passed the end), the dot product should be less than zero. Opposite directions
-        means the segment should be dead.
-         */
-
         PVector trueDir = PVector.sub(head, origin);
         float dotProduct = PVector.dot(DIRECTION, trueDir);
         return dotProduct <= 0;
-    }
-
-    /**
-     *
-     * @param newStep the new step value for all segments
-     */
-    public static void setStep(float newStep) {
-        step = newStep;
     }
 }

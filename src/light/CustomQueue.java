@@ -1,12 +1,5 @@
 package light;
 
-//I don't feel like finishing this tonight. This is our potential custom data structure, a simple, iterable queue
-//that will hold the Segments of each Ray.
-//-Will
-// I think this class is finished - Ben
-// this should also be able to get last, I think. Because the last item added will be in the
-// 'front of the train', so to speak
-
 import java.util.Iterator;
 
 public class CustomQueue<T> implements Iterable<T>{
@@ -269,6 +262,5 @@ public class CustomQueue<T> implements Iterable<T>{
         for (int i : queue){
             System.out.println(i);
         }
-
     }
 }
