@@ -10,6 +10,7 @@ package light;
 import java.util.Iterator;
 
 public class CustomQueue<T> implements Iterable<T>{
+
     private Node<T> head;
     private Node<T> tail;
     private int size;
@@ -20,19 +21,24 @@ public class CustomQueue<T> implements Iterable<T>{
     }
 
     private static class Node<T> {
+
         private T data;
         private Node<T> next;
 
+        /**
+         * makes a new node with data inData
+         *
+         * @param inData data which the node holds on to
+         */
         public Node(T inData) {
             data = inData;
             next = null;
         }
 
-        public Node(T inData, Node<T> inNext) {
-            data = inData;
-            next = inNext;
-        }
-
+        /**
+         *
+         * @return true if the node has a next, otherwise false
+         */
         public boolean hasNext() {
             return next != null;
         }
@@ -42,15 +48,26 @@ public class CustomQueue<T> implements Iterable<T>{
 
         private Node<T> currentNode;
 
+        /**
+         * makes a new queue iterator
+         */
         public QueueIterator() {
             currentNode = head;
         }
 
+        /**
+         *
+         * @return true if the iterator has a next
+         */
         @Override
         public boolean hasNext() {
             return currentNode != null;
         }
 
+        /**
+         *
+         * @return the next value
+         */
         @Override
         public T next() {
             T data = currentNode.data;
