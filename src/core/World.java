@@ -28,7 +28,7 @@ public class World {
     public static final int CELL_SIZE=75;
     public static final int WIDTH=8;
     public static final int HEIGHT=10;
-    public static final int LASER=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, WALL=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6, FLASHLIGHT = 7;
+    public static final int LASER=0, FLASHLIGHT = 1, PLANAR_MIRROR=2, CURVED_MIRROR=3, WALL=4, GOAL=5, BLOCK = 6, CHECKPOINT = 7;
 
     /**
      *
@@ -282,10 +282,10 @@ public class World {
 
         //draws trashcan and does logic for the trashcan
         surface.fill(75, 0, 100);
-        surface.text("trash", 3 * CELL_SIZE + 30, (HEIGHT - 2) * CELL_SIZE + 20);
+        surface.text("trash", 4 * CELL_SIZE + 30, (HEIGHT - 1) * CELL_SIZE + 20);
         surface.fill(255);
-        surface.rect(3*CELL_SIZE,4*CELL_SIZE, CELL_SIZE, CELL_SIZE);
-        Component trash = components.get(Component.fakeHashCode(3 * CELL_SIZE, (HEIGHT - 2) * CELL_SIZE));
+        surface.rect(4 * CELL_SIZE,(HEIGHT - 1) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+        Component trash = components.get(Component.fakeHashCode(4 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE));
         if(trash != null) {
             if(inventoryMap.get(trash.getTypeInt()) == null) {
                 inventoryMap.put(trash.getTypeInt(), 1);
@@ -346,9 +346,9 @@ public class World {
      * @param surface surface on which the inventory is drawn
      */
     private void displayInventory(PApplet surface){
-        for (int i = 0; i < 7; i++) {
-            float x = (i != 6 ? i % 3 : 3) * CELL_SIZE;
-            float y = ((i < 3 ? -2 : -1) + HEIGHT) * CELL_SIZE;
+        for (int i = 0; i < 8; i++) {
+            float x = (i % 4) * CELL_SIZE;
+            float y = (HEIGHT - 2 + (i / 4)) * CELL_SIZE;
 
             if(components.get(Component.fakeHashCode(x, y)) == null) {
                 if(inventoryMap.get(i) != null && inventoryMap.get(i) > 0) {
@@ -422,13 +422,13 @@ public class World {
     public int typeInt(char c) {
         return switch(c) {
             case 'L' -> LASER;
+            case 'F' -> FLASHLIGHT;
             case 'P' -> PLANAR_MIRROR;
             case 'C' -> CURVED_MIRROR;
             case 'W' -> WALL;
             case 'G' -> GOAL;
             case 'B' -> BLOCK;
             case 'H' -> CHECKPOINT;
-            case 'F' -> FLASHLIGHT;
             default -> -1;
         };
     }
