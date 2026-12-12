@@ -97,5 +97,9 @@ public class Button extends Rectangle2D.Double {
 		fillColor = color;
 		filled = true;
 	}
+
+	public boolean getFilled(){
+		return filled;
+	}
 	
 }

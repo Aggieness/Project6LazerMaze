@@ -3,12 +3,14 @@ package screens;
 import core.DrawingSurface;
 import core.World;
 import processing.core.PImage;
+import processing.core.PVector;
 
 public class LevelScreen extends Screen {
 
-    Button[][] buttons;
-    Button menuButton;
-    PImage image;
+    private Button[][] buttons;
+    private Button menuButton;
+    private PImage image;
+    private boolean allComplete;
 
     /**
      * Creates a new screen of width width, height height, and on DrawingSurface surface
@@ -20,7 +22,7 @@ public class LevelScreen extends Screen {
     }
     public void setup() {
         this.buttons = new Button[4][4];
-
+        allComplete = false;
 
         int size = 60;
         int mult = 120 + size / 5;
@@ -42,12 +44,22 @@ public class LevelScreen extends Screen {
     public void draw() {
         surface.image(image, 0,0);
         menuButton.draw(surface);
+        allComplete = true;
         for (Button[] buttons1 : buttons){
             for (Button button : buttons1) {
                 button.draw(surface);
+                if(allComplete && !button.getFilled()) allComplete = false;
             }
         }
 
+        if(allComplete){
+            surface.stroke(0);
+            surface.fill(138, 186, 151);
+            surface.rect(0, 80, 600, 50);
+            surface.textSize(30);
+            surface.fill(0);
+            surface.text("You passed all the levels! Good Job!!", 300, 115);
+        }
     }
 
     private int levelNum(int r, int c){
@@ -70,5 +82,7 @@ public class LevelScreen extends Screen {
 
     public void setLevelDone(int level){
         buttons[(level-1)/4][(level-1)%4].setButtonFillColor(-12020123);
+        //and then i would check that all levels done here and then call something to draw a popup ?
+        //because this has to run before the last level is done anyway so like yk this has to run and then the jfoewafjewoto be true
     }
 }
