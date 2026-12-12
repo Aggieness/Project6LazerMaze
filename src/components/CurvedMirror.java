@@ -41,13 +41,11 @@ public class CurvedMirror extends Component{
      */
     public CurvedMirror(float x, float y, float start, float angle, boolean mov, boolean rot) {
         super(x, y, mov, rot);
-        this.angle = angle;
-        this.start = start;
+        this.start = (start + PConstants.TWO_PI) % PConstants.TWO_PI;
     }
 
     @Override
     public void draw(PApplet surface){
-        angle = angle % PConstants.TWO_PI;
         surface.stroke(0);
         surface.strokeWeight(thickness);
         surface.noFill();
@@ -57,15 +55,22 @@ public class CurvedMirror extends Component{
 
     @Override
     public void rotate(int dir){
-        start += (float)(Math.toRadians(5)*dir);
+        start += (float)(Math.toRadians(5) * dir);
+        start = (start + angle + PConstants.TWO_PI) % PConstants.TWO_PI - angle;
     }
 
     @Override
     public boolean hasCollided(Segment seg) {
         PVector head = seg.getHead();
         PVector dir = pointHeading(head);
-        if(dir.heading() >= start && dir.heading() <= start + angle) {
-            return center().dist(head) >= innerR() && center().dist(head) <= outerR();
+        PVector startAng = PVector.fromAngle(start);
+        PVector endAng = PVector.fromAngle(start + angle);
+        if(center().dist(head) >= innerR() && center().dist(head) <= outerR()) {
+            if(startAng.cross(endAng).z >= 0) {
+                return startAng.cross(dir).z >= 0 && dir.cross(endAng).z >= 0;
+            } else {
+                return startAng.cross(dir).z >= 0 || dir.cross(endAng).z >= 0;
+            }
         }
         return false;
     }
@@ -98,8 +103,8 @@ public class CurvedMirror extends Component{
     @Override
     public void collision(Ray ray) {
         PVector collisionPoint = collisionPoint(ray.getHead());
-        PVector normal = pointHeading(collisionPoint).normalize();
-        PVector current = ray.getHead().getDir().normalize();
+        PVector normal = pointHeading(collisionPoint);
+        PVector current = ray.getHead().getDir();
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
