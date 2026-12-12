@@ -81,7 +81,9 @@ public class PlanarMirror extends Component {
 
     @Override
     public void rotate(int dir) {
-        normal.rotate((float) Math.toRadians(5)*dir);
+        if(isRotatable()) {
+            normal.rotate((float) Math.toRadians(5) * dir);
+        }
     }
 
     /**
