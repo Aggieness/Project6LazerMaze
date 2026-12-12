@@ -7,6 +7,7 @@ import processing.core.PConstants;
 import processing.core.PVector;
 
 public class Flashlight extends LightSource {
+
     /**
      * creates a default Flashlight based on the information provided
      *
@@ -21,7 +22,7 @@ public class Flashlight extends LightSource {
     }
 
     @Override
-    public boolean turnOn() {
+    public void turnOn() {
         setOn(true);
         int numRays = 20;
         float angle = PConstants.PI / 10;
@@ -29,7 +30,6 @@ public class Flashlight extends LightSource {
             float delAngle = (-angle / 2) + i * (angle / numRays);
             getRays().add(new Ray(center(), getDirection().rotate(delAngle)));
         }
-        return true;
     }
 
     @Override

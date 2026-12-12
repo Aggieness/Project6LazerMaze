@@ -52,8 +52,6 @@ public abstract class Component{
             surface.rect(getX() + 2, getY() + 2, World.CELL_SIZE - 4, World.CELL_SIZE - 4);
             surface.pop();
         }
-
-
     }
 
     /**
