@@ -22,7 +22,7 @@ public class World {
     private boolean lightOn;
     private HashMap<Integer, Component> components;
     private HashMap<Integer, Integer> inventoryMap;
-    private Component currentComponent, hoveredComponent;
+    private Component currentComponent, hoveredComponent, selectedComponent;
     private PVector availableCellLoc;
     private LightSwitch lightSwitch;
     public static final int CELL_SIZE=75;
@@ -257,23 +257,11 @@ public class World {
     public void draw(PApplet surface){
         //highlights cells when hovered over with the mouse, or when clicked
 
-        Component previousComponent;
-        try{
-            previousComponent = hoveredComponent;
-            hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
+        Component previousComponent = hoveredComponent;
+        hoveredComponent = getComponent(surface.pmouseX, surface.pmouseY);
 
-            if (previousComponent != null) {
-                previousComponent.setMouseOver(false);
-            }
-            if (hoveredComponent != null) {
-                hoveredComponent.setMouseOver(true);
-            }
-
-        } catch (IllegalArgumentException exception) {
-            System.out.println("hovered component null");
-            hoveredComponent = null;
-            previousComponent = null;
-        }
+        if (previousComponent != null) previousComponent.setMouseOver(false);
+        if (hoveredComponent != null) hoveredComponent.setMouseOver(true);
 
         if(currentComponent != null){
             currentComponent.setSelected(!currentComponent.equals(previousComponent));
@@ -390,16 +378,16 @@ public class World {
      * @param mouseY y-position of the mouse
      */
     public void mouseClicked(int mouseX, int mouseY) {
-
         //checks if the component is a valid movable component and selects/moves it if it is
-        Component selected = currentComponent;
+        selectedComponent = currentComponent;
         currentComponent = getComponent(mouseX, mouseY);
 
-        if (selected != null && availableCellLoc != null) {
-            components.remove(selected.fakeHashCode());
-            selected.moveComponent(availableCellLoc);
-            components.put(selected.fakeHashCode(), selected);
-            selected.setSelected(false);
+        if(selectedComponent != null) selectedComponent.setSelected(false);
+        if (selectedComponent != null && availableCellLoc != null) {
+            components.remove(selectedComponent.fakeHashCode());
+            selectedComponent.moveComponent(availableCellLoc);
+            components.put(selectedComponent.fakeHashCode(), selectedComponent);
+            selectedComponent.setSelected(false);
             resetAllLight();
         }
 
