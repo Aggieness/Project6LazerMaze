@@ -50,7 +50,7 @@ public class Checkpoint extends Component{
 
     @Override
     public void draw(PApplet surface){
-        surface.fill(255, 254, 153);
+        surface.fill(255, 254, 153, 150);
         surface.noStroke();
         surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
         super.draw(surface);

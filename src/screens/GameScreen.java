@@ -42,7 +42,7 @@ public class GameScreen extends Screen {
 	 * Resets this screen back to its initial state. 
 	 */
 	public void reset() {
-		setup();
+		setLevel(thisLevel);
 	}
 
 	/**
