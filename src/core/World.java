@@ -240,7 +240,7 @@ public class World {
     private boolean isOutOfBounds(float x, float y){
 
         if (y > (HEIGHT - 2) * CELL_SIZE){
-            return x > 3 * CELL_SIZE;
+            return x > 4 * CELL_SIZE;
         }
         return x < 0 || y < 0 || x > WIDTH * CELL_SIZE;
     }
