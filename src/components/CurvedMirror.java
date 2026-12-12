@@ -47,6 +47,7 @@ public class CurvedMirror extends Component{
 
     @Override
     public void draw(PApplet surface){
+        angle = angle % PConstants.TWO_PI;
         surface.stroke(0);
         surface.strokeWeight(thickness);
         surface.noFill();
