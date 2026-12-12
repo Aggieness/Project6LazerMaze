@@ -120,7 +120,6 @@ public class World {
                     }
                     case "P" -> {
                         PlanarMirror pm = new PlanarMirror(compX, compY, angle, false, rot);
-                        pm.setMovable(true);
                         components.put(pm.fakeHashCode(), pm);
                     }
                     case "C" -> {
