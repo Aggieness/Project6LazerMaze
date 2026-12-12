@@ -283,6 +283,8 @@ public class World {
         //draws trashcan and does logic for the trashcan
         surface.fill(75, 0, 100);
         surface.text("trash", 3 * CELL_SIZE + 30, (HEIGHT - 2) * CELL_SIZE + 20);
+        surface.fill(255);
+        surface.rect(3*CELL_SIZE,4*CELL_SIZE, CELL_SIZE, CELL_SIZE);
         Component trash = components.get(Component.fakeHashCode(3 * CELL_SIZE, (HEIGHT - 2) * CELL_SIZE));
         if(trash != null) {
             if(inventoryMap.get(trash.getTypeInt()) == null) {
