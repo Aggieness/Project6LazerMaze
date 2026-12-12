@@ -117,8 +117,9 @@ public abstract class LightSource extends Component{
      * resets the light as if the LightSource were just created
      */
     public void clearRays() {
-        for(Ray r : rays) {
-            r.reset(center(), direction);
+        rays.clear();
+        if(getOn()) {
+            turnOn();
         }
     }
 

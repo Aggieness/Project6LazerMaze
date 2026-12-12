@@ -81,19 +81,6 @@ public class Ray {
     }
 
     /**
-     * resets the ray to the give position and direction
-     *
-     * @param pos position the ray is in
-     * @param dir direction the ray is in
-     */
-    public void reset(PVector pos, PVector dir) {
-        segments.clear();
-        segments.addRear(new Segment(pos, dir));
-        growing = true;
-        dying = false;
-    }
-
-    /**
      *
      * @return true if the ray is dying, otherwise false
      */

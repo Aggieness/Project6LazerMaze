@@ -22,9 +22,6 @@ public class Flashlight extends LightSource {
 
     @Override
     public boolean turnOn() {
-        if(getOn()) {
-            return false;
-        }
         setOn(true);
         int numRays = 20;
         float angle = PConstants.PI / 8;
