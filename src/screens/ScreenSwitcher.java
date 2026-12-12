@@ -1,8 +1,6 @@
 package screens;
 
-/** The class (interface) that determines which “screen” the user is shown. 
- * @author Zach Shen
- * @version 5/25/2026
+/** The class (interface) that determines which “screen” the user is shown.
  */
 public interface ScreenSwitcher {
 	public static final int MENU_SCREEN = 0;
