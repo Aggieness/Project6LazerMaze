@@ -31,8 +31,10 @@ public class SandboxScreen extends Screen {
 	 */
 	public void setup() {
 		this.backMenuButton = new Button(4 * World.CELL_SIZE + 5, 9 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Back to Menu", 20);
-		backMenuButton.setColor(200);
+		backMenuButton.setButtonFillColor(13661168);
+		backMenuButton.setColor(0);
 		resetButton = new Button(4 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Reset Sandbox", 20);
+		resetButton.setButtonFillColor(13661168);
 		resetButton.setColor(0);
 		thisWorld = new World("src/levels/sandbox.txt");
 

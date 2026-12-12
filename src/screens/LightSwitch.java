@@ -1,11 +1,12 @@
 package screens;
 
+import core.World;
 import processing.core.PApplet;
 
 public class LightSwitch extends Button{
     private boolean isOn;
     public LightSwitch() {
-        super(450, 600, 150, 40, "LIGHT OFF", 30);
+        super(6 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "LIGHT OFF", 30);
         isOn = false;
     }
 
