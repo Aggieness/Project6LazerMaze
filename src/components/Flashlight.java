@@ -2,6 +2,7 @@ package components;
 
 import core.World;
 import light.Ray;
+import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
 
@@ -32,6 +33,30 @@ public class Flashlight extends LightSource {
             getRays().add(new Ray(center(), getDirection().rotate(delAngle)));
         }
         return true;
+    }
+
+    @Override
+    public void draw(PApplet surface) {
+        super.draw(surface);
+
+        surface.fill(237, 225, 180);
+        surface.stroke(0);
+        surface.strokeWeight(4);
+
+        float x = getX() + World.CELL_SIZE / 10f;
+        float y = getY() + World.CELL_SIZE / 3f;
+        float width = World.CELL_SIZE * 4 / 5f;
+        float height = World.CELL_SIZE / 3f;
+
+        surface.pushMatrix();
+        surface.translate(x + width / 2f, y + height / 2f);
+        surface.rotate(getDirection().heading());
+        surface.rect(-width / 2f, -height / 2f, width, height);
+        surface.fill(204, 18, 18);
+        surface.rect(width * 3 / 10f, -height / 2f, width / 5f, height);
+        surface.popMatrix();
+
+        surface.noFill();
     }
 
     @Override
