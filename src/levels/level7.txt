@@ -2,14 +2,13 @@ level7.txt
 
 WWWWWWWW
 W......W
+W...H..W
+W..G...W
+W.WWW..W
 W......W
-W......W
-W...B..W
-W....HGW
 W......W
 WWWWWWWW
 
-L 1 5 0 0
-P 4 5 45 0
+L 1 5 0 1
 
 P 2

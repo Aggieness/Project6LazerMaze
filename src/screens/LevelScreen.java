@@ -20,6 +20,10 @@ public class LevelScreen extends Screen {
     public LevelScreen(DrawingSurface surface) {
         super(surface);
     }
+
+    /**
+     * sets up the screen
+     */
     public void setup() {
         this.buttons = new Button[4][4];
         allComplete = false;
@@ -41,6 +45,9 @@ public class LevelScreen extends Screen {
         image = surface.loadImage("img/levels.png");
     }
 
+    /**
+     * draws the screen
+     */
     public void draw() {
         surface.image(image, 0,0);
         menuButton.draw(surface);
@@ -62,10 +69,20 @@ public class LevelScreen extends Screen {
         }
     }
 
+    /**
+     * returns the level number from a grid cell
+     *
+     * @param r grid row
+     * @param c grid column
+     * @return level number
+     */
     private int levelNum(int r, int c){
         return c + 1 + buttons[0].length * r;
     }
 
+    /**
+     * runs every time the mouse is pressed
+     */
     public void mousePressed() {
         if (menuButton.contains(surface.mouseX, surface.mouseY)){
             surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
@@ -80,9 +97,12 @@ public class LevelScreen extends Screen {
         }
     }
 
+    /**
+     * sets the level to completed
+     *
+     * @param level level number
+     */
     public void setLevelDone(int level){
         buttons[(level-1)/4][(level-1)%4].setButtonFillColor(-12020123);
-        //and then i would check that all levels done here and then call something to draw a popup ?
-        //because this has to run before the last level is done anyway so like yk this has to run and then the jfoewafjewoto be true
     }
 }

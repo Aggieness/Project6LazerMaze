@@ -21,6 +21,7 @@ public class Button extends Rectangle2D.Double {
 	 * @param w the width of the button
 	 * @param h the height of the button
 	 * @param text the text in the button
+	 * @param textSize size of text
 	 */
 	public Button(double x, double y, double w, double h, String text, int textSize) {
 		super(x,y,w,h);
@@ -29,9 +30,18 @@ public class Button extends Rectangle2D.Double {
 		this.textSize = textSize;
 		visibility = true;
 		filled = false;
-
 	}
 
+	/**
+	 *
+	 * @param x the x-coordinate for the top left corner
+	 * @param y the y-coorindate for the top left corner
+	 * @param w the width of the button
+	 * @param h the height of the button
+	 * @param text the text in the button
+	 * @param textSize size of text
+	 * @param visibility true if visible, otherwise false
+	 */
 	public Button(double x, double y, double w, double h, String text, int textSize, boolean visibility) {
 		super(x,y,w,h);
 		this.text = text;
@@ -79,25 +89,43 @@ public class Button extends Rectangle2D.Double {
 		textSize = s;
 	}
 
+	/**
+	 *
+	 * @param s text
+	 */
 	public void setText(String s){
 		text = s;
 	}
 
-
+	/**
+	 *
+	 * @param v true if visible, otherwise false
+	 */
 	public void setVisibility(boolean v) {
 		visibility = v;
 	}
-	
+
+	/**
+	 *
+	 * @return true if visible, otherwise false
+	 */
 	public boolean getVisibility() {
 		return visibility;
 	}
 
-
+	/**
+	 *
+	 * @param color integer representation of a color
+	 */
 	public void setButtonFillColor(int color){
 		fillColor = color;
 		filled = true;
 	}
 
+	/**
+	 *
+	 * @return true if filled, otherwise false
+	 */
 	public boolean getFilled(){
 		return filled;
 	}

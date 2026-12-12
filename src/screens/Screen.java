@@ -1,12 +1,9 @@
 package screens;
 
 import core.DrawingSurface;
-import processing.core.PApplet;
 
-
-/** The class that contains the characteristics all screens have. 
- * @author
- * @version
+/** The class that contains the characteristics all screens have.
+ *
  */
 public abstract class Screen{
 
@@ -89,7 +86,4 @@ public abstract class Screen{
 	public void switchedTo() {
 		
 	}
-	
-	
-	
 }

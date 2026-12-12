@@ -8,8 +8,6 @@ import java.awt.*;
 
 
 /** Extends Screen.
- * @author Agnes Ko
- * @version 5/25/2026
  */
 public class GameScreen extends Screen {
 
@@ -44,18 +42,22 @@ public class GameScreen extends Screen {
 	 * Resets this screen back to its initial state. 
 	 */
 	public void reset() {
-
+		setup();
 	}
 
+	/**
+	 *
+	 * @param level level number
+	 * @throws IllegalArgumentException if the level is out of bounds
+	 */
 	public void setLevel(int level) throws IllegalArgumentException{
-		if (level < 0){
-			throw new IllegalArgumentException("Level must be greater than 0");
+		if (level < 0 || level > 16){
+			throw new IllegalArgumentException("Level must be greater than 0 and less than 16");
 		}
 		thisLevel = level;
 		thisWorld = new World("src/levels/level" + level + ".txt");
 		backLevelButton.moveTo(new PVector(450, 710));
 	}
-
 
 
 	// The statements in draw() are executed until the 
@@ -100,7 +102,7 @@ public class GameScreen extends Screen {
 			}
 		}
 		if(backLevelButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
-		if (resetButton.contains(surface.mouseX, surface.mouseY)) setLevel(thisLevel);
+		if (resetButton.contains(surface.mouseX, surface.mouseY)) reset();
 		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
 

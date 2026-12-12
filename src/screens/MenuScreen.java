@@ -3,20 +3,23 @@ import core.DrawingSurface;
 import processing.core.PImage;
 
 public class MenuScreen extends Screen{
+
+    private Button gameButton, sandboxButton, infoButton;
+    private PImage image;
+
     /**
      * Creates a new screen of width width, height height, and on DrawingSurface surface
      *
      * @param surface the DrawingSurface to draw on
      */
-
-    Button gameButton, sandboxButton, infoButton;
-    PImage image;
-
     public MenuScreen(DrawingSurface surface) {
         super(surface);
 
     }
 
+    /**
+     * sets up the screen
+     */
     public void setup() {
         this.sandboxButton = new Button(133, 445, 180, 70, "", 32, false);
         this.gameButton = new Button(318, 445, 135, 70, "", 32, false);
@@ -24,10 +27,16 @@ public class MenuScreen extends Screen{
         image = surface.loadImage("img/mainScreen.png");
     }
 
+    /**
+     * draws the screen
+     */
     public void draw() {
         surface.image(image, 0, 0);
     }
 
+    /**
+     * runs everytime the mouse is pressed
+     */
     public void mousePressed() {
         System.out.println(surface.mouseX + ", " + surface.mouseY);
 

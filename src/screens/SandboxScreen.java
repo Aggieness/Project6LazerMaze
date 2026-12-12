@@ -2,14 +2,7 @@ package screens;
 
 import core.DrawingSurface;
 import core.World;
-import java.io.FileWriter;
-import java.io.IOException;
 
-
-/** Extends Screen.
- * @author Agnes Ko
- * @version 5/25/2026
- */
 public class SandboxScreen extends Screen {
 
 	Button backMenuButton;
@@ -37,17 +30,14 @@ public class SandboxScreen extends Screen {
 		resetButton.setButtonFillColor(13661168);
 		resetButton.setColor(0);
 		thisWorld = new World("src/levels/sandbox.txt");
-
 	}
 
 	/**
 	 * Resets this screen back to its initial state. 
 	 */
 	public void reset() {
-
+		setup();
 	}
-
-
 
 	// The statements in draw() are executed until the 
 	// program is stopped. Each statement is executed in 
@@ -69,7 +59,7 @@ public class SandboxScreen extends Screen {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) {
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 		} else if(resetButton.contains(surface.mouseX, surface.mouseY)) {
-			setup();
+			reset();
 		}
 		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
