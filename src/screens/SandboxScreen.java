@@ -1,11 +1,9 @@
 package screens;
 
-import components.CurvedMirror;
-import components.LightSource;
-import components.PlanarMirror;
-import components.Wall;
 import core.DrawingSurface;
 import core.World;
+import java.io.FileWriter;
+import java.io.IOException;
 
 
 /** Extends Screen.
@@ -15,7 +13,6 @@ import core.World;
 public class SandboxScreen extends Screen {
 
 	Button backMenuButton;
-	Button saveButton;
 	Button resetButton;
 	World thisWorld;
 
@@ -35,8 +32,6 @@ public class SandboxScreen extends Screen {
 	public void setup() {
 		this.backMenuButton = new Button(4 * World.CELL_SIZE + 5, 9 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Back to Menu", 20);
 		backMenuButton.setColor(200);
-		saveButton = new Button(6 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Save Level", 20);
-		saveButton.setColor(0);
 		resetButton = new Button(4 * World.CELL_SIZE + 5, 8 * World.CELL_SIZE + 10, 2 * World.CELL_SIZE - 10, World.CELL_SIZE - 20, "Reset Sandbox", 20);
 		resetButton.setColor(0);
 		thisWorld = new World("src/levels/sandbox.txt");
@@ -63,7 +58,6 @@ public class SandboxScreen extends Screen {
 	public void draw() {
 		surface.background(255,255,255);
 		backMenuButton.draw(surface);
-		saveButton.draw(surface);
 		resetButton.draw(surface);
 		thisWorld.draw(surface);
 
@@ -72,16 +66,9 @@ public class SandboxScreen extends Screen {
 	public void mousePressed() {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) {
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
-		} else if(saveButton.contains(surface.mouseX, surface.mouseY)) {
-			saveLevel();
 		} else if(resetButton.contains(surface.mouseX, surface.mouseY)) {
 			setup();
 		}
 		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
-
-	public void saveLevel() {
-
-	}
-	
 }
