@@ -9,7 +9,6 @@ public class MenuScreen extends Screen{
 
     /**
      * Creates a new screen of width width, height height, and on DrawingSurface surface
-     *
      * @param surface the DrawingSurface to draw on
      */
     public MenuScreen(DrawingSurface surface) {

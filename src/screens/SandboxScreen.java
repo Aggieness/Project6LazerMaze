@@ -55,6 +55,9 @@ public class SandboxScreen extends Screen {
 
 	}
 
+	/**
+	 * Called when the mouse is pressed.
+	 */
 	public void mousePressed() {
 		if(backMenuButton.contains(surface.mouseX, surface.mouseY)) {
 			surface.switchScreen(ScreenSwitcher.MENU_SCREEN);

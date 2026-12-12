@@ -1,9 +1,7 @@
 package screens;
 
 import core.DrawingSurface;
-import core.World;
 import processing.core.PImage;
-import processing.core.PVector;
 
 public class LevelScreen extends Screen {
 

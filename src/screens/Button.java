@@ -82,12 +82,6 @@ public class Button extends Rectangle2D.Double {
 		this.x = p.x;
 		this.y = p.y;
 	}
-	/** This method sets the text size for the button
-	 * @param s The size of the text
-	 */
-	public void setTextSize(int s) {
-		textSize = s;
-	}
 
 	/**
 	 *
