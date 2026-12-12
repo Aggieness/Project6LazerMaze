@@ -70,7 +70,6 @@ public class PlanarMirror extends Component {
         if(PVector.dot(normal, current) > 0) {
             normal = normal.mult(-1);
         }
-        ray.setHead(collisionPoint(ray.getHead()));
         ray.addSegment(PVector.fromAngle(2 * normal.heading() - current.heading() + PConstants.PI));
     }
 

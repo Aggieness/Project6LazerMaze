@@ -4,7 +4,8 @@ import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Segment {
-    private static float step = 5; // how many pixels a segment should grow by each tick; like its speed - maybe adjustable in game?
+
+    private static float step = 5; // how many pixels a segment should grow
     private PVector origin, head;
     private final PVector DIRECTION;
     private boolean growing, dying;
@@ -38,6 +39,8 @@ public class Segment {
 
     /**
      * updates the segment automatically.
+     *
+     * @param surface surface on which the segment is drawn
      */
     public void draw(PApplet surface) {
         if(growing) {
@@ -70,6 +73,10 @@ public class Segment {
         origin.add(getDir().mult(step));
     }
 
+    /**
+     * sets the head of the segment to the new position
+     * @param pos position to set the head to
+     */
     public void setHead(PVector pos) {
         head = pos.copy();
     }
