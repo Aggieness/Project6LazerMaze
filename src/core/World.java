@@ -28,7 +28,7 @@ public class World {
     public static final int CELL_SIZE=75;
     public static final int WIDTH=8;
     public static final int HEIGHT=10;
-    public static final int LASER=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, WALL=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6;
+    public static final int LASER=0, PLANAR_MIRROR=1, CURVED_MIRROR=2, WALL=3, GOAL=4, BLOCK = 5, CHECKPOINT = 6, FLASHLIGHT = 7;
 
     /**
      *
@@ -125,8 +125,11 @@ public class World {
                     case "C" -> {
                         float sweep = PConstants.PI;
                         CurvedMirror cm = new CurvedMirror(compX, compY, angle, sweep, false, rot);
-                        cm.setMovable(true);
                         components.put(cm.fakeHashCode(), cm);
+                    }
+                    case "F" -> {
+                        Flashlight flashlight = new Flashlight(compX, compY, PVector.fromAngle(angle), false, rot);
+                        components.put(flashlight.fakeHashCode(), flashlight);
                     }
                     default -> throw new IllegalArgumentException("Incorrect component character used");
                 }
@@ -221,6 +224,7 @@ public class World {
             case GOAL -> new Goal(x, y, true);
             case BLOCK -> new Block(x, y, true);
             case CHECKPOINT -> new Checkpoint(x, y, true);
+            case FLASHLIGHT -> new Flashlight(x, y, new PVector(1, 0), true, true);
             default -> throw new IllegalArgumentException("Not a defined type!");
         };
 
@@ -434,6 +438,7 @@ public class World {
             case 'G' -> GOAL;
             case 'B' -> BLOCK;
             case 'H' -> CHECKPOINT;
+            case 'F' -> FLASHLIGHT;
             default -> -1;
         };
     }

@@ -83,7 +83,9 @@ public abstract class LightSource extends Component{
         }
 
         setOn(false);
-        getRays().getLast().setDying(true);
+        for(Ray r : rays) {
+            r.setDying(true);
+        }
         return true;
     }
 
@@ -125,7 +127,7 @@ public abstract class LightSource extends Component{
      * @return the direction this LightSource faces in
      */
     public PVector getDirection(){
-        return direction;
+        return direction.copy();
     }
 
     @Override
