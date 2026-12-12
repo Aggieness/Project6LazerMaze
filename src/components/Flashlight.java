@@ -24,7 +24,7 @@ public class Flashlight extends LightSource {
     public boolean turnOn() {
         setOn(true);
         int numRays = 20;
-        float angle = PConstants.PI / 8;
+        float angle = PConstants.PI / 10;
         for (int i = 0; i < numRays; i++) {
             float delAngle = (-angle / 2) + i * (angle / numRays);
             getRays().add(new Ray(center(), getDirection().rotate(delAngle)));
