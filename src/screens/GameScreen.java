@@ -98,7 +98,7 @@ public class GameScreen extends Screen {
 			if (backMenuButton.contains(surface.mouseX, surface.mouseY)) {
 				surface.switchScreen(ScreenSwitcher.MENU_SCREEN);
 			} else if (nextLevelButton.contains(surface.mouseX, surface.mouseY)) {
-				setLevel(thisLevel + 1);
+				setLevel(thisLevel % 16 + 1);
 			}
 		}
 		if(backLevelButton.contains(surface.mouseX, surface.mouseY)) surface.switchScreen(ScreenSwitcher.LEVEL_SCREEN);
