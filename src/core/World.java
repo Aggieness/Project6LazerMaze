@@ -244,7 +244,7 @@ public class World {
     private boolean isOutOfBounds(float x, float y){
 
         if (y > (HEIGHT - 2) * CELL_SIZE){
-            return x > 4 * CELL_SIZE;
+            return x > 4 * CELL_SIZE && Component.fakeHashCode(x, y) != Component.fakeHashCode(4 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE);
         }
         return x < 0 || y < 0 || x > WIDTH * CELL_SIZE;
     }
@@ -280,18 +280,16 @@ public class World {
             else availableCellLoc = null;
         }
 
-        //draws trashcan and does logic for the trashcan
+//        draws trashcan and does logic for the trashcan
         surface.fill(200);
+        surface.stroke(0);
+        surface.strokeWeight(0);
         surface.rect(4 * CELL_SIZE,(HEIGHT - 1) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
         surface.fill(75, 0, 100);
         surface.text("trash", 4 * CELL_SIZE + 30, (HEIGHT - 1) * CELL_SIZE + 20);
         Component trash = components.get(Component.fakeHashCode(4 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE));
         if(trash != null) {
-            if(inventoryMap.get(trash.getTypeInt()) == null) {
-                inventoryMap.put(trash.getTypeInt(), 1);
-            } else {
-                inventoryMap.put(trash.getTypeInt(), inventoryMap.get(trash.getTypeInt()) + 1);
-            }
+            inventoryMap.merge(trash.getTypeInt(), 1, Integer::sum);
             components.remove(trash.fakeHashCode());
         }
 
