@@ -42,16 +42,16 @@ public class Flashlight extends LightSource {
 
         float x = center().x;
         float y = center().y;
-        float width = World.CELL_SIZE * 4 / 5f;
-        float height = World.CELL_SIZE / 3f;
+        float halfWidth = World.CELL_SIZE / 3f;
+        float halfHeight = World.CELL_SIZE / 10f;
+        float add = 7f;
 
         surface.pushMatrix();
         surface.translate(x, y);
         surface.rotate(getDirection().heading());
 
-        surface.fill(100, 100, 100);
-        surface.rect(-width / 2, -height / 2, width - 10, height);
-//        surface.quad(-width / 1.5f, );
+        surface.fill(170, 170, 170);
+        surface.quad(-halfWidth, -halfHeight, halfWidth, -halfHeight - add, halfWidth, halfHeight + add, -halfWidth, halfHeight);
 
         surface.popMatrix();
 
