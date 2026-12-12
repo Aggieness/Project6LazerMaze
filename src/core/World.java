@@ -281,10 +281,10 @@ public class World {
         }
 
         //draws trashcan and does logic for the trashcan
+        surface.fill(200);
+        surface.rect(4 * CELL_SIZE,(HEIGHT - 1) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
         surface.fill(75, 0, 100);
         surface.text("trash", 4 * CELL_SIZE + 30, (HEIGHT - 1) * CELL_SIZE + 20);
-        surface.fill(255);
-        surface.rect(4 * CELL_SIZE,(HEIGHT - 1) * CELL_SIZE, CELL_SIZE, CELL_SIZE);
         Component trash = components.get(Component.fakeHashCode(4 * CELL_SIZE, (HEIGHT - 1) * CELL_SIZE));
         if(trash != null) {
             if(inventoryMap.get(trash.getTypeInt()) == null) {
@@ -300,8 +300,10 @@ public class World {
             if(!isOutOfBounds(c.getX(), c.getY())) {
                 c.draw(surface);
                 if (c instanceof LightSource ls) {
-                    if(lightOn) ls.turnOn();
-                    else ls.turnOff();
+                    if (ls.getY() < (HEIGHT - 2) * CELL_SIZE) {
+                        if (lightOn) ls.turnOn();
+                        else ls.turnOff();
+                    }
                     rayCollision(ls);
                 }
             }
