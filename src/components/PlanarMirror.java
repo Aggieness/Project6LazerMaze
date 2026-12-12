@@ -7,8 +7,6 @@ import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
 
-//Should also make a Rectangle2D.Double where the rectangle is to make calcuations easier
-
 /**
  * A flat mirror that will reflect {@link Ray}s according to the equation θ₁ = θ₂ where θ is with respect to the normal vector
  */
@@ -83,36 +81,6 @@ public class PlanarMirror extends Component {
         if(isRotatable()) {
             normal.rotate((float) Math.toRadians(5) * dir);
         }
-    }
-
-    /**
-     *
-     * @param seg the segment that is colliding with this mirror
-     * @return the PVector representation of the point where the segment collides with this mirror
-     */
-    private PVector collisionPoint(Segment seg) {
-        PVector normal = this.normal.copy();
-        PVector origin = seg.getOrigin().copy();
-        PVector head = seg.getHead().copy();
-        PVector dir = seg.getDir().copy();
-        PVector newStart;
-        PVector newEnd;
-        if(PVector.dot(dir, normal) > 0) {
-            newStart = PVector.sub(startPoint(), normal.mult(width / 2));
-            newEnd = PVector.sub(endPoint(), normal.mult(width / 2));
-        } else {
-            newStart = PVector.add(startPoint(), normal.mult(width / 2));
-            newEnd = PVector.add(endPoint(), normal.mult(width / 2));
-        }
-        float denom = (newStart.x - newEnd.x)*(origin.y - head.y) - (newStart.y - newEnd.y)*(origin.x - head.x);
-        if(denom == 0) {
-            throw new IllegalArgumentException("There is no collision point!");
-        }
-        float num1 = (newStart.x * newEnd.y - newStart.y * newEnd.x);
-        float num2 = (origin.x * head.y - origin.y * head.x);
-        float finalX = (num1 * (origin.x - head.x) - num2 * (newStart.x - newEnd.x))/ denom;
-        float finalY = (num1 * (origin.y - head.y) - num2 * (newStart.y - newEnd.y)) / denom;
-        return new PVector(finalX, finalY);//Line intersection formula: https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection
     }
 
     /**
