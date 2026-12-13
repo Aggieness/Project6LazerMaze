@@ -55,6 +55,7 @@ public class Segment {
             origin = head.copy();
         }
 
+        surface.strokeWeight(2);
         surface.stroke(255, 0, 0);
         surface.line(origin.x, origin.y, head.x, head.y);
     }
