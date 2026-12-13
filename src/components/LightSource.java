@@ -113,9 +113,6 @@ public abstract class LightSource extends Component{
     public void clearRays() {
         rays.clear();
         turnOff();
-        if(getOn()) {
-            turnOn();
-        }
     }
 
     /**
