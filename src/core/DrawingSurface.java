@@ -60,7 +60,6 @@ public class DrawingSurface extends PApplet implements ScreenSwitcher {
 	@Override
 	public void switchScreen(int i) {
 		activeScreen = screens[i];
-		activeScreen.switchedTo();
 	}
 
 	/**

@@ -12,8 +12,7 @@ import processing.core.PVector;
 public abstract class Component{
 
     private PVector position;
-    private boolean movable, selected, mouseOver;
-    private boolean rotatable;
+    private boolean movable, selected, mouseOver, rotatable;
 
     /**
      * Creates a default version of the component at x, y
