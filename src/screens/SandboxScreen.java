@@ -67,8 +67,4 @@ public class SandboxScreen extends Screen {
 		thisWorld.mouseClicked(surface.mouseX, surface.mouseY);
 	}
 
-	@Override
-	public void switchedTo() {
-
-	}
 }
