@@ -3,6 +3,7 @@ package components;
 import core.World;
 import light.Ray;
 import processing.core.PApplet;
+import processing.core.PConstants;
 import processing.core.PVector;
 
 /**
@@ -44,6 +45,16 @@ public class Laser extends LightSource{
         surface.popMatrix();
 
         surface.noFill();
+    }
+
+    @Override
+    public void turnOn() {
+        if (getOn()){
+            return;
+        }
+
+        setOn(true);
+        getRays().add(new Ray(new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f), getDirection()));
     }
 
     @Override

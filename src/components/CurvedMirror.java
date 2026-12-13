@@ -12,10 +12,8 @@ import processing.core.PVector;
  */
 public class CurvedMirror extends Component{
 
-    private static final float diameter = World.CELL_SIZE - 8;
-    private static final float thickness = 5;
-    private float angle;
-    private float start;
+    private static final float DIAMETER = World.CELL_SIZE - 8, THICKNESS = 5;
+    private float angle, start;
 
     /**
      * creates a CurvedMirror given the information provided, with the default being the bottom half of a circle
@@ -47,9 +45,9 @@ public class CurvedMirror extends Component{
     @Override
     public void draw(PApplet surface){
         surface.stroke(0);
-        surface.strokeWeight(thickness);
+        surface.strokeWeight(THICKNESS);
         surface.noFill();
-        surface.arc(center().x, center().y, diameter, diameter, start, start + angle);
+        surface.arc(center().x, center().y, DIAMETER, DIAMETER, start, start + angle);
         super.draw(surface);
     }
 
@@ -135,7 +133,7 @@ public class CurvedMirror extends Component{
      * @return the radius of the circle containing the outer edge of the mirror
      */
     private float outerR() {
-        return (diameter + thickness) / 2;
+        return (DIAMETER + THICKNESS) / 2;
     }
 
     /**
@@ -143,6 +141,6 @@ public class CurvedMirror extends Component{
      * @return the radius of the circle containing the inner edge of the mirror
      */
     private float innerR() {
-        return (diameter - thickness) / 2;
+        return (DIAMETER - THICKNESS) / 2;
     }
 }

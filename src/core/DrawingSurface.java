@@ -1,8 +1,6 @@
 package core;
 import processing.core.PApplet;
-import screens.*;
-
-import java.awt.*;
+import GUI.*;
 
 public class DrawingSurface extends PApplet implements ScreenSwitcher {
 

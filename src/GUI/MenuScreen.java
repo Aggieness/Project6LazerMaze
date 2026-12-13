@@ -1,4 +1,4 @@
-package screens;
+package GUI;
 import core.DrawingSurface;
 import processing.core.PImage;
 

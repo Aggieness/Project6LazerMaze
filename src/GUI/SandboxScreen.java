@@ -1,13 +1,13 @@
-package screens;
+package GUI;
 
 import core.DrawingSurface;
 import core.World;
 
 public class SandboxScreen extends Screen {
 
-	Button backMenuButton;
-	Button resetButton;
-	World thisWorld;
+	private Button backMenuButton;
+	private Button resetButton;
+	private World thisWorld;
 
 	/**
 	 * Creates an GameScreen. The constructor initializes all arrays and buttons

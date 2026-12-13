@@ -12,8 +12,8 @@ import processing.core.PVector;
  */
 public class PlanarMirror extends Component {
 
-    public static final float width = 5;
-    public static final float length = World.CELL_SIZE - 5;
+    public static final float WIDTH = 5;
+    public static final float LENGTH = World.CELL_SIZE - 5;
     private PVector normal;
 
     /**
@@ -44,7 +44,7 @@ public class PlanarMirror extends Component {
     @Override
     public void draw(PApplet surface){
         surface.stroke(0);
-        surface.strokeWeight(width);
+        surface.strokeWeight(WIDTH);
         surface.line(startPoint().x, startPoint().y, endPoint().x, endPoint().y);
         super.draw(surface);
         surface.noFill();
@@ -55,8 +55,8 @@ public class PlanarMirror extends Component {
         PVector normal = this.normal.copy();
         PVector head = seg.getHead();
         PVector relativePos = PVector.sub(head, center()).rotate(-normal.heading() - PConstants.PI / 2);
-        if(relativePos.x >= -length / 2 && relativePos.x <= length / 2) {
-            return relativePos.y >= -width / 2 && relativePos.y <= width / 2;
+        if(relativePos.x >= - LENGTH / 2 && relativePos.x <= LENGTH / 2) {
+            return relativePos.y >= -WIDTH / 2 && relativePos.y <= WIDTH / 2;
         }
         return false;
     }
@@ -88,7 +88,7 @@ public class PlanarMirror extends Component {
      * @return the PVector representation of the edge of the mirror to the left of the normal vector
      */
     private PVector startPoint() {
-        return PVector.add(center(), normal.copy().rotate(-PConstants.HALF_PI).mult(length / 2));
+        return PVector.add(center(), normal.copy().rotate(-PConstants.HALF_PI).mult(LENGTH / 2));
     }
 
     /**
@@ -96,7 +96,7 @@ public class PlanarMirror extends Component {
      * @return the PVector representation of the edge of the mirror to the right of the normal vector
      */
     private PVector endPoint() {
-        return PVector.add(center(), normal.copy().rotate(PConstants.HALF_PI).mult(length / 2));
+        return PVector.add(center(), normal.copy().rotate(PConstants.HALF_PI).mult(LENGTH / 2));
     }
 
     @Override

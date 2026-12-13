@@ -23,19 +23,6 @@ public class Segment {
         DIRECTION = dir.copy().normalize();
     }
 
-    /**
-     *
-     * @param x coordinate
-     * @param y coordinate
-     * @param angle the vector makes with the +x-axis in radians
-     */
-    public Segment(float x, float y, float angle) {
-        origin = new PVector(x, y);
-        head = origin.copy();
-        growing = true;
-        dying = false;
-        DIRECTION = PVector.fromAngle(angle);
-    }
 
     /**
      * updates the segment automatically.

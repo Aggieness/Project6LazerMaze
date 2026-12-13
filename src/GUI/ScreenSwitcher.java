@@ -1,4 +1,4 @@
-package screens;
+package GUI;
 
 /** The class (interface) that determines which “screen” the user is shown.
  */

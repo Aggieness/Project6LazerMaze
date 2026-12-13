@@ -6,7 +6,7 @@ import light.Ray;
 import processing.core.PApplet;
 import processing.core.PConstants;
 import processing.core.PVector;
-import screens.LightSwitch;
+import GUI.LightSwitch;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -435,7 +435,7 @@ public class World {
      * Deals with all keyboard input
      * @param surface surface where the key is pressed
      */
-    public void inputs(PApplet surface){
+    private void inputs(PApplet surface){
         if(surface.keyPressed){
             if(currentComponent != null && surface.key == PConstants.CODED){
                 if(surface.keyCode == PConstants.LEFT || surface.keyCode == PConstants.DOWN) currentComponent.rotate(-1);

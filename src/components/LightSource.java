@@ -60,14 +60,7 @@ public abstract class LightSource extends Component{
     /**
      * turns on the light, adding a new ray to the list
      */
-    public void turnOn() {
-        if (getOn()){
-            return;
-        }
-
-        setOn(true);
-        getRays().add(new Ray(new PVector(getX() + World.CELL_SIZE / 2f, getY() + World.CELL_SIZE / 2f), getDirection()));
-    }
+    public abstract void turnOn();
 
     /**
      * turns off the light, setting the rays to dying

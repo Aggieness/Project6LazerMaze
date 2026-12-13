@@ -1,10 +1,8 @@
-package screens;
+package GUI;
 
 import core.DrawingSurface;
 import core.World;
 import processing.core.PVector;
-
-import java.awt.*;
 
 
 /** Extends Screen.

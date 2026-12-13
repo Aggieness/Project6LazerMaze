@@ -55,7 +55,5 @@ public class Block extends Component{
         surface.noStroke();
         surface.rect(getX(), getY(), World.CELL_SIZE, World.CELL_SIZE);
         super.draw(surface);
-
-        super.draw(surface);
     }
 }

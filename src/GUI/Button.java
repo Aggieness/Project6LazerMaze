@@ -1,4 +1,4 @@
-package screens;
+package GUI;
 
 import processing.core.PApplet;
 import processing.core.PVector;
@@ -11,9 +11,8 @@ public class Button extends Rectangle2D.Double {
 
 	private String text;
 	private int borderColor, textSize, fillColor;
-	private boolean visibility;
-	private boolean filled;
-	
+	private boolean visibility, filled;
+
 	/** This represents a clickable button with text inside.
 	 *
 	 * @param x the x-coordinate for the top left corner

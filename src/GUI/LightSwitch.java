@@ -1,4 +1,4 @@
-package screens;
+package GUI;
 
 import core.World;
 import processing.core.PApplet;
